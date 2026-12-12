@@ -1,0 +1,69 @@
+  What you can ask
+    · “Sort the photos in this folder by date”
+    · “Make a page with our shop hours and directions”
+    · “Add up this month's expenses by category”
+    · “Summarize what changed in this folder since yesterday”
+
+  ────────────────────────────────────────────────────────────
+  Keys
+
+  Writing a message
+    Enter          Send · while working, tell Biv now
+    Tab            While working: save for next
+                   Empty box: take newest back
+    Shift+Enter    New line (also Ctrl+J, Alt+Enter)
+    Ctrl+V         Paste text or a picture
+    Ctrl+Z         Undo last edit or a draft cleared with Esc
+
+  Editing a longer message
+    Home / Ctrl+A  Go to start of line
+    End / Ctrl+E   Go to end of line
+    Alt+← / Alt+→  Move by word
+    ↑ ↓            Move up or down by line
+    Ctrl+K         Delete to end of line
+    Ctrl+U         Delete to start of line
+    Ctrl+W         Delete a word (also Alt+Backspace)
+
+  Looking back
+    ↑ ↓            Empty box: move through conversation
+    Alt+↑ / Alt+↓  Jump between your own requests
+    Ctrl+O         See details of the focused step
+    Ctrl+P         Open the result
+    Ctrl+F         Find words in this conversation
+    Ctrl+Y         Copy the focused answer or request
+    Esc twice      Empty box: go back or try last again
+
+  Conversations, stopping & screen
+    Ctrl+R         Open past conversations
+    Ctrl+N         Start a new conversation
+    Esc            Go back, cancel, or stop work
+    Ctrl+C twice   Stop the work and leave Biv
+    Ctrl+L         Redraw the screen if it looks broken
+    ?              Open this help on an empty box
+
+  ────────────────────────────────────────────────────────────
+  Things you can simply say
+    “What do you remember?”
+      See the list of what Biv remembers
+    “Remember that I like tables”
+      Save a preference for Biv to keep
+    “Forget that I like tables”
+      Forget one remembered note
+    “Erase everything you remember”
+      Erase all remembered notes (asks first)
+    “Use Claude for this conversation”
+      Choose a plan for this chat (same as /model)
+
+  ────────────────────────────────────────────────────────────
+  Commands
+    /new        Start a conversation
+    /resume     Continue a past conversation
+    /stop       Stop this work
+    /login      Connect an account
+    /logout     Disconnect an account
+    /limits     See remaining usage
+    /model      Choose plan for this conversation
+    /export     Save a conversation
+    /language   Choose a language
+    /help       See what Biv can do
+    /quit       Leave screen (work keeps running)

@@ -1,0 +1,40 @@
+  ╭─ Which plan answers this conversation ────────────────────────── /model ─╮
+  ▌ ◌ Checking current setting…                                              │
+  ▌                                                                          │
+  ▌ ▸ ● Let Biv choose (recommended)                                         │
+  ▌     Picks by the kind of work and switches when a plan runs low          │
+  ▌   ○ ChatGPT plan                                                         │
+  ▌   ○ Claude plan                                                          │
+  ▌                                                                          │
+  ▌ Enter Choose · ↑↓ Move · Esc Close                                       │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+  ╭─ Which plan answers this conversation ────────────────────────── /model ─╮
+  ▌ · Last reply: ChatGPT                                                    │
+  ▌                                                                          │
+  ▌   ○ Let Biv choose (recommended)                                         │
+  ▌     Picks by the kind of work and switches when a plan runs low          │
+  ▌   ○ ChatGPT plan  ✓ In use                                               │
+  ▌ ▸ ● Claude plan  Not connected · Enter to sign in                        │
+  ▌                                                                          │
+  ▌ Enter Choose · ↑↓ Move · Esc Close                                       │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+  ╭─ Which plan answers this conversation ────────────────────────── /model ─╮
+  ▌ · Last reply: Claude                                                     │
+  ▌                                                                          │
+  ▌   ○ Let Biv choose (recommended)                                         │
+  ▌     Picks by the kind of work and switches when a plan runs low          │
+  ▌   ○ ChatGPT plan                                                         │
+  ▌ ▸ ● Claude plan  ✓ In use                                                │
+  ▌                                                                          │
+  ▌ · Current work stays as it is; this applies from your next message.      │
+  ▌                                                                          │
+  ▌ Enter Choose · ↑↓ Move · Esc Close                                       │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+Which plan answers this conversation
+▸ Claude plan · Esc Close
+
+Which plan answers this conversation
+◌ Checking current setting… · Esc Close

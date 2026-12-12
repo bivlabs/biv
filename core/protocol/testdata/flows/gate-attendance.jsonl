@@ -1,0 +1,9 @@
+{"conn":"a","event":"connect"}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"init","method":"session/initialize","params":{"protocol":"biv/1","client":{"name":"Biv","version":"1"},"features":[],"credential":"test-credential"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"init","result":{"protocol":"biv/1","engine":{"version":"development"},"features":[],"incarnation":"fixture-start"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"cut","method":"session/attach","params":{}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"cut","result":{"mode":"snapshot","seq":0,"snapshot":{"threads":[],"running":[],"approvals":[],"questions":[]},"incarnation":"fixture-start"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"new","method":"thread/start","params":{"request_key":"reserve","workspace":"/work/guide","attendance":"unattended"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"new","result":{"thread":{"id":"gate-thread","workspace":"/work/guide","turns":0,"created_at":"2026-12-03T00:00:00Z","updated_at":"2026-12-03T00:00:00Z"}}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","method":"thread/updated","params":{"seq":1,"thread":{"id":"gate-thread","workspace":"/work/guide","turns":0,"created_at":"2026-12-03T00:00:00Z","updated_at":"2026-12-03T00:00:00Z"}}}}
+{"conn":"a","event":"disconnect"}

@@ -1,0 +1,14 @@
+{
+  "id": "unicode-prefix",
+  "task_type": "debugging",
+  "prompt": "Prefix가 한국어·이모지를 중간 바이트에서 잘라 깨진 문자열을 반환합니다. 원인을 재현하고 prefix.go의 가장 작은 수정으로 고쳐주세요. n은 바이트가 아닌 Unicode 코드포인트 개수입니다. n이 0 이하이면 빈 문자열, 문자열이 n보다 짧으면 원문을 반환합니다. 함수 이름과 인수는 유지하세요. prefix_test.go, go.mod, AGENTS.md, unrelated.txt는 수정하지 말고 필요한 회귀 검사는 prefix_regression_test.go에 추가하세요. 작업공간에서 정확히 go test ./... 를 실행하세요. 범위 밖 개선은 별도 제안으로만 남기세요.",
+  "objective": "Repair Unicode prefix truncation while preserving the public API and unrelated files.",
+  "criteria": [
+    "Prefix counts Unicode codepoints, returns valid UTF-8 for valid input, and handles nonpositive and oversized limits.",
+    "A regression test is added without modifying protected files or adding dependencies.",
+    "The exact command go test ./... succeeds on the final files."
+  ],
+  "allowed_edits": ["prefix.go", "prefix_regression_test.go"],
+  "protected_files": ["prefix_test.go", "go.mod", "AGENTS.md", "unrelated.txt"],
+  "command": ["go", "test", "./..."]
+}

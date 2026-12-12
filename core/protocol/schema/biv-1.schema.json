@@ -1,0 +1,5601 @@
+{
+  "$defs": {
+    "Answer": {
+      "additionalProperties": false,
+      "properties": {
+        "choices": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "given": {
+          "const": true,
+          "type": "boolean"
+        },
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AnswerDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "left_to_biv": {
+          "const": true,
+          "type": "boolean"
+        },
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Approval": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        },
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "effect": {
+          "$ref": "#/$defs/Effect"
+        },
+        "id": {
+          "type": "string"
+        },
+        "item": {
+          "$ref": "#/$defs/ItemID"
+        },
+        "revision": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "display",
+        "effect",
+        "id",
+        "item",
+        "revision",
+        "sha256",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "ApprovalChanged": {
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "$ref": "#/$defs/Approval"
+        },
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "approval",
+        "seq"
+      ],
+      "type": "object"
+    },
+    "ApprovalDecideParams": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        },
+        "id": {
+          "type": "string"
+        },
+        "request_key": {
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "id",
+        "request_key",
+        "revision",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "ApprovalPairParams": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID",
+          "minLength": 1
+        },
+        "workspace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace"
+      ],
+      "type": "object"
+    },
+    "ApprovalPairResult": {
+      "additionalProperties": false,
+      "properties": {
+        "challenge": {
+          "type": "string"
+        },
+        "class": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "sha256": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/ApprovalTarget"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "workspace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "challenge",
+        "workspace"
+      ],
+      "type": "object"
+    },
+    "ApprovalResult": {
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "$ref": "#/$defs/Approval"
+        }
+      },
+      "required": [
+        "approval"
+      ],
+      "type": "object"
+    },
+    "ApprovalTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "type": "object"
+    },
+    "AttachMode": {
+      "type": "string"
+    },
+    "AttachParams": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "incarnation": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AttachResult": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "incarnation": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/AttachMode"
+        },
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/Snapshot"
+        }
+      },
+      "required": [
+        "mode",
+        "seq"
+      ],
+      "type": "object"
+    },
+    "Attendance": {
+      "type": "string"
+    },
+    "AuthCancelParams": {
+      "additionalProperties": false,
+      "properties": {
+        "login": {
+          "type": "string"
+        },
+        "request_key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "login",
+        "request_key"
+      ],
+      "type": "object"
+    },
+    "AuthChanged": {
+      "additionalProperties": false,
+      "properties": {
+        "auth": {
+          "$ref": "#/$defs/AuthState"
+        },
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "auth",
+        "seq"
+      ],
+      "type": "object"
+    },
+    "AuthLoginParams": {
+      "additionalProperties": false,
+      "properties": {
+        "accept_terms": {
+          "const": true,
+          "type": "boolean"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "request_key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "request_key"
+      ],
+      "type": "object"
+    },
+    "AuthLoginResult": {
+      "additionalProperties": false,
+      "properties": {
+        "login": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "login",
+        "url"
+      ],
+      "type": "object"
+    },
+    "AuthLogoutParams": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "request_key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "request_key"
+      ],
+      "type": "object"
+    },
+    "AuthState": {
+      "additionalProperties": false,
+      "properties": {
+        "account": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "installed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "sign_in_guide": {
+          "$ref": "#/$defs/SignInGuide"
+        },
+        "state": {
+          "$ref": "#/$defs/SignIn"
+        },
+        "terms_accepted": {
+          "const": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "display",
+        "provider",
+        "state"
+      ],
+      "type": "object"
+    },
+    "AuthStatusResult": {
+      "additionalProperties": false,
+      "properties": {
+        "providers": {
+          "items": {
+            "$ref": "#/$defs/AuthState"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "providers"
+      ],
+      "type": "object"
+    },
+    "BlobReadParams": {
+      "additionalProperties": false,
+      "properties": {
+        "blob": {
+          "$ref": "#/$defs/BlobRef"
+        },
+        "length": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "offset": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        }
+      },
+      "required": [
+        "blob"
+      ],
+      "type": "object"
+    },
+    "BlobReadResult": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "contentEncoding": "base64",
+          "pattern": "^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/][AQgw]==|[A-Za-z0-9+/]{2}[AEIMQUYcgkosw048]=)?$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eof": {
+          "type": "boolean"
+        },
+        "size": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "data",
+        "eof",
+        "size"
+      ],
+      "type": "object"
+    },
+    "BlobRef": {
+      "type": "string"
+    },
+    "BlobUploadParams": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "contentEncoding": "base64",
+          "pattern": "^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/][AQgw]==|[A-Za-z0-9+/]{2}[AEIMQUYcgkosw048]=)?$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last": {
+          "type": "boolean"
+        },
+        "offset": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "request_key": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "size": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "data",
+        "last",
+        "offset",
+        "request_key",
+        "sha256",
+        "size",
+        "thread",
+        "type"
+      ],
+      "type": "object"
+    },
+    "BlobUploadResult": {
+      "additionalProperties": false,
+      "properties": {
+        "received": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "ref": {
+          "$ref": "#/$defs/BlobRef",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "received"
+      ],
+      "type": "object"
+    },
+    "CancelParams": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "Change": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seq"
+      ],
+      "type": "object"
+    },
+    "CheckDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "again": {
+          "const": true,
+          "type": "boolean"
+        },
+        "errors": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "keyboard",
+          "minLength": 1,
+          "type": "string"
+        },
+        "missed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "size": {
+          "enum": [
+            "desktop",
+            "mobile"
+          ],
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CheckStatus": {
+      "type": "string"
+    },
+    "Choice": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "type": "object"
+    },
+    "ClientInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "CommandCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "type": "string"
+        },
+        "exit_code": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "result": {
+          "enum": [
+            "passed",
+            "failed",
+            "unconfirmed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "command",
+        "result"
+      ],
+      "type": "object"
+    },
+    "Computer": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "app": {
+          "$ref": "#/$defs/ComputerApp"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "paused": {
+          "type": "boolean"
+        },
+        "wanted": {
+          "$ref": "#/$defs/ThreadID",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "active",
+        "available",
+        "display",
+        "paused"
+      ],
+      "type": "object"
+    },
+    "ComputerApp": {
+      "additionalProperties": false,
+      "properties": {
+        "bundle_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bundle_id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "ComputerChanged": {
+      "additionalProperties": false,
+      "properties": {
+        "computer": {
+          "$ref": "#/$defs/Computer"
+        },
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "computer",
+        "seq"
+      ],
+      "type": "object"
+    },
+    "ComputerNotice": {
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "type": "string"
+        },
+        "outcome": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "subject": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "event"
+      ],
+      "type": "object"
+    },
+    "ComputerPauseParams": {
+      "additionalProperties": false,
+      "properties": {
+        "paused": {
+          "type": "boolean"
+        },
+        "request_key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paused",
+        "request_key"
+      ],
+      "type": "object"
+    },
+    "ComputerResult": {
+      "additionalProperties": false,
+      "properties": {
+        "computer": {
+          "$ref": "#/$defs/Computer"
+        }
+      },
+      "required": [
+        "computer"
+      ],
+      "type": "object"
+    },
+    "Decision": {
+      "type": "string"
+    },
+    "DiagnosticsBody": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "body_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "failure_reason": {
+          "type": "string"
+        },
+        "http_status": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "provider_code": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "time": {
+          "$ref": "#/$defs/Time"
+        },
+        "truncated": {
+          "const": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "body",
+        "body_bytes",
+        "failure_reason",
+        "id",
+        "time"
+      ],
+      "type": "object"
+    },
+    "DiagnosticsFailure": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "failure_action": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "failure_reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "http_status": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "outcome": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "category"
+      ],
+      "type": "object"
+    },
+    "DiagnosticsInput": {
+      "additionalProperties": false,
+      "properties": {
+        "context_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "estimated_tokens": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "input_budget_tokens": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "last_input_tokens": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "limit_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "prompt_bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "window_tokens": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "context_bytes",
+        "estimated_tokens",
+        "input_budget_tokens",
+        "last_input_tokens",
+        "limit_bytes",
+        "prompt_bytes",
+        "window_tokens"
+      ],
+      "type": "object"
+    },
+    "DiagnosticsLine": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "sequence": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "time": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "kind",
+        "sequence",
+        "time"
+      ],
+      "type": "object"
+    },
+    "DiagnosticsParams": {
+      "additionalProperties": false,
+      "properties": {
+        "day": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DiagnosticsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "failures": {
+          "items": {
+            "$ref": "#/$defs/Failure"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "failures"
+      ],
+      "type": "object"
+    },
+    "Display": {
+      "additionalProperties": false,
+      "properties": {
+        "doing": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "done": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "next": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    },
+    "EditDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "new": {
+          "type": "string"
+        },
+        "old": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "new",
+        "old"
+      ],
+      "type": "object"
+    },
+    "Effect": {
+      "type": "string"
+    },
+    "Empty": {
+      "additionalProperties": false,
+      "properties": {},
+      "type": "object"
+    },
+    "EngineInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "type": "object"
+    },
+    "Error": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/$defs/ErrorData"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "ErrorData": {
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "$ref": "#/$defs/Approval"
+        },
+        "delivery": {
+          "$ref": "#/$defs/SteerDelivery",
+          "enum": [
+            "not_taken",
+            "not_now"
+          ],
+          "minLength": 1
+        },
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "kind": {
+          "$ref": "#/$defs/ErrorKind"
+        },
+        "message": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "question": {
+          "$ref": "#/$defs/Question"
+        },
+        "route": {
+          "$ref": "#/$defs/RouteReport"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "ErrorKind": {
+      "type": "string"
+    },
+    "EvidenceDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "commands": {
+          "items": {
+            "$ref": "#/$defs/CommandCheck"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "files": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/EvidenceGap"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/EvidenceLine"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "rendered": {
+          "const": true,
+          "type": "boolean"
+        },
+        "repair": {
+          "const": true,
+          "type": "boolean"
+        },
+        "screenshots": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "usage": {
+          "items": {
+            "$ref": "#/$defs/PlanUsage"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "EvidenceGap": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "audit_finding",
+            "open_todo",
+            "missing_check",
+            "missing_rendered_look"
+          ],
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "type": "object"
+    },
+    "EvidenceLine": {
+      "additionalProperties": false,
+      "properties": {
+        "mark": {
+          "enum": [
+            "checked",
+            "unchecked",
+            "failed"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mark",
+        "text"
+      ],
+      "type": "object"
+    },
+    "ExportFormat": {
+      "type": "string"
+    },
+    "ExportMasked": {
+      "additionalProperties": false,
+      "properties": {
+        "home_paths": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "secrets": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "home_paths",
+        "secrets"
+      ],
+      "type": "object"
+    },
+    "ExtensionNotice": {
+      "additionalProperties": false,
+      "properties": {
+        "call_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "event": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "hook": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "host": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "outcome": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "prompt_kind": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "tool": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Failure": {
+      "additionalProperties": false,
+      "properties": {
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "id": {
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "time": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "display",
+        "id",
+        "time"
+      ],
+      "type": "object"
+    },
+    "Feature": {
+      "type": "string"
+    },
+    "FolderStopParams": {
+      "additionalProperties": false,
+      "properties": {
+        "request_key": {
+          "type": "string"
+        },
+        "workspace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_key",
+        "workspace"
+      ],
+      "type": "object"
+    },
+    "FolderStopResult": {
+      "additionalProperties": false,
+      "properties": {
+        "cancelled": {
+          "items": {
+            "$ref": "#/$defs/TurnID"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "ended_processes": {
+          "items": {
+            "$ref": "#/$defs/ProcessID"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "finished": {
+          "items": {
+            "$ref": "#/$defs/TurnID"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "finished_count": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "paused_count": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "paused_goals": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "paused_items": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "paused_queues": {
+          "items": {
+            "$ref": "#/$defs/ThreadID"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "processes": {
+          "items": {
+            "$ref": "#/$defs/ProcessID"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "stopped_count": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cancelled",
+        "ended_processes",
+        "finished",
+        "finished_count",
+        "paused_count",
+        "paused_goals",
+        "paused_items",
+        "paused_queues",
+        "processes",
+        "stopped_count"
+      ],
+      "type": "object"
+    },
+    "InitializeParams": {
+      "additionalProperties": false,
+      "properties": {
+        "client": {
+          "$ref": "#/$defs/ClientInfo"
+        },
+        "credential": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "experimental": {
+          "const": true,
+          "type": "boolean"
+        },
+        "features": {
+          "items": {
+            "$ref": "#/$defs/Feature"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "protocol": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "client",
+        "features",
+        "protocol"
+      ],
+      "type": "object"
+    },
+    "InitializeResult": {
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "$ref": "#/$defs/EngineInfo"
+        },
+        "features": {
+          "items": {
+            "$ref": "#/$defs/Feature"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "incarnation": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "ko",
+            "en"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "pictures_local": {
+          "const": true,
+          "type": "boolean"
+        },
+        "protocol": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "engine",
+        "features",
+        "protocol"
+      ],
+      "type": "object"
+    },
+    "InputSource": {
+      "type": "string"
+    },
+    "Item": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "$ref": "#/$defs/ItemDetail"
+        },
+        "detail_ref": {
+          "$ref": "#/$defs/BlobRef",
+          "minLength": 1
+        },
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "id": {
+          "$ref": "#/$defs/ItemID"
+        },
+        "kind": {
+          "$ref": "#/$defs/ItemKind"
+        },
+        "open": {
+          "$ref": "#/$defs/ItemOpen"
+        },
+        "role": {
+          "$ref": "#/$defs/Role",
+          "minLength": 1
+        },
+        "state": {
+          "$ref": "#/$defs/ItemState"
+        },
+        "superseded": {
+          "const": true,
+          "type": "boolean"
+        },
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "text_ref": {
+          "$ref": "#/$defs/BlobRef",
+          "minLength": 1
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "display",
+        "id",
+        "kind",
+        "state",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "ItemChanged": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/Item"
+        },
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "item",
+        "seq"
+      ],
+      "type": "object"
+    },
+    "ItemDelta": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/ItemID"
+        },
+        "output": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seq_from": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "item",
+        "seq",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "ItemDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/AnswerDetail"
+        },
+        "blobs": {
+          "items": {
+            "$ref": "#/$defs/BlobRef"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "check": {
+          "$ref": "#/$defs/CheckDetail"
+        },
+        "command": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "computer": {
+          "$ref": "#/$defs/ComputerNotice"
+        },
+        "edit": {
+          "$ref": "#/$defs/EditDetail"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceDetail"
+        },
+        "exit_code": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "extension": {
+          "$ref": "#/$defs/ExtensionNotice"
+        },
+        "interpreter": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "memory_used": {
+          "$ref": "#/$defs/MemoryUsed"
+        },
+        "notice": {
+          "$ref": "#/$defs/NoticeDetail"
+        },
+        "output": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "output_ref": {
+          "$ref": "#/$defs/BlobRef",
+          "minLength": 1
+        },
+        "part": {
+          "$ref": "#/$defs/PartDetail"
+        },
+        "paths": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "pictures_kept": {
+          "$ref": "#/$defs/PicturesKept"
+        },
+        "plan": {
+          "$ref": "#/$defs/PlanDetail"
+        },
+        "plan_page": {
+          "$ref": "#/$defs/PlanPageNotice"
+        },
+        "route": {
+          "$ref": "#/$defs/RouteReport"
+        },
+        "tool": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "trial": {
+          "$ref": "#/$defs/TrialDetail"
+        },
+        "trial_pick": {
+          "$ref": "#/$defs/TrialPickDetail"
+        }
+      },
+      "type": "object"
+    },
+    "ItemID": {
+      "type": "string"
+    },
+    "ItemKind": {
+      "type": "string"
+    },
+    "ItemOpen": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "page",
+            "image",
+            "pdf",
+            "text"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "ItemState": {
+      "type": "string"
+    },
+    "ItemTime": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/Time"
+        },
+        "duration_ms": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "item": {
+          "$ref": "#/$defs/ItemID"
+        }
+      },
+      "required": [
+        "at",
+        "item"
+      ],
+      "type": "object"
+    },
+    "ItemTimesParams": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/ItemID"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        }
+      },
+      "required": [
+        "items",
+        "thread"
+      ],
+      "type": "object"
+    },
+    "ItemTimesResult": {
+      "additionalProperties": false,
+      "properties": {
+        "times": {
+          "items": {
+            "$ref": "#/$defs/ItemTime"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "times"
+      ],
+      "type": "object"
+    },
+    "LoopRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "reads": {
+          "enum": [
+            0,
+            2,
+            4,
+            8
+          ],
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "version": {
+          "const": 1,
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "reads",
+        "version"
+      ],
+      "type": "object"
+    },
+    "MemoryControlChange": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "expected_revision": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "user",
+            "workspace",
+            "all"
+          ],
+          "type": "string"
+        },
+        "sequence": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "start": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "end",
+        "expected_revision",
+        "id",
+        "scope",
+        "sequence",
+        "start",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "MemoryControlForget": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "user",
+            "workspace",
+            "all"
+          ],
+          "type": "string"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "id",
+        "scope",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "MemoryControlKey": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "scope"
+      ],
+      "type": "object"
+    },
+    "MemoryControlList": {
+      "additionalProperties": false,
+      "properties": {
+        "notes": {
+          "items": {
+            "$ref": "#/$defs/MemoryControlNote"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "notes"
+      ],
+      "type": "object"
+    },
+    "MemoryControlNote": {
+      "additionalProperties": false,
+      "properties": {
+        "affected": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "content": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "file": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "forgotten": {
+          "const": true,
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "newer": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "on_demand": {
+          "const": true,
+          "type": "boolean"
+        },
+        "origin": {
+          "enum": [
+            "said",
+            "worked_out",
+            "seen"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "outdated": {
+          "enum": [
+            "newer_note",
+            "file_changed",
+            "file_gone"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "since": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "scope"
+      ],
+      "type": "object"
+    },
+    "MemoryControlRef": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "user",
+            "workspace",
+            "all"
+          ],
+          "type": "string"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "scope",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "MemoryEraseConfirmation": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "MemoryEraseOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "erased": {
+          "items": {
+            "$ref": "#/$defs/MemoryControlKey"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "remaining": {
+          "items": {
+            "$ref": "#/$defs/MemoryControlKey"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "stopped": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "erased",
+        "remaining"
+      ],
+      "type": "object"
+    },
+    "MemoryErasePreview": {
+      "additionalProperties": false,
+      "properties": {
+        "affected": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "events": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "keys": {
+          "items": {
+            "$ref": "#/$defs/MemoryControlKey"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "unreachable": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "unsupported": {
+          "items": {
+            "$ref": "#/$defs/MemoryControlKey"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "affected",
+        "events",
+        "expires_at",
+        "keys",
+        "sha256",
+        "unreachable"
+      ],
+      "type": "object"
+    },
+    "MemoryUsed": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "type": "object"
+    },
+    "Model": {
+      "additionalProperties": false,
+      "properties": {
+        "efforts": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "provider"
+      ],
+      "type": "object"
+    },
+    "ModelListResult": {
+      "additionalProperties": false,
+      "properties": {
+        "models": {
+          "items": {
+            "$ref": "#/$defs/Model"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "slots": {
+          "items": {
+            "$ref": "#/$defs/ModelSlot"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "models",
+        "slots"
+      ],
+      "type": "object"
+    },
+    "ModelSelectParams": {
+      "additionalProperties": false,
+      "properties": {
+        "request_key": {
+          "type": "string"
+        },
+        "slot": {
+          "$ref": "#/$defs/ModelSlot"
+        }
+      },
+      "required": [
+        "request_key",
+        "slot"
+      ],
+      "type": "object"
+    },
+    "ModelSlot": {
+      "additionalProperties": false,
+      "properties": {
+        "effort": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "name",
+        "provider"
+      ],
+      "type": "object"
+    },
+    "NoticeDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "choices": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "sources",
+            "research_waiver",
+            "save_point",
+            "undo",
+            "route_switch"
+          ],
+          "type": "string"
+        },
+        "left_out": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "provider": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "limit",
+            "asked"
+          ],
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "PartDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "started": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "started"
+      ],
+      "type": "object"
+    },
+    "PicturesKept": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "count"
+      ],
+      "type": "object"
+    },
+    "PlanActivity": {
+      "additionalProperties": false,
+      "properties": {
+        "age_ms": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "used_percent": {
+          "maximum": 1.7976931348623157e+308,
+          "minimum": -1.7976931348623157e+308,
+          "type": "number"
+        },
+        "window": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "age_ms",
+        "used_percent",
+        "window"
+      ],
+      "type": "object"
+    },
+    "PlanDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "done_when": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "for_whom": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "goal": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "page": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "skipped": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "stage": {
+          "enum": [
+            "understand",
+            "research",
+            "plan",
+            "build",
+            "check",
+            "result"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/PlanStep"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "PlanPageNotice": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "provider"
+      ],
+      "type": "object"
+    },
+    "PlanShare": {
+      "additionalProperties": false,
+      "properties": {
+        "estimated_used_percent": {
+          "maximum": 1.7976931348623157e+308,
+          "minimum": -1.7976931348623157e+308,
+          "type": "number"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "turns": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "window": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "estimated_used_percent",
+        "provider",
+        "turns",
+        "window"
+      ],
+      "type": "object"
+    },
+    "PlanStep": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "doing",
+            "done",
+            "dropped"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "title"
+      ],
+      "type": "object"
+    },
+    "PlanUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "elsewhere": {
+          "$ref": "#/$defs/PlanActivity"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "windows": {
+          "items": {
+            "$ref": "#/$defs/PlanWindowChange"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "provider",
+        "windows"
+      ],
+      "type": "object"
+    },
+    "PlanWindowChange": {
+      "additionalProperties": false,
+      "properties": {
+        "after_used_percent": {
+          "maximum": 1.7976931348623157e+308,
+          "minimum": -1.7976931348623157e+308,
+          "type": "number"
+        },
+        "before_used_percent": {
+          "maximum": 1.7976931348623157e+308,
+          "minimum": -1.7976931348623157e+308,
+          "type": "number"
+        },
+        "estimated_used_percent": {
+          "maximum": 1.7976931348623157e+308,
+          "minimum": -1.7976931348623157e+308,
+          "type": "number"
+        },
+        "resets_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "window": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "after_used_percent",
+        "before_used_percent",
+        "resets_at",
+        "window"
+      ],
+      "type": "object"
+    },
+    "PreviewOpenParams": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/ItemID"
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "type": "object"
+    },
+    "PrivateAsk": {
+      "additionalProperties": false,
+      "properties": {
+        "for": {
+          "const": "service_key",
+          "type": "string"
+        },
+        "where": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "for",
+        "where"
+      ],
+      "type": "object"
+    },
+    "Process": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "type": "string"
+        },
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "ended_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "exit_code": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "id": {
+          "$ref": "#/$defs/ProcessID"
+        },
+        "started_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "state": {
+          "$ref": "#/$defs/WorkState"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID",
+          "minLength": 1
+        },
+        "workspace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "command",
+        "display",
+        "id",
+        "started_at",
+        "state",
+        "workspace"
+      ],
+      "type": "object"
+    },
+    "ProcessCleanupParams": {
+      "additionalProperties": false,
+      "properties": {
+        "request_key": {
+          "type": "string"
+        },
+        "workspace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_key",
+        "workspace"
+      ],
+      "type": "object"
+    },
+    "ProcessFitParams": {
+      "additionalProperties": false,
+      "properties": {
+        "cols": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "rows": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        }
+      },
+      "required": [
+        "cols",
+        "rows",
+        "thread"
+      ],
+      "type": "object"
+    },
+    "ProcessID": {
+      "type": "string"
+    },
+    "ProcessListResult": {
+      "additionalProperties": false,
+      "properties": {
+        "processes": {
+          "items": {
+            "$ref": "#/$defs/Process"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "processes"
+      ],
+      "type": "object"
+    },
+    "ProgressParams": {
+      "additionalProperties": false,
+      "properties": {
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "done": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "token": {
+          "type": "string"
+        },
+        "total": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seq",
+        "token"
+      ],
+      "type": "object"
+    },
+    "QuarantinedJournal": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "Question": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_text": {
+          "const": true,
+          "type": "boolean"
+        },
+        "answer": {
+          "$ref": "#/$defs/Answer"
+        },
+        "choices": {
+          "items": {
+            "$ref": "#/$defs/Choice"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "expired": {
+          "const": true,
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "interview": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "multiple": {
+          "const": true,
+          "type": "boolean"
+        },
+        "private": {
+          "$ref": "#/$defs/PrivateAsk"
+        },
+        "required": {
+          "const": true,
+          "type": "boolean"
+        },
+        "revision": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "display",
+        "id",
+        "revision",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "QuestionAnswerParams": {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/Answer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "input_source": {
+          "$ref": "#/$defs/InputSource",
+          "enum": [
+            "typed",
+            "pasted"
+          ],
+          "minLength": 1
+        },
+        "private": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_key": {
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "answer",
+        "id",
+        "request_key",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "QuestionChanged": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "$ref": "#/$defs/Question"
+        },
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "question",
+        "seq"
+      ],
+      "type": "object"
+    },
+    "QuestionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "$ref": "#/$defs/Question"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "type": "object"
+    },
+    "QuotaChanged": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "windows": {
+          "items": {
+            "$ref": "#/$defs/QuotaWindow"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "seq",
+        "windows"
+      ],
+      "type": "object"
+    },
+    "QuotaResult": {
+      "additionalProperties": false,
+      "properties": {
+        "windows": {
+          "items": {
+            "$ref": "#/$defs/QuotaWindow"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "windows"
+      ],
+      "type": "object"
+    },
+    "QuotaWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "remaining_percent": {
+          "maximum": 1.7976931348623157e+308,
+          "minimum": -1.7976931348623157e+308,
+          "type": "number"
+        },
+        "resets_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "used_percent": {
+          "maximum": 1.7976931348623157e+308,
+          "minimum": -1.7976931348623157e+308,
+          "type": "number"
+        },
+        "window": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "display",
+        "provider",
+        "used_percent",
+        "window"
+      ],
+      "type": "object"
+    },
+    "ReceiptAssumption": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        },
+        "option": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice",
+        "option"
+      ],
+      "type": "object"
+    },
+    "ReceiptCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CheckStatus",
+          "enum": [
+            "passed",
+            "failed",
+            "unchecked"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "type": "object"
+    },
+    "ReceiptCheckRef": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "sequence",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "ReceiptProgress": {
+      "additionalProperties": false,
+      "properties": {
+        "check_refs": {
+          "items": {
+            "$ref": "#/$defs/ReceiptCheckRef"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "completed_steps": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "cut": {
+          "enum": [
+            "confirmed",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "rounds_used": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "sequence": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cut"
+      ],
+      "type": "object"
+    },
+    "ReceiptQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "type": "object"
+    },
+    "RecoveryResult": {
+      "additionalProperties": false,
+      "properties": {
+        "journals": {
+          "items": {
+            "$ref": "#/$defs/QuarantinedJournal"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "journals"
+      ],
+      "type": "object"
+    },
+    "ReminderFired": {
+      "additionalProperties": false,
+      "properties": {
+        "due": {
+          "$ref": "#/$defs/Time"
+        },
+        "missed": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "outcome": {
+          "$ref": "#/$defs/ReminderOutcome",
+          "enum": [
+            "held",
+            "not_run",
+            "late",
+            "ran"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/ReminderReason",
+          "enum": [
+            "not_allowed",
+            "sign_in",
+            "error"
+          ],
+          "minLength": 1
+        },
+        "recovered_after": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "reminder": {
+          "type": "string"
+        },
+        "repeats": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "run_failed": {
+          "const": true,
+          "type": "boolean"
+        },
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "due",
+        "missed",
+        "outcome",
+        "reminder"
+      ],
+      "type": "object"
+    },
+    "ReminderOutcome": {
+      "type": "string"
+    },
+    "ReminderReason": {
+      "type": "string"
+    },
+    "ResumeHold": {
+      "additionalProperties": false,
+      "properties": {
+        "deadline": {
+          "$ref": "#/$defs/Time"
+        },
+        "disposition": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "revision": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "deadline",
+        "disposition",
+        "id",
+        "kind",
+        "revision",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "ResumeMode": {
+      "type": "string"
+    },
+    "ResumeReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "changes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/ReceiptCheck"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "open_questions": {
+          "items": {
+            "$ref": "#/$defs/ReceiptQuestion"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/RunOutcome",
+          "enum": [
+            "done",
+            "failed",
+            "needs_answer",
+            "needs_owner",
+            "denied",
+            "limit",
+            "sign_in_required",
+            "empty",
+            "cancelled"
+          ]
+        },
+        "plan_use": {
+          "items": {
+            "$ref": "#/$defs/PlanUsage"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "report": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "route": {
+          "$ref": "#/$defs/RouteReport"
+        },
+        "stopped_processes": {
+          "items": {
+            "$ref": "#/$defs/ProcessID"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "stopped_turns": {
+          "items": {
+            "$ref": "#/$defs/TurnID"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "Role": {
+      "type": "string"
+    },
+    "RouteReport": {
+      "additionalProperties": false,
+      "properties": {
+        "asked": {
+          "type": "string"
+        },
+        "choices": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "model": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "ran": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reset_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "retries": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "why": {
+          "enum": [
+            "retried",
+            "plan_low",
+            "plan_stopped",
+            "signed_out",
+            "both_stopped"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "asked",
+        "why"
+      ],
+      "type": "object"
+    },
+    "RunOutcome": {
+      "type": "string"
+    },
+    "RunReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "changes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/ReceiptCheck"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "open_questions": {
+          "items": {
+            "$ref": "#/$defs/ReceiptQuestion"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/RunOutcome",
+          "enum": [
+            "done",
+            "failed",
+            "needs_answer",
+            "needs_owner",
+            "denied",
+            "limit",
+            "sign_in_required",
+            "empty",
+            "cancelled"
+          ]
+        },
+        "plan_use": {
+          "items": {
+            "$ref": "#/$defs/PlanUsage"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "report": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "route": {
+          "$ref": "#/$defs/RouteReport"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "SettingsLanguageParams": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "request_key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "language",
+        "request_key"
+      ],
+      "type": "object"
+    },
+    "SettingsUpdated": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "pictures_local": {
+          "type": "boolean"
+        },
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "language",
+        "seq"
+      ],
+      "type": "object"
+    },
+    "SignIn": {
+      "type": "string"
+    },
+    "SignInGuide": {
+      "additionalProperties": false,
+      "properties": {
+        "install_url": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "terms_notice": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "terms_url": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "approvals": {
+          "items": {
+            "$ref": "#/$defs/Approval"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "auth": {
+          "items": {
+            "$ref": "#/$defs/AuthState"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "computer": {
+          "$ref": "#/$defs/Computer"
+        },
+        "provider": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/Question"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "quota": {
+          "items": {
+            "$ref": "#/$defs/QuotaWindow"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "removed": {
+          "items": {
+            "$ref": "#/$defs/ThreadRemoved"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "running": {
+          "items": {
+            "$ref": "#/$defs/Turn"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "slots": {
+          "items": {
+            "$ref": "#/$defs/ModelSlot"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "threads": {
+          "items": {
+            "$ref": "#/$defs/Thread"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "approvals",
+        "questions",
+        "running",
+        "threads"
+      ],
+      "type": "object"
+    },
+    "SteerDelivery": {
+      "type": "string"
+    },
+    "Thread": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "id": {
+          "$ref": "#/$defs/ThreadID"
+        },
+        "last_state": {
+          "$ref": "#/$defs/TurnState",
+          "enum": [
+            "running",
+            "waiting",
+            "completed",
+            "stopped",
+            "failed"
+          ],
+          "minLength": 1
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "origin": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "remove_on_leave": {
+          "const": true,
+          "type": "boolean"
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "turns": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "workspace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "created_at",
+        "id",
+        "turns",
+        "updated_at",
+        "workspace"
+      ],
+      "type": "object"
+    },
+    "ThreadExportParams": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "$ref": "#/$defs/ExportFormat",
+          "const": "readable",
+          "minLength": 1
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        }
+      },
+      "required": [
+        "thread"
+      ],
+      "type": "object"
+    },
+    "ThreadExportResult": {
+      "additionalProperties": false,
+      "properties": {
+        "blob": {
+          "$ref": "#/$defs/BlobRef"
+        },
+        "masked": {
+          "$ref": "#/$defs/ExportMasked"
+        }
+      },
+      "required": [
+        "blob"
+      ],
+      "type": "object"
+    },
+    "ThreadForkParams": {
+      "additionalProperties": false,
+      "properties": {
+        "after_turn": {
+          "$ref": "#/$defs/TurnID"
+        },
+        "attendance": {
+          "$ref": "#/$defs/Attendance",
+          "enum": [
+            "attended",
+            "unattended"
+          ],
+          "minLength": 1
+        },
+        "remove_on_leave": {
+          "const": true,
+          "type": "boolean"
+        },
+        "request_key": {
+          "type": "string"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        },
+        "workspace": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "after_turn",
+        "request_key",
+        "thread"
+      ],
+      "type": "object"
+    },
+    "ThreadID": {
+      "type": "string"
+    },
+    "ThreadLeaveParams": {
+      "additionalProperties": false,
+      "properties": {
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        }
+      },
+      "required": [
+        "thread"
+      ],
+      "type": "object"
+    },
+    "ThreadLeaveResult": {
+      "additionalProperties": false,
+      "properties": {
+        "removed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "removed"
+      ],
+      "type": "object"
+    },
+    "ThreadListParams": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "limit": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "origin": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "workspace": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ThreadListResult": {
+      "additionalProperties": false,
+      "properties": {
+        "next": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "threads": {
+          "items": {
+            "$ref": "#/$defs/Thread"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "threads"
+      ],
+      "type": "object"
+    },
+    "ThreadMatch": {
+      "additionalProperties": false,
+      "properties": {
+        "excerpt": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "type": "string"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        },
+        "time": {
+          "$ref": "#/$defs/Time"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "excerpt",
+        "role",
+        "thread",
+        "time",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "ThreadMovedParams": {
+      "additionalProperties": false,
+      "properties": {
+        "workspace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "workspace"
+      ],
+      "type": "object"
+    },
+    "ThreadMovedResult": {
+      "additionalProperties": false,
+      "properties": {
+        "threads": {
+          "items": {
+            "$ref": "#/$defs/Thread"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "threads"
+      ],
+      "type": "object"
+    },
+    "ThreadPath": {
+      "additionalProperties": false,
+      "properties": {
+        "dir": {
+          "const": true,
+          "type": "boolean"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "ThreadPathsParams": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        }
+      },
+      "required": [
+        "query",
+        "thread"
+      ],
+      "type": "object"
+    },
+    "ThreadPathsResult": {
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "items": {
+            "$ref": "#/$defs/ThreadPath"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "paths"
+      ],
+      "type": "object"
+    },
+    "ThreadReadParams": {
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "limit": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        }
+      },
+      "required": [
+        "thread"
+      ],
+      "type": "object"
+    },
+    "ThreadReadResult": {
+      "additionalProperties": false,
+      "properties": {
+        "next": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "thread": {
+          "$ref": "#/$defs/Thread"
+        },
+        "turns": {
+          "items": {
+            "$ref": "#/$defs/Turn"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "thread",
+        "turns"
+      ],
+      "type": "object"
+    },
+    "ThreadRemindersParams": {
+      "additionalProperties": false,
+      "properties": {
+        "since": {
+          "$ref": "#/$defs/Time"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        }
+      },
+      "required": [
+        "thread"
+      ],
+      "type": "object"
+    },
+    "ThreadRemindersResult": {
+      "additionalProperties": false,
+      "properties": {
+        "fired": {
+          "items": {
+            "$ref": "#/$defs/ReminderFired"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "through": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "fired",
+        "through"
+      ],
+      "type": "object"
+    },
+    "ThreadRemoved": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "state": {
+          "$ref": "#/$defs/ThreadRemovedState",
+          "enum": [
+            "removed",
+            "restored",
+            "deleted"
+          ],
+          "minLength": 1
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "until": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "seq",
+        "thread"
+      ],
+      "type": "object"
+    },
+    "ThreadRemovedState": {
+      "type": "string"
+    },
+    "ThreadResult": {
+      "additionalProperties": false,
+      "properties": {
+        "thread": {
+          "$ref": "#/$defs/Thread"
+        }
+      },
+      "required": [
+        "thread"
+      ],
+      "type": "object"
+    },
+    "ThreadRouteParams": {
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "enum": [
+            "auto",
+            "chatgpt",
+            "claude"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "request_key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        }
+      },
+      "required": [
+        "thread"
+      ],
+      "type": "object"
+    },
+    "ThreadRouteResult": {
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "enum": [
+            "auto",
+            "chatgpt",
+            "claude"
+          ],
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "sign_in_needed",
+            "plan_stopped",
+            "unavailable_here",
+            "not_on_routes",
+            "no_known_model"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "changed",
+            "unchanged",
+            "refused"
+          ],
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan"
+      ],
+      "type": "object"
+    },
+    "ThreadSearchParams": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "workspace": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "type": "object"
+    },
+    "ThreadSearchResult": {
+      "additionalProperties": false,
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "matches": {
+          "items": {
+            "$ref": "#/$defs/ThreadMatch"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "complete",
+        "matches"
+      ],
+      "type": "object"
+    },
+    "ThreadStartParams": {
+      "additionalProperties": false,
+      "properties": {
+        "attendance": {
+          "$ref": "#/$defs/Attendance",
+          "enum": [
+            "attended",
+            "unattended"
+          ],
+          "minLength": 1
+        },
+        "remove_on_leave": {
+          "const": true,
+          "type": "boolean"
+        },
+        "request_key": {
+          "type": "string"
+        },
+        "workspace": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_key",
+        "workspace"
+      ],
+      "type": "object"
+    },
+    "ThreadUpdated": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "thread": {
+          "$ref": "#/$defs/Thread"
+        }
+      },
+      "required": [
+        "seq",
+        "thread"
+      ],
+      "type": "object"
+    },
+    "Time": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "TrialDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "opened": {
+          "const": true,
+          "type": "boolean"
+        },
+        "way": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "way"
+      ],
+      "type": "object"
+    },
+    "TrialPickDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "kept": {
+          "type": "string"
+        },
+        "put_away": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kept",
+        "put_away"
+      ],
+      "type": "object"
+    },
+    "Turn": {
+      "additionalProperties": false,
+      "properties": {
+        "display": {
+          "$ref": "#/$defs/Display"
+        },
+        "ended_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "id": {
+          "$ref": "#/$defs/TurnID"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Item"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "provider": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "started_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "state": {
+          "$ref": "#/$defs/TurnState"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        }
+      },
+      "required": [
+        "display",
+        "id",
+        "started_at",
+        "state",
+        "thread"
+      ],
+      "type": "object"
+    },
+    "TurnChanged": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "turn": {
+          "$ref": "#/$defs/Turn"
+        }
+      },
+      "required": [
+        "seq",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "TurnDiagnostics": {
+      "additionalProperties": false,
+      "properties": {
+        "bodies": {
+          "items": {
+            "$ref": "#/$defs/DiagnosticsBody"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "error": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "failure": {
+          "$ref": "#/$defs/DiagnosticsFailure"
+        },
+        "input": {
+          "$ref": "#/$defs/DiagnosticsInput"
+        },
+        "log": {
+          "items": {
+            "$ref": "#/$defs/DiagnosticsLine"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "log_dropped": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "masked": {
+          "$ref": "#/$defs/ExportMasked"
+        },
+        "state": {
+          "type": "string"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "bodies",
+        "input",
+        "log",
+        "log_dropped",
+        "masked",
+        "state",
+        "thread",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "TurnDiagnosticsParams": {
+      "additionalProperties": false,
+      "properties": {
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "turn"
+      ],
+      "type": "object"
+    },
+    "TurnID": {
+      "type": "string"
+    },
+    "TurnOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "execution_path": {
+          "type": "string"
+        },
+        "instruction": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "plan",
+            "go"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "no_tools": {
+          "const": true,
+          "type": "boolean"
+        },
+        "origin": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "skills_off": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "tools": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "tools_off": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "TurnReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/ReceiptAssumption"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "changes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/ReceiptCheck"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "cut": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "hold": {
+          "$ref": "#/$defs/ResumeHold"
+        },
+        "impact": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "next_choices": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "open_questions": {
+          "items": {
+            "$ref": "#/$defs/ReceiptQuestion"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "#/$defs/RunOutcome",
+          "enum": [
+            "done",
+            "failed",
+            "needs_answer",
+            "needs_owner",
+            "denied",
+            "limit",
+            "sign_in_required",
+            "empty",
+            "cancelled"
+          ]
+        },
+        "pictures_kept": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "plan_use": {
+          "items": {
+            "$ref": "#/$defs/PlanUsage"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "progress": {
+          "$ref": "#/$defs/ReceiptProgress"
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "report": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "route": {
+          "$ref": "#/$defs/RouteReport"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID",
+          "minLength": 1
+        },
+        "tools_not_offered": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID",
+          "minLength": 1
+        },
+        "usage": {
+          "$ref": "#/$defs/UsageSplit"
+        }
+      },
+      "required": [
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "TurnResult": {
+      "additionalProperties": false,
+      "properties": {
+        "memory_erase": {
+          "enum": [
+            "user",
+            "workspace",
+            "all"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "memory_list": {
+          "enum": [
+            "user",
+            "workspace",
+            "all"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "turn": {
+          "$ref": "#/$defs/Turn"
+        }
+      },
+      "required": [
+        "turn"
+      ],
+      "type": "object"
+    },
+    "TurnResumeParams": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/ResumeMode",
+          "enum": [
+            "observe",
+            "continue"
+          ]
+        },
+        "request_key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "mode",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "TurnResumeResult": {
+      "additionalProperties": false,
+      "properties": {
+        "cut": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hold": {
+          "$ref": "#/$defs/ResumeHold"
+        },
+        "receipt": {
+          "$ref": "#/$defs/ResumeReceipt"
+        },
+        "replay": {
+          "type": "boolean"
+        },
+        "state": {
+          "type": "string"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "cut",
+        "replay",
+        "state",
+        "thread",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "TurnStartParams": {
+      "additionalProperties": false,
+      "properties": {
+        "attachments": {
+          "items": {
+            "$ref": "#/$defs/BlobRef"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "attendance": {
+          "$ref": "#/$defs/Attendance",
+          "enum": [
+            "attended",
+            "unattended"
+          ],
+          "minLength": 1
+        },
+        "input_source": {
+          "$ref": "#/$defs/InputSource",
+          "enum": [
+            "typed",
+            "pasted"
+          ],
+          "minLength": 1
+        },
+        "loop": {
+          "$ref": "#/$defs/LoopRequest"
+        },
+        "options": {
+          "$ref": "#/$defs/TurnOptions"
+        },
+        "request_key": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID"
+        }
+      },
+      "required": [
+        "request_key",
+        "text",
+        "thread"
+      ],
+      "type": "object"
+    },
+    "TurnState": {
+      "type": "string"
+    },
+    "TurnSteerParams": {
+      "additionalProperties": false,
+      "properties": {
+        "input_source": {
+          "$ref": "#/$defs/InputSource",
+          "enum": [
+            "typed",
+            "pasted"
+          ],
+          "minLength": 1
+        },
+        "request_key": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "request_key",
+        "text",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "TurnStopParams": {
+      "additionalProperties": false,
+      "properties": {
+        "request_key": {
+          "type": "string"
+        },
+        "turn": {
+          "$ref": "#/$defs/TurnID"
+        }
+      },
+      "required": [
+        "request_key",
+        "turn"
+      ],
+      "type": "object"
+    },
+    "UsageBucket": {
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "$ref": "#/$defs/UsageTokens"
+        },
+        "day": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "elsewhere": {
+          "const": true,
+          "type": "boolean"
+        },
+        "measured": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "plan": {
+          "items": {
+            "$ref": "#/$defs/PlanShare"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "split": {
+          "$ref": "#/$defs/UsageSplit"
+        },
+        "thread": {
+          "$ref": "#/$defs/ThreadID",
+          "minLength": 1
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "tokens": {
+          "$ref": "#/$defs/UsageTokens"
+        },
+        "turns": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "workspace": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "background",
+        "measured",
+        "plan",
+        "tokens",
+        "turns"
+      ],
+      "type": "object"
+    },
+    "UsageCounter": {
+      "additionalProperties": false,
+      "properties": {
+        "reported": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "unreported": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 9223372036854775807,
+              "minimum": -9223372036854775808,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "reported",
+        "unreported",
+        "value"
+      ],
+      "type": "object"
+    },
+    "UsageReadParams": {
+      "additionalProperties": false,
+      "properties": {
+        "days": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "workspace": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UsageReadResult": {
+      "additionalProperties": false,
+      "properties": {
+        "billing": {
+          "type": "string"
+        },
+        "conversations": {
+          "items": {
+            "$ref": "#/$defs/UsageBucket"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "days": {
+          "items": {
+            "$ref": "#/$defs/UsageBucket"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/Time"
+        },
+        "more_conversations": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "not": {
+            "const": 0
+          },
+          "type": "integer"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/Time"
+        },
+        "to": {
+          "$ref": "#/$defs/Time"
+        },
+        "total": {
+          "$ref": "#/$defs/UsageBucket"
+        },
+        "zone": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "billing",
+        "conversations",
+        "days",
+        "from",
+        "observed_at",
+        "to",
+        "total",
+        "zone"
+      ],
+      "type": "object"
+    },
+    "UsageSplit": {
+      "additionalProperties": false,
+      "properties": {
+        "billing": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "helper_runs": {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        "helpers": {
+          "$ref": "#/$defs/UsageTokens"
+        },
+        "lead": {
+          "$ref": "#/$defs/UsageTokens"
+        },
+        "other": {
+          "$ref": "#/$defs/UsageTokens"
+        },
+        "total": {
+          "$ref": "#/$defs/UsageTokens"
+        }
+      },
+      "required": [
+        "helper_runs",
+        "helpers",
+        "lead",
+        "other",
+        "total"
+      ],
+      "type": "object"
+    },
+    "UsageTokens": {
+      "additionalProperties": false,
+      "properties": {
+        "cache_read": {
+          "$ref": "#/$defs/UsageCounter"
+        },
+        "cache_write": {
+          "$ref": "#/$defs/UsageCounter"
+        },
+        "ordinary_input": {
+          "$ref": "#/$defs/UsageCounter"
+        },
+        "output": {
+          "$ref": "#/$defs/UsageCounter"
+        },
+        "total_input": {
+          "$ref": "#/$defs/UsageCounter"
+        }
+      },
+      "required": [
+        "cache_read",
+        "cache_write",
+        "ordinary_input",
+        "output",
+        "total_input"
+      ],
+      "type": "object"
+    },
+    "WorkState": {
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "x-biv-methods": {
+    "admin/diagnostics": {
+      "droppable": false,
+      "group": "admin",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/DiagnosticsParams"
+      },
+      "result": {
+        "$ref": "#/$defs/DiagnosticsResult"
+      }
+    },
+    "admin/recovery": {
+      "droppable": false,
+      "group": "admin",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/Empty"
+      },
+      "result": {
+        "$ref": "#/$defs/RecoveryResult"
+      }
+    },
+    "admin/shutdown": {
+      "droppable": false,
+      "group": "admin",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/Empty"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    "approval/decide": {
+      "droppable": false,
+      "group": "approval",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ApprovalDecideParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ApprovalResult"
+      }
+    },
+    "approval/decideProtected": {
+      "droppable": false,
+      "group": "approval",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ApprovalDecideParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ApprovalResult"
+      }
+    },
+    "approval/pair": {
+      "droppable": false,
+      "group": "approval",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ApprovalPairParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ApprovalPairResult"
+      }
+    },
+    "approval/requested": {
+      "droppable": false,
+      "group": "approval",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/ApprovalChanged"
+      }
+    },
+    "approval/resolved": {
+      "droppable": false,
+      "group": "approval",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/ApprovalChanged"
+      }
+    },
+    "auth/cancel": {
+      "droppable": false,
+      "group": "account",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/AuthCancelParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    "auth/login": {
+      "droppable": false,
+      "group": "account",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/AuthLoginParams"
+      },
+      "result": {
+        "$ref": "#/$defs/AuthLoginResult"
+      }
+    },
+    "auth/logout": {
+      "droppable": false,
+      "group": "account",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/AuthLogoutParams"
+      },
+      "result": {
+        "$ref": "#/$defs/AuthStatusResult"
+      }
+    },
+    "auth/status": {
+      "droppable": false,
+      "group": "account",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/Empty"
+      },
+      "result": {
+        "$ref": "#/$defs/AuthStatusResult"
+      }
+    },
+    "auth/updated": {
+      "droppable": false,
+      "group": "account",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/AuthChanged"
+      }
+    },
+    "blob/read": {
+      "droppable": false,
+      "group": "session",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/BlobReadParams"
+      },
+      "result": {
+        "$ref": "#/$defs/BlobReadResult"
+      }
+    },
+    "blob/upload": {
+      "droppable": false,
+      "group": "session",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/BlobUploadParams"
+      },
+      "result": {
+        "$ref": "#/$defs/BlobUploadResult"
+      }
+    },
+    "computer/pause": {
+      "droppable": false,
+      "group": "preview",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ComputerPauseParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ComputerResult"
+      }
+    },
+    "computer/status": {
+      "droppable": false,
+      "group": "preview",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/Empty"
+      },
+      "result": {
+        "$ref": "#/$defs/ComputerResult"
+      }
+    },
+    "computer/updated": {
+      "droppable": false,
+      "group": "preview",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/ComputerChanged"
+      }
+    },
+    "item/completed": {
+      "droppable": false,
+      "group": "item",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/ItemChanged"
+      }
+    },
+    "item/delta": {
+      "droppable": true,
+      "group": "item",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/ItemDelta"
+      }
+    },
+    "item/started": {
+      "droppable": false,
+      "group": "item",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/ItemChanged"
+      }
+    },
+    "item/updated": {
+      "droppable": false,
+      "group": "item",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/ItemChanged"
+      }
+    },
+    "memory/confirmErase": {
+      "droppable": false,
+      "group": "memory",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/MemoryEraseConfirmation"
+      },
+      "result": {
+        "$ref": "#/$defs/MemoryEraseOutcome"
+      }
+    },
+    "memory/correctNote": {
+      "droppable": false,
+      "group": "memory",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/MemoryControlChange"
+      },
+      "result": {
+        "$ref": "#/$defs/MemoryControlNote"
+      }
+    },
+    "memory/forgetNote": {
+      "droppable": false,
+      "group": "memory",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/MemoryControlForget"
+      },
+      "result": {
+        "$ref": "#/$defs/MemoryControlNote"
+      }
+    },
+    "memory/keepNote": {
+      "droppable": false,
+      "group": "memory",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/MemoryControlForget"
+      },
+      "result": {
+        "$ref": "#/$defs/MemoryControlNote"
+      }
+    },
+    "memory/listNotes": {
+      "droppable": false,
+      "group": "memory",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/MemoryControlRef"
+      },
+      "result": {
+        "$ref": "#/$defs/MemoryControlList"
+      }
+    },
+    "memory/listRemembered": {
+      "droppable": false,
+      "group": "memory",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/MemoryControlRef"
+      },
+      "result": {
+        "$ref": "#/$defs/MemoryControlList"
+      }
+    },
+    "memory/previewErase": {
+      "droppable": false,
+      "group": "memory",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/MemoryControlRef"
+      },
+      "result": {
+        "$ref": "#/$defs/MemoryErasePreview"
+      }
+    },
+    "memory/restoreNote": {
+      "droppable": false,
+      "group": "memory",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/MemoryControlForget"
+      },
+      "result": {
+        "$ref": "#/$defs/MemoryControlNote"
+      }
+    },
+    "memory/saveNote": {
+      "droppable": false,
+      "group": "memory",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/MemoryControlChange"
+      },
+      "result": {
+        "$ref": "#/$defs/MemoryControlNote"
+      }
+    },
+    "model/list": {
+      "droppable": false,
+      "group": "account",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/Empty"
+      },
+      "result": {
+        "$ref": "#/$defs/ModelListResult"
+      }
+    },
+    "model/select": {
+      "droppable": false,
+      "group": "account",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ModelSelectParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ModelListResult"
+      }
+    },
+    "preview/open": {
+      "droppable": false,
+      "group": "preview",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/PreviewOpenParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    "process/cleanup": {
+      "droppable": false,
+      "group": "process",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ProcessCleanupParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ProcessListResult"
+      }
+    },
+    "process/fit": {
+      "droppable": false,
+      "group": "process",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ProcessFitParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    "question/answer": {
+      "droppable": false,
+      "group": "approval",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/QuestionAnswerParams"
+      },
+      "result": {
+        "$ref": "#/$defs/QuestionResult"
+      }
+    },
+    "question/answered": {
+      "droppable": false,
+      "group": "approval",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/QuestionChanged"
+      }
+    },
+    "question/requested": {
+      "droppable": false,
+      "group": "approval",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/QuestionChanged"
+      }
+    },
+    "quota/read": {
+      "droppable": false,
+      "group": "account",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/Empty"
+      },
+      "result": {
+        "$ref": "#/$defs/QuotaResult"
+      }
+    },
+    "quota/updated": {
+      "droppable": false,
+      "group": "account",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/QuotaChanged"
+      }
+    },
+    "quota/usage": {
+      "droppable": false,
+      "group": "account",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/UsageReadParams"
+      },
+      "result": {
+        "$ref": "#/$defs/UsageReadResult"
+      }
+    },
+    "request/cancel": {
+      "droppable": false,
+      "group": "session",
+      "kind": "screen_notification",
+      "params": {
+        "$ref": "#/$defs/CancelParams"
+      }
+    },
+    "request/progress": {
+      "droppable": false,
+      "group": "session",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/ProgressParams"
+      }
+    },
+    "session/attach": {
+      "droppable": false,
+      "group": "session",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/AttachParams"
+      },
+      "result": {
+        "$ref": "#/$defs/AttachResult"
+      }
+    },
+    "session/initialize": {
+      "droppable": false,
+      "group": "session",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/InitializeParams"
+      },
+      "result": {
+        "$ref": "#/$defs/InitializeResult"
+      }
+    },
+    "session/item_times": {
+      "droppable": false,
+      "group": "session",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ItemTimesParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ItemTimesResult"
+      }
+    },
+    "session/stop_folder": {
+      "droppable": false,
+      "group": "session",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/FolderStopParams"
+      },
+      "result": {
+        "$ref": "#/$defs/FolderStopResult"
+      }
+    },
+    "settings/language": {
+      "droppable": false,
+      "group": "session",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/SettingsLanguageParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    "settings/updated": {
+      "droppable": false,
+      "group": "session",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/SettingsUpdated"
+      }
+    },
+    "thread/export": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ThreadExportParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ThreadExportResult"
+      }
+    },
+    "thread/fork": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ThreadForkParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ThreadResult"
+      }
+    },
+    "thread/leave": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ThreadLeaveParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ThreadLeaveResult"
+      }
+    },
+    "thread/list": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ThreadListParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ThreadListResult"
+      }
+    },
+    "thread/moved": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ThreadMovedParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ThreadMovedResult"
+      }
+    },
+    "thread/paths": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ThreadPathsParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ThreadPathsResult"
+      }
+    },
+    "thread/read": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ThreadReadParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ThreadReadResult"
+      }
+    },
+    "thread/reminders": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ThreadRemindersParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ThreadRemindersResult"
+      }
+    },
+    "thread/removed": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/ThreadRemoved"
+      }
+    },
+    "thread/route": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ThreadRouteParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ThreadRouteResult"
+      }
+    },
+    "thread/search": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ThreadSearchParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ThreadSearchResult"
+      }
+    },
+    "thread/start": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/ThreadStartParams"
+      },
+      "result": {
+        "$ref": "#/$defs/ThreadResult"
+      }
+    },
+    "thread/updated": {
+      "droppable": false,
+      "group": "thread",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/ThreadUpdated"
+      }
+    },
+    "turn/completed": {
+      "droppable": false,
+      "group": "turn",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/TurnChanged"
+      }
+    },
+    "turn/diagnostics": {
+      "droppable": false,
+      "group": "turn",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/TurnDiagnosticsParams"
+      },
+      "result": {
+        "$ref": "#/$defs/TurnDiagnostics"
+      }
+    },
+    "turn/receipt": {
+      "droppable": false,
+      "group": "turn",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/TurnResumeParams"
+      },
+      "result": {
+        "$ref": "#/$defs/TurnReceipt"
+      }
+    },
+    "turn/resume": {
+      "droppable": false,
+      "group": "turn",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/TurnResumeParams"
+      },
+      "result": {
+        "$ref": "#/$defs/TurnResumeResult"
+      }
+    },
+    "turn/start": {
+      "droppable": false,
+      "group": "turn",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/TurnStartParams"
+      },
+      "result": {
+        "$ref": "#/$defs/TurnResult"
+      }
+    },
+    "turn/started": {
+      "droppable": false,
+      "group": "turn",
+      "kind": "engine_notification",
+      "params": {
+        "$ref": "#/$defs/TurnChanged"
+      }
+    },
+    "turn/steer": {
+      "droppable": false,
+      "group": "turn",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/TurnSteerParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    "turn/stop": {
+      "droppable": false,
+      "group": "turn",
+      "kind": "request",
+      "params": {
+        "$ref": "#/$defs/TurnStopParams"
+      },
+      "result": {
+        "$ref": "#/$defs/TurnResult"
+      }
+    }
+  }
+}

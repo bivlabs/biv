@@ -1,0 +1,15 @@
+{"conn":"a","event":"connect"}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"1","method":"session/initialize","params":{"protocol":"biv/1","client":{"name":"Biv","version":"1.0.0"},"features":[]}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"1","result":{"protocol":"biv/1","engine":{"version":"1.0.0"},"features":[],"incarnation":"engine-error-1"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"2","method":"session/attach","params":{"incarnation":"engine-error-1"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"2","result":{"mode":"snapshot","seq":73,"snapshot":{"threads":[{"id":"th-book","workspace":"/work/field-notes","title":"Book index","turns":1,"last_state":"completed","created_at":"2026-11-26T09:00:00Z","updated_at":"2026-11-26T09:12:00Z"}],"running":[],"approvals":[],"questions":[]},"incarnation":"engine-error-1"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"3","method":"thread/list","params":{"workspace":"/work/field-notes"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"3","error":{"code":-32603,"message":"The engine could not complete the request."}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"4","method":"thread/read","params":{"thread":"th-archived"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"4","error":{"code":-32001,"message":"The requested item was not found.","data":{"kind":"not_found","message":"The requested item was not found."}}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"5","method":"turn/start","params":{"request_key":"index-book-01","thread":"th-book","text":"Index the new chapters."}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"5","error":{"code":-32001,"message":"Sign-in required","data":{"kind":"signed_out","message":"Sign in to start a new reply."}}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"6","method":"thread/export","params":{"thread":"th-book"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","method":"request/cancel","params":{"id":"6"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"6","error":{"code":-32001,"message":"Request cancelled","data":{"kind":"cancelled","message":"The request was cancelled."}}}}
+{"conn":"a","event":"disconnect"}

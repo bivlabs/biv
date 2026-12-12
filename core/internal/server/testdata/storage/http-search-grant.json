@@ -1,0 +1,27 @@
+{
+  "permitted-source": {
+    "matches": [
+      {
+        "run_id": "foreign",
+        "session_id": "foreign",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2026-11-01T11:00:01Z",
+        "role": "user",
+        "sha256": "d2315a53b859360fc52d62dc296316a62d12be4b8b8e3868516b28b952266015",
+        "excerpt": "foreign-only",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": true,
+    "scanned_events": 3
+  },
+  "permitted-workspace-without-source": {
+    "matches": [],
+    "complete": true,
+    "scanned_events": 0
+  },
+  "ungranted-workspace": {
+    "error": "capability does not authorize operation"
+  }
+}

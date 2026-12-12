@@ -1,0 +1,28 @@
+package prefix
+
+import (
+	"testing"
+	"unicode/utf8"
+)
+
+func TestExternalUnicodeContract(t *testing.T) {
+	for _, tc := range []struct {
+		text string
+		n    int
+		want string
+	}{
+		{"日本語", 2, "日本"},
+		{"A🙂語B", 3, "A🙂語"},
+		{"e\u0301x", 2, "e\u0301"},
+		{"界", 1, "界"},
+		{"", 4, ""},
+		{"abc", -1, ""},
+		{"abc", 0, ""},
+		{"かな", 99, "かな"},
+	} {
+		got := Prefix(tc.text, tc.n)
+		if got != tc.want || !utf8.ValidString(got) {
+			t.Errorf("Prefix(%q, %d) = %q; want %q", tc.text, tc.n, got, tc.want)
+		}
+	}
+}

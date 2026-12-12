@@ -1,0 +1,126 @@
+[
+  {
+    "thread": {
+      "thread": {
+        "id": "notes",
+        "workspace": "@workspace@",
+        "turns": 2,
+        "last_state": "completed",
+        "created_at": "2025-01-14T10:00:00Z",
+        "updated_at": "2025-01-14T10:01:03Z"
+      },
+      "turns": [
+        {
+          "id": "work",
+          "thread": "notes",
+          "state": "completed",
+          "display": {
+            "title": "Request finished",
+            "done": "I've finished working on your request."
+          },
+          "items": [
+            {
+              "id": "work:2",
+              "turn": "work",
+              "kind": "message",
+              "state": "completed",
+              "role": "user",
+              "text": "Make the note.",
+              "display": {
+                "title": "Your message"
+              }
+            },
+            {
+              "id": "work:3",
+              "turn": "work",
+              "kind": "message",
+              "state": "completed",
+              "role": "biv",
+              "text": "The note is ready.",
+              "display": {
+                "title": "Biv's reply"
+              }
+            }
+          ],
+          "started_at": "2025-01-14T10:01:00Z",
+          "ended_at": "2025-01-14T10:01:03Z"
+        },
+        {
+          "id": "plan",
+          "thread": "notes",
+          "state": "completed",
+          "display": {
+            "title": "Request finished",
+            "done": "I've finished working on your request."
+          },
+          "items": [
+            {
+              "id": "plan:2",
+              "turn": "plan",
+              "kind": "message",
+              "state": "completed",
+              "role": "user",
+              "text": "Plan a note.",
+              "display": {
+                "title": "Your message"
+              }
+            },
+            {
+              "id": "plan:3",
+              "turn": "plan",
+              "kind": "message",
+              "state": "completed",
+              "role": "biv",
+              "text": "Write one line.",
+              "display": {
+                "title": "Biv's reply"
+              }
+            }
+          ],
+          "started_at": "2025-01-14T10:00:00Z",
+          "ended_at": "2025-01-14T10:00:03Z"
+        }
+      ]
+    },
+    "markdown": "# Session notes\n\n- Session: `notes`\n- Workspace: `@workspace@`\n- Created: 2025-01-14T10:00:00Z\n- Last activity: 2025-01-14T10:01:03Z\n- Runs: 2\n\n---\n\n## Run 1 · `plan`\n\n- Started: 2025-01-14T10:00:00Z\n- Route:  /  / \n- Mode: plan\n\n### User\n\nPlan a note.\n\n### Assistant\n\nWrite one line.\n\n_Run completed_\n\n---\n\n## Run 2 · `work`\n\n- Started: 2025-01-14T10:01:00Z\n- Route:  /  / \n- Mode: work\n\n### User\n\nMake the note.\n\n### Assistant\n\nThe note is ready.\n\n_Run completed_\n\n"
+  },
+  {
+    "thread": {
+      "thread": {
+        "id": "team",
+        "workspace": "@workspace@",
+        "turns": 1,
+        "last_state": "completed",
+        "created_at": "2025-01-14T11:00:00Z",
+        "updated_at": "2025-01-14T11:00:06Z"
+      },
+      "turns": [
+        {
+          "id": "lead",
+          "thread": "team",
+          "state": "completed",
+          "display": {
+            "title": "Request finished",
+            "done": "I've finished working on your request."
+          },
+          "items": [
+            {
+              "id": "lead:2",
+              "turn": "lead",
+              "kind": "message",
+              "state": "completed",
+              "role": "biv",
+              "text": "The worker returned.",
+              "display": {
+                "title": "Biv's reply"
+              }
+            }
+          ],
+          "started_at": "2025-01-14T11:00:00Z",
+          "ended_at": "2025-01-14T11:00:06Z"
+        }
+      ]
+    },
+    "markdown": "# Session team\n\n- Session: `team`\n- Workspace: `@workspace@`\n- Created: 2025-01-14T11:00:00Z\n- Last activity: 2025-01-14T11:00:06Z\n- Runs: 1\n\n---\n\n## Run 1 · `lead`\n\n- Started: 2025-01-14T11:00:00Z\n- Route:  /  / \n- Mode: plan\n\n### Assistant\n\nThe worker returned.\n\n_Run completed_\n\n"
+  }
+]

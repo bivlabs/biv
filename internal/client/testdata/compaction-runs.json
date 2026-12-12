@@ -1,0 +1,52 @@
+[
+ {
+  "id": "CS0",
+  "created_at": "2026-11-18T17:18:15.937271Z",
+  "updated_at": "2026-11-18T17:18:17.813695Z",
+  "state": "completed",
+  "session_id": "CS0",
+  "request_id": "CQ0",
+  "mode": "plan",
+  "owner_input": true
+ },
+ {
+  "id": "CX0",
+  "created_at": "2026-11-18T17:18:19.066035Z",
+  "updated_at": "2026-11-18T17:18:24.540497Z",
+  "state": "completed",
+  "session_id": "CX0",
+  "request_id": "memory-extract-CM0",
+  "mode": "plan",
+  "owner_input": false
+ },
+ {
+  "id": "CR1",
+  "created_at": "2026-11-18T17:18:48.067501Z",
+  "updated_at": "2026-11-18T17:19:15.399468Z",
+  "state": "completed",
+  "session_id": "CR1",
+  "request_id": "CQ1",
+  "mode": "plan",
+  "owner_input": true
+ },
+ {
+  "id": "CR2",
+  "created_at": "2026-11-18T17:19:48.495361Z",
+  "updated_at": "2026-11-18T17:19:59.337206Z",
+  "state": "completed",
+  "session_id": "CR1",
+  "request_id": "CQ2",
+  "mode": "plan",
+  "owner_input": true
+ },
+ {
+  "id": "CX2",
+  "created_at": "2026-11-18T17:19:48.971516Z",
+  "updated_at": "2026-11-18T17:19:52.101734Z",
+  "state": "completed",
+  "session_id": "CX2",
+  "request_id": "memory-extract-CM2",
+  "mode": "plan",
+  "owner_input": false
+ }
+]

@@ -1,0 +1,129 @@
+{
+  "reservations": [
+    {
+      "thread": "v1-thread",
+      "workspace": "/private/tmp/biv-v1records/work",
+      "created_at": "2026-03-02T09:00:00Z",
+      "key": "1111111111111111111111111111111111111111111111111111111111111111",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "thread": "v1-fork",
+      "workspace": "/private/tmp/biv-v1records/work",
+      "created_at": "2026-03-02T09:00:00Z",
+      "key": "2222222222222222222222222222222222222222222222222222222222222222",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "parent": "v1-thread",
+      "fork_run": "v1-run",
+      "fork_seq": 7,
+      "fork_from": "/private/tmp/biv-v1records/work"
+    }
+  ],
+  "removals": [
+    {
+      "v": 1,
+      "id": "v1-removal",
+      "state": "restored",
+      "thread": "v1-thread",
+      "workspace": "/private/tmp/biv-v1records/work",
+      "title": "a removed conversation",
+      "created": "2026-03-02T09:00:00Z",
+      "turns": 2,
+      "runs": [
+        {
+          "id": "v1-run",
+          "request_id": "v1-request",
+          "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "bytes": 120
+        }
+      ],
+      "reads": [
+        "v1-read"
+      ],
+      "reminders": [
+        "v1-reminder"
+      ],
+      "until": "2026-04-01T09:00:00Z",
+      "at": "0001-01-01T00:00:00Z"
+    }
+  ],
+  "marks": [
+    {
+      "v": 1,
+      "thread": "v1-thread",
+      "workspace": "/private/tmp/biv-v1records/work",
+      "state": "marked",
+      "prior_memory_mode": "on",
+      "memory_revision": 4,
+      "at": "2026-03-02T09:00:00Z"
+    }
+  ],
+  "reminders": [
+    {
+      "id": "GT5AMJDDY4FGSG76OTU42KCNKX",
+      "workspace": "/private/tmp/biv-v1records/work",
+      "conversation": "v1-thread",
+      "words": "send the note",
+      "first": "2026-03-02T10:00:00Z",
+      "zone": "UTC",
+      "recurrence": {
+        "repeat": "once"
+      },
+      "state": "paused",
+      "created": "2026-03-02T09:00:00Z",
+      "next": "2026-03-02T10:00:00Z"
+    },
+    {
+      "id": "RWTXS7MIGVRUEMF3A63464XT2U",
+      "workspace": "/private/tmp/biv-v1records/work",
+      "conversation": "v1-thread",
+      "words": "check the totals",
+      "first": "2026-03-02T09:00:00Z",
+      "zone": "UTC",
+      "recurrence": {
+        "repeat": "daily"
+      },
+      "state": "active",
+      "created": "2026-03-02T08:00:00Z",
+      "last_fired": "2026-03-04T09:00:00Z",
+      "next": "2026-03-05T09:00:00Z",
+      "last": {
+        "at": "2026-03-04T09:00:00Z",
+        "due": "2026-03-04T09:00:00Z",
+        "missed": 1,
+        "run": "v1-run",
+        "ended": true,
+        "failed": "model_failed",
+        "repeats": 1
+      },
+      "failing": {
+        "reason": "model_failed",
+        "count": 1,
+        "failures": 3
+      }
+    }
+  ],
+  "operator": {
+    "client_id": "operator",
+    "client_name": "operator",
+    "workspaces": null,
+    "grants": null,
+    "expires_at": "0001-01-01T00:00:00Z",
+    "operator": true
+  },
+  "clients": {
+    "client_c8bc72e021b76faf41794ba1a71c6968": "revoked"
+  },
+  "browser": {
+    "executable": "/usr/bin/true"
+  },
+  "browser_readiness": {
+    "configured": true,
+    "executable": true
+  },
+  "browser_profile_rewritten_same": true,
+  "vault": {
+    "mode": "api-key",
+    "token_sha256": "7ba60f45bce496f8edbb375b6eb1c8f4079b1057b62816955b1eccceadddc01f"
+  }
+}

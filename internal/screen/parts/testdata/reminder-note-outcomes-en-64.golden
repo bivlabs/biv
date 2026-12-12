@@ -1,0 +1,22 @@
+  · While you were away, 1 reminder came due
+    ✗ Failed  Summarize daily sales sheet · 08:00
+      Stopped because of an error.
+
+  · While you were away, 1 reminder came due
+    ✗ Failed  Send the weekly report draft · 08:30
+      Failed 3 times in a row.
+      Your subscription needs signing in again.
+
+  · While you were away, 1 reminder came due
+    ✓ Ran  Check morning server health · 09:00
+      Failed 3 times, then worked again.
+
+  · While you were away, 4 reminders came due
+    ! Needs approval  Send the final quote to the ven… · 09:30
+    ✗ Failed          Summarize daily sales sheet · 08:00
+      Failed 3 times in a row · Stopped because of an error.
+    ✗ Not run         Post draft announcement from lo… · 07:30
+      The device or script that set it can no longer run work.
+    ✓ Ran             Check morning server health · 09:00
+      Failed 3 times, then worked again.
+    → Review in the approval card.

@@ -1,0 +1,88 @@
+[
+  {
+    "local_actions": 4,
+    "offer": [
+      "read_page",
+      "browser_open",
+      "browser_snapshot",
+      "browser_find",
+      "browser_text",
+      "browser_screenshot",
+      "browser_wait",
+      "browser_act",
+      "browser_console",
+      "browser_baseline",
+      "browser_layout",
+      "browser_contrast",
+      "browser_motion",
+      "browser_style"
+    ],
+    "page_opens": 4,
+    "refused": {
+      "browser_act": "not_available",
+      "browser_handoff": "not_available",
+      "computer_act": "not_available",
+      "show_in_browser": "not_available"
+    },
+    "result_path": "result.html",
+    "scope": "legacy-unattended-loop",
+    "user_opens": 0
+  },
+  {
+    "local_actions": 4,
+    "offer": [
+      "read_page",
+      "browser_open",
+      "browser_snapshot",
+      "browser_find",
+      "browser_text",
+      "browser_screenshot",
+      "browser_wait",
+      "browser_act",
+      "browser_console",
+      "browser_baseline",
+      "browser_layout",
+      "browser_contrast",
+      "browser_motion",
+      "browser_style"
+    ],
+    "page_opens": 4,
+    "refused": {
+      "browser_act": "not_available",
+      "browser_handoff": "not_available",
+      "computer_act": "not_available",
+      "show_in_browser": "not_available"
+    },
+    "result_path": "result.html",
+    "scope": "declared-unpaired",
+    "user_opens": 0
+  },
+  {
+    "local_actions": 4,
+    "offer": [
+      "read_page",
+      "browser_open",
+      "browser_snapshot",
+      "browser_find",
+      "browser_text",
+      "browser_screenshot",
+      "browser_wait",
+      "browser_act",
+      "browser_console",
+      "browser_baseline",
+      "browser_layout",
+      "browser_contrast",
+      "browser_motion"
+    ],
+    "page_opens": 4,
+    "refused": {
+      "browser_act": "not_available",
+      "browser_handoff": "not_available",
+      "computer_act": "not_available",
+      "show_in_browser": "not_available"
+    },
+    "result_path": "result.html",
+    "scope": "child-of-unattended",
+    "user_opens": 0
+  }
+]

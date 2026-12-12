@@ -1,0 +1,8 @@
+{"conn":"a","event":"connect"}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"hello","method":"session/initialize","params":{"protocol":"biv/1","client":{"name":"Biv","version":"1"},"features":[],"credential":"test-credential"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"hello","result":{"protocol":"biv/1","engine":{"version":"development"},"features":[],"incarnation":"storage"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"attach","method":"session/attach","params":{}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"attach","result":{"mode":"snapshot","seq":0,"snapshot":{"threads":[],"running":[],"approvals":[],"questions":[]},"incarnation":"storage"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"receipt","method":"turn/receipt","params":{"turn":"fixture-run","mode":"observe"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"receipt","result":{"outcome":"needs_owner","report":"Waiting for your approval. The requested action has not run.","turn":"fixture-run","thread":"fixture-thread","cut":14,"hold":{"id":"effect-fixture","kind":"approval","revision":14,"sha256":"1111111111111111111111111111111111111111111111111111111111111111","deadline":"2026-01-01T12:00:00Z","disposition":"pending"}}}}
+{"conn":"a","event":"disconnect"}

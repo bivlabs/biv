@@ -1,0 +1,59 @@
+{
+  "cursor_info": {
+    "login_id": "1111111111111111111111111111111111111111111111111111111111111111",
+    "provider": "openai",
+    "state": "interrupted",
+    "expires_at": "2024-01-01T00:10:00Z",
+    "sequence": 3,
+    "sanitized_error": "unconfirmed"
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "info": {
+        "login_id": "1111111111111111111111111111111111111111111111111111111111111111",
+        "provider": "openai",
+        "state": "queued",
+        "expires_at": "2024-01-01T00:10:00Z",
+        "sequence": 1
+      }
+    },
+    {
+      "sequence": 2,
+      "info": {
+        "login_id": "1111111111111111111111111111111111111111111111111111111111111111",
+        "provider": "openai",
+        "state": "awaiting_authorization",
+        "expires_at": "2024-01-01T00:10:00Z",
+        "sequence": 2
+      }
+    },
+    {
+      "sequence": 3,
+      "info": {
+        "login_id": "1111111111111111111111111111111111111111111111111111111111111111",
+        "provider": "openai",
+        "state": "interrupted",
+        "expires_at": "2024-01-01T00:10:00Z",
+        "sequence": 3,
+        "sanitized_error": "unconfirmed"
+      }
+    }
+  ],
+  "info": {
+    "login_id": "1111111111111111111111111111111111111111111111111111111111111111",
+    "provider": "openai",
+    "state": "interrupted",
+    "expires_at": "2024-01-01T00:10:00Z",
+    "sequence": 3,
+    "sanitized_error": "unconfirmed"
+  },
+  "retry": {
+    "login_id": "1111111111111111111111111111111111111111111111111111111111111111",
+    "provider": "openai",
+    "state": "interrupted",
+    "expires_at": "2024-01-01T00:10:00Z",
+    "sequence": 3,
+    "sanitized_error": "unconfirmed"
+  }
+}

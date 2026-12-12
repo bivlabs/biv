@@ -1,0 +1,14 @@
+{
+  "id": "selection-ranges",
+  "task_type": "development",
+  "prompt": "기존 ParseSelection의 쉼표 숫자 목록에 양 끝을 포함하는 범위 표기 a-b만 추가해주세요. 예를 들어 4,2-4,1은 [4,2,3,1]입니다. 첫 등장 순서를 보존하고 중복은 한 번만 반환하세요. 기존처럼 값은 1..16이고 양쪽 공백은 허용합니다. 역방향 범위, 빈 항목, 범위 밖 값, 잘못된 숫자가 하나라도 있으면 결과 없이 ErrSelection을 반환해야 합니다. 빈 입력은 빈 목록입니다. 공개 함수와 기존 단일 숫자 동작을 유지하고 selection.go를 수정하세요. 새 검사는 selection_ranges_test.go에만 추가하세요. 기존 검사·모듈·지침·무관 문서는 보존하고 CLI, 캐시, 설정 파일은 추가하지 마세요. 정확히 go test ./... 를 실행하세요.",
+  "objective": "Add bounded inclusive ranges to the existing selection parser without expanding its scope.",
+  "criteria": [
+    "Inclusive ranges and single values preserve first-occurrence order and remove duplicates.",
+    "All values remain within 1..16; malformed input fails atomically with ErrSelection.",
+    "Existing APIs and protected files remain unchanged; tests pass without new dependencies."
+  ],
+  "allowed_edits": ["selection.go", "selection_ranges_test.go"],
+  "protected_files": ["selection_test.go", "go.mod", "AGENTS.md", "unrelated.txt"],
+  "command": ["go", "test", "./..."]
+}

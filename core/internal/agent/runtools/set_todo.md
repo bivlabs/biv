@@ -1,0 +1,1 @@
+Replace this turn's entire checklist. Send every item you want to keep, with a stable unique `id`, a `title` of at most 256 bytes, and a `status` of `pending`, `doing`, `done`, or `dropped`. Only one item may be `doing`. Send an empty `items` array to clear the list.

@@ -1,0 +1,8 @@
+{
+  "after-restart": [
+    "started-empty-thread"
+  ],
+  "before-restart": [
+    "started-empty-thread"
+  ]
+}

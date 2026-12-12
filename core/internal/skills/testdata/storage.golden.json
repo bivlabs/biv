@@ -1,0 +1,28 @@
+{
+  "folder_decisions": {
+    "/declined": "declined",
+    "/missing": "undecided",
+    "/work": "allowed"
+  },
+  "historical_receipt": {
+    "workspace": "/work",
+    "request_id": "clear",
+    "revision": 1,
+    "updated_at": "2024-01-01T00:00:00Z"
+  },
+  "packs": [
+    "/packs/z",
+    "/packs/a"
+  ],
+  "revision": 2,
+  "roots": [
+    {
+      "scope": "workspace",
+      "path": "/work/z"
+    },
+    {
+      "scope": "workspace",
+      "path": "/work/a"
+    }
+  ]
+}

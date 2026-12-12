@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "executable": "/private/tmp/biv-v1records/bin/biv-core",
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "data_dir": "/private/tmp/biv-v1records/data",
+  "capability_file": "/private/tmp/biv-v1records/config/client.json",
+  "management_capability_file": "/private/tmp/biv-v1records/config/management.json",
+  "rpc_capability_file": "/private/tmp/biv-v1records/config/rpc-client.json",
+  "rpc_management_capability_file": "/private/tmp/biv-v1records/config/rpc-management.json",
+  "expires_at": "2027-06-01T00:00:00Z",
+  "skill_pack": "/private/tmp/biv-v1records/pack",
+  "biv_core_version": "1.0.0",
+  "biv_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

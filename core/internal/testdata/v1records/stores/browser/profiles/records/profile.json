@@ -1,0 +1,7 @@
+{
+  "name": "records",
+  "origins": [
+    "https://records.example"
+  ],
+  "ready": true
+}

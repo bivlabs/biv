@@ -1,0 +1,22 @@
+{
+  "registration": {
+    "version": 1,
+    "executable": "/private/tmp/biv-v1records/bin/biv-core",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "data_dir": "/private/tmp/biv-v1records/data",
+    "capability_file": "/private/tmp/biv-v1records/config/client.json",
+    "management_capability_file": "/private/tmp/biv-v1records/config/management.json",
+    "rpc_capability_file": "/private/tmp/biv-v1records/config/rpc-client.json",
+    "rpc_management_capability_file": "/private/tmp/biv-v1records/config/rpc-management.json",
+    "expires_at": "2027-06-01T00:00:00Z",
+    "skill_pack": "/private/tmp/biv-v1records/pack",
+    "biv_core_version": "1.0.0",
+    "biv_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "delivery_token_sha256": {
+    "client.json": "d2c09260155fd910f56b4d17563aac26aec1a7666f3772f75e71f5b02e11f074",
+    "management.json": "f91b878bec62f802e98742d5c17be29d75b2fba3c5926411224cf608e7e0dbfc",
+    "rpc-client.json": "0c3c995013ef923c10ecc33e0fefd927af5049c94826e191831e582c7fc9e412",
+    "rpc-management.json": "205cbe4fb0aa7193ef1f76c6ce7f58f3974c1b22ab5a199d1e10f28ec8732b64"
+  }
+}

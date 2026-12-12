@@ -1,0 +1,26 @@
+  · Your ChatGPT plan was running low, so Biv used Claude (Sonnet) instead.
+    → Wait until usage resets at 23:55.
+
+  · Your ChatGPT plan is used up, so Biv moved this work to Claude.
+    → Wait until usage resets at Tue 20:55.
+    → Ask to change your plan for the official plan page.
+
+  ! Your Claude (Opus) plan is used up, so this work stopped.
+    → Wait until usage resets.
+    → Ask Biv to continue on your other plan.
+    → Ask to change your plan for the official plan page.
+
+  ! Your Claude plan needs signing in again before Biv can run this.
+    → Sign in again with /login.
+    → Ask Biv to continue on your other plan.
+
+  ! No subscription is signed in, so Biv couldn't start this work.
+    → Sign in again with /login.
+
+  ! Both plans are used up, so Biv couldn't start on ChatGPT (GPT-5).
+    → Wait until usage resets at 23:55.
+    → Ask to change your plan for the official plan page.
+
+  ! Biv retried 2 times on ChatGPT, but the work didn't finish.
+    → Try again in a moment.
+    → Ask Biv to continue on your other plan.

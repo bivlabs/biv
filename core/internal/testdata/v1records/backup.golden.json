@@ -1,0 +1,78 @@
+{
+  "manifest": {
+    "format": 1,
+    "created": "2026-12-09T13:14:22Z",
+    "generation": "20261209T131420Z-9e2076ca27a5fe84",
+    "schemas": {
+      "schema_migrations_access": 1,
+      "schema_migrations_authflow": 1,
+      "schema_migrations_claudecode": 1,
+      "schema_migrations_consent": 1,
+      "schema_migrations_drafts": 1,
+      "schema_migrations_ext_offers": 1,
+      "schema_migrations_ext_plugins": 1,
+      "schema_migrations_ext_spend": 1,
+      "schema_migrations_ext_trust": 1,
+      "schema_migrations_memory": 2,
+      "schema_migrations_modelroster": 8,
+      "schema_migrations_quota": 1,
+      "schema_migrations_skills": 2,
+      "schema_migrations_uploads": 1
+    },
+    "excluded": [
+      "sign-ins",
+      "keys",
+      "logs",
+      "caches",
+      "sockets",
+      "locks",
+      "installed-add-ons",
+      "legacy-sources"
+    ],
+    "cleared_secrets": 0,
+    "entries": [
+      {
+        "path": "images/e2585a53be3dcec898925aa8e60bc7b67460ea71725b929478e45aef2f1e8d29.image",
+        "type": "file",
+        "mode": 384,
+        "size": 88,
+        "sha256": "e2585a53be3dcec898925aa8e60bc7b67460ea71725b929478e45aef2f1e8d29"
+      },
+      {
+        "path": "images/e7d6077dd5f10d95959e014f30f4b2b7cee2697138bf1129fbe266b5f54fbec3-e2585a53be3dcec898925aa8e60bc7b67460ea71725b929478e45aef2f1e8d29.scope",
+        "type": "file",
+        "mode": 384,
+        "size": 121,
+        "sha256": "744c185f32fa46fe75f9912c2bbb29cfb3c285e2ecc71d267d644a50159e7492"
+      },
+      {
+        "path": "intents.jsonl",
+        "type": "file",
+        "mode": 384,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "recovery/releases.jsonl",
+        "type": "file",
+        "mode": 384,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "state.sqlite",
+        "type": "file",
+        "mode": 384,
+        "size": 413696,
+        "sha256": "abe99c1699754d5134d6e158dc38406b16bc31cf8119ebc6590e52587c77d867"
+      }
+    ]
+  },
+  "restored": {
+    "history:brought_back": 4,
+    "memory:brought_back": 2,
+    "setting:asks_again": 2,
+    "setting:brought_back": 12,
+    "skill:brought_back": 3
+  }
+}

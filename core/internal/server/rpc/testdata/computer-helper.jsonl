@@ -1,0 +1,9 @@
+{"call":{"id":"observe","name":"computer_observe","arguments":{"app":"example.notes"}}}
+{"notice":{"event":"using"}}
+{"notice":{"event":"app_asked","subject":"Notes"},"question":{"title":"Computer permission","prompt":"Biv wants to use Notes for you. Allow?","options":[{"id":"allow","label":"Allow","description":""},{"id":"deny","label":"Don't allow","description":""}],"multi_select":false,"required":true},"choice":"allow"}
+{"notice":{"event":"app_answered","subject":"Notes","outcome":"allow"}}
+{"result":{"role":"tool","content":"{\"tree\":{\"ref\":\"w1\",\"role\":\"window\",\"children\":[{\"ref\":\"b1\",\"role\":\"button\",\"description\":\"Format\"}]},\"image\":{\"id\":\"4258699ba0181027db1c32e7d9360339ccf87658015a24cd1424a0a5bd1b329c\",\"name\":\"window.png\",\"media_type\":\"image/png\",\"bytes\":69,\"width\":1,\"height\":1}}","tool_call_id":"observe"}}
+{"call":{"id":"send","name":"computer_act","arguments":{"app":"example.notes","ref":"b1","action":"press"}}}
+{"notice":{"event":"action_waiting","subject":"computer","outcome":"send"},"call":{"id":"send","name":"computer_act","arguments":{"app":"example.notes","ref":"b1","action":"press"}},"danger":{"class":"computer_irreversible","summary":"Perform a potentially irreversible computer action","targets":[{"kind":"app","value":"example.notes"},{"kind":"label","value":"Send"},{"kind":"identifier","value":"format"}]}}
+{"notice":{"event":"stopped"}}
+{"result":{"role":"tool","content":"{\"applied\":true}","tool_call_id":"send"}}

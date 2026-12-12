@@ -1,0 +1,125 @@
+{
+  "all": [
+    {
+      "threads": [
+        {
+          "id": "private",
+          "workspace": "/work/notes",
+          "turns": 1,
+          "last_state": "completed",
+          "created_at": "2026-11-01T12:10:00Z",
+          "updated_at": "2026-11-01T12:20:01Z"
+        }
+      ],
+      "next": "\u003ccursor\u003e"
+    },
+    {
+      "threads": [
+        {
+          "id": "branch",
+          "workspace": "/work/notes",
+          "turns": 1,
+          "last_state": "completed",
+          "created_at": "2026-11-01T12:10:00Z",
+          "updated_at": "2026-11-01T12:10:03Z"
+        }
+      ],
+      "next": "\u003ccursor\u003e"
+    },
+    {
+      "threads": [
+        {
+          "id": "notes",
+          "workspace": "/work/notes",
+          "title": "Revised title",
+          "turns": 2,
+          "last_state": "completed",
+          "created_at": "2026-11-01T12:00:01Z",
+          "updated_at": "2026-11-01T15:00:00Z"
+        }
+      ],
+      "next": "\u003ccursor\u003e"
+    },
+    {
+      "threads": [
+        {
+          "id": "foreign",
+          "workspace": "/work/other",
+          "turns": 1,
+          "last_state": "completed",
+          "created_at": "2026-11-01T11:00:00Z",
+          "updated_at": "2026-11-01T11:00:02Z"
+        }
+      ]
+    }
+  ],
+  "without-user-memory-grant": [
+    {
+      "threads": [
+        {
+          "id": "branch",
+          "workspace": "/work/notes",
+          "turns": 1,
+          "last_state": "completed",
+          "created_at": "2026-11-01T12:10:00Z",
+          "updated_at": "2026-11-01T12:10:03Z"
+        }
+      ],
+      "next": "\u003ccursor\u003e"
+    },
+    {
+      "threads": [
+        {
+          "id": "notes",
+          "workspace": "/work/notes",
+          "title": "Revised title",
+          "turns": 2,
+          "last_state": "completed",
+          "created_at": "2026-11-01T12:00:01Z",
+          "updated_at": "2026-11-01T15:00:00Z"
+        }
+      ]
+    }
+  ],
+  "workspace": [
+    {
+      "threads": [
+        {
+          "id": "private",
+          "workspace": "/work/notes",
+          "turns": 1,
+          "last_state": "completed",
+          "created_at": "2026-11-01T12:10:00Z",
+          "updated_at": "2026-11-01T12:20:01Z"
+        }
+      ],
+      "next": "\u003ccursor\u003e"
+    },
+    {
+      "threads": [
+        {
+          "id": "branch",
+          "workspace": "/work/notes",
+          "turns": 1,
+          "last_state": "completed",
+          "created_at": "2026-11-01T12:10:00Z",
+          "updated_at": "2026-11-01T12:10:03Z"
+        }
+      ],
+      "next": "\u003ccursor\u003e"
+    },
+    {
+      "threads": [
+        {
+          "id": "notes",
+          "workspace": "/work/notes",
+          "title": "Revised title",
+          "turns": 2,
+          "last_state": "completed",
+          "created_at": "2026-11-01T12:00:01Z",
+          "updated_at": "2026-11-01T15:00:00Z"
+        }
+      ]
+    }
+  ]
+}

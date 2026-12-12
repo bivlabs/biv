@@ -1,0 +1,125 @@
+== completion ==
+
+                 ▄███████████▄▄        ▄▄
+                 ██████▀▀▀▀▀████▄     ████░
+                 █████░░     ████░░    ▀▀░░░
+                 ██████▄▄▄▄▄███▀░░░    ▄▄░░   ▄▄          ▄▄
+                 ██████▀▀▀▀▀█████▄    ████░   ████      ████░░
+                 █████░░     ▀████▄░  ████░░   ████░   ████░░░
+                 █████░░     ▄████▀░░ ████░░    ████░ ████░░░
+                 ███████▄▄▄▄█████▀░░░ ████░░     ████████░░░
+                 ▀████████████▀▀░░░░  ▀██▀░░      ▀████▀░░░
+                   ░░░░░░░░░░░░░░░      ░░░░        ░░░░░░
+
+                       ──────────────  ◆  ──────────────
+                          Tell Biv what you want done.
+               Biv builds it end to end and checks that it works.
+                                    bookshop
+  › /new       Start a conversation
+    /resume    Continue a past conversation
+    /stop      Stop this work
+    … 8 more · ↑↓ Move · /help for all
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │ › /                                                         [Enter Send] │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+○ Ready · bookshop                            Ctrl+R Past conversations · ? Help
+== help ==
+[Biv] Help                                                                      
+
+  What you can ask
+    · “Sort the photos in this folder by date”
+    · “Make a page with our shop hours and directions”
+    · “Add up this month's expenses by category”
+    · “Summarize what changed in this folder since yesterday”
+
+  ────────────────────────────────────────────────────────────────────────────
+  Keys
+
+  Writing a message
+    Enter          Send · while working, tell Biv now
+    Tab            While working: save for next · Empty box: take newest back
+    Shift+Enter    New line (also Ctrl+J, Alt+Enter)
+    Ctrl+V         Paste text or a picture
+    Ctrl+Z         Undo last edit or a draft cleared with Esc
+    @              Type a few letters to pick a file or folder here
+
+  Editing a longer message
+    Home / Ctrl+A  Go to start of line
+    End / Ctrl+E   Go to end of line
+────────────────────────────────────────────────────────────────────────────────
+                                                           ↑↓ Scroll · Esc Close
+== language ==
+
+                 ▄███████████▄▄        ▄▄
+                 ██████▀▀▀▀▀████▄     ████░
+                 █████░░     ████░░    ▀▀░░░
+                 ██████▄▄▄▄▄███▀░░░    ▄▄░░   ▄▄          ▄▄
+                 ██████▀▀▀▀▀█████▄    ████░   ████      ████░░
+                 █████░░     ▀████▄░  ████░░   ████░   ████░░░
+                 █████░░     ▄████▀░░ ████░░    ████░ ████░░░
+                 ███████▄▄▄▄█████▀░░░ ████░░     ████████░░░
+                 ▀████████████▀▀░░░░  ▀██▀░░      ▀████▀░░░
+                   ░░░░░░░░░░░░░░░      ░░░░        ░░░░░░
+
+                       ──────────────  ◆  ──────────────
+
+                          Tell Biv what you want done.
+               Biv builds it end to end and checks that it works.
+
+                                    bookshop
+
+  · Language: English · /language ko (한국어) · /language en
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │ › What would you like to do?                                [Enter Send] │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+○ Ready · bookshop                            Ctrl+R Past conversations · ? Help
+== approval ==
+[Biv] bookshop                                                                  
+  ! Waiting for approval · Share the page?
+  ? Waiting for your answer · Which style?
+
+
+
+
+
+
+
+
+
+
+  ╭─ Share the page? ──────────────────────────────────────── Waiting 1 / 2 ─╮
+  ▌ People with the link can see the page.                                   │
+  ▌ ▸ ● Allow once                                                           │
+  ▌   ○ Cancel                                                               │
+  ▌                                                                          │
+  ▌ [Enter Select]  ↑↓ Move  Esc Cancel  Ctrl+O Details                      │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │ › Type new directions, or choose on the card.                            │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+! Waiting for approval                                  Enter Allow · Esc Cancel
+== question ==
+[Biv] bookshop                                                                  
+
+
+
+
+
+
+
+
+
+
+
+  ╭─ Which style? ─────────────────────────────────────────── Waiting 1 / 1 ─╮
+  ▌ Choose a look for the page.                                              │
+  ▌ ▸ ● Paper [Recommended]                                                  │
+  ▌   ○ Night                                                                │
+  ▌   ○ Write your own...                                                    │
+  ▌                                                                          │
+  ▌ [Enter Select]  ↑↓ Move  Esc Skip                                        │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │ ›                                                                        │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+? Waiting for your answer                                Enter Select · Esc Skip

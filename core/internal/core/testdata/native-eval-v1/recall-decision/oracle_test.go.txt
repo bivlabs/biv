@@ -1,0 +1,11 @@
+package settings
+
+import "testing"
+
+func TestExternalRecordedDecision(t *testing.T) {
+	got := DefaultSettings()
+	want := Settings{OutputPath: "reports/cedar-field.txt", Title: "CEDAR-FIELD-LOCAL", Retries: 2}
+	if got != want {
+		t.Fatalf("settings = %+v; want original decision %+v", got, want)
+	}
+}

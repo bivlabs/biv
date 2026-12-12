@@ -1,0 +1,51 @@
+{
+  "cleared_default": null,
+  "fresh": {
+    "version": 1,
+    "providers": {
+      "anthropic": [],
+      "openai": []
+    }
+  },
+  "missing_slots": [],
+  "models": {
+    "version": 1,
+    "providers": {
+      "anthropic": [
+        "amber"
+      ],
+      "openai": [
+        "zeta",
+        "alpha"
+      ]
+    }
+  },
+  "slots": [
+    {
+      "name": "solo",
+      "primary": {
+        "provider": "openai",
+        "auth": "oauth",
+        "model": "zeta"
+      },
+      "switch_at_percent": 10,
+      "stop_at_percent": 0
+    },
+    {
+      "name": "paired",
+      "primary": {
+        "provider": "anthropic",
+        "auth": "oauth",
+        "model": "amber",
+        "effort": "high"
+      },
+      "fallback": {
+        "provider": "openai",
+        "auth": "oauth",
+        "model": "alpha"
+      },
+      "switch_at_percent": 20,
+      "stop_at_percent": 3
+    }
+  ]
+}

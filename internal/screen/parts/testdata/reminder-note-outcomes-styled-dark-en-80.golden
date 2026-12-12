@@ -1,0 +1,9 @@
+  [38;2;139;180;217m· [m[1;38;2;245;244;242mWhile you were away, 4 reminders came due[m
+    [38;2;235;192;91m! Needs approval[m  [38;2;245;244;242mSend the final quote to the vendor[m[38;2;125;121;117m · 09:30[m
+    [38;2;242;125;125m✗ Failed[m          [38;2;245;244;242mSummarize daily sales sheet[m[38;2;125;121;117m · 08:00[m
+      [38;2;125;121;117mFailed 3 times in a row · Stopped because of an error.[m
+    [38;2;242;125;125m✗ Not run[m         [38;2;245;244;242mPost draft announcement from local script[m[38;2;125;121;117m · 07:30[m
+      [38;2;125;121;117mThe device or script that set it can no longer run work.[m
+    [38;2;107;206;156m✓ Ran[m             [38;2;184;180;176mCheck morning server health[m[38;2;125;121;117m · 09:00[m
+      [38;2;125;121;117mFailed 3 times, then worked again.[m
+    [38;2;235;192;91m→ [m[38;2;184;180;176mReview in the approval card.[m

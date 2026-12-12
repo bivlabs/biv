@@ -1,0 +1,24 @@
+[Biv] Details                                                         Item 1 / 1
+
+  ▸ Updated opening hours
+
+  Tool
+    edit_file
+  Path
+    hours.go
+  Change
+  - return 9
+  + return 10
+  Output
+  ┌ json
+  │ {"bytes":24}
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+                                                            ↑↓ Scroll · Esc Back

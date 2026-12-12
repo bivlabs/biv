@@ -1,0 +1,3 @@
+{"sequence":1,"run_id":"foreign","kind":"state","time":"2026-11-01T11:00:00Z","run":{"id":"foreign","session_id":"foreign","session_index":1,"state":"running","request":{"request_id":"foreign","workspace":"/work/other"},"created_at":"2026-11-01T11:00:00Z","updated_at":"2026-11-01T11:00:00Z","sequence":1}}
+{"sequence":2,"run_id":"foreign","kind":"message","time":"2026-11-01T11:00:01Z","message":{"role":"user","content":"foreign-only"}}
+{"sequence":3,"run_id":"foreign","kind":"state","time":"2026-11-01T11:00:02Z","run":{"id":"foreign","session_id":"foreign","session_index":1,"state":"completed","request":{"request_id":"foreign","workspace":"/work/other"},"created_at":"2026-11-01T11:00:00Z","updated_at":"2026-11-01T11:00:02Z","sequence":3}}

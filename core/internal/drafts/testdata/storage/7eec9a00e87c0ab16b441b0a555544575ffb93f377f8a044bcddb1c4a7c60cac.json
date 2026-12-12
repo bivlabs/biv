@@ -1,0 +1,3 @@
+{"version":1,"draft":{"workspace":"/work","session_id":"chat","text":"current","images":[{"id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","media_type":"image/png","bytes":70,"width":1,"height":1}],"intent":null,"revision":2,"updated_at":"2024-01-02T00:00:00Z"},"receipts":[
+ {"workspace":"/work","session_id":"chat","request_id":"first","revision":1,"updated_at":"2024-01-01T00:00:00Z","digest":"d8a2698f32b2c6127992678b08ae4bf59b63612a0f1c794363f7db08ad2eeb38"},
+ {"workspace":"/work","session_id":"chat","request_id":"attach","revision":2,"updated_at":"2024-01-02T00:00:00Z","digest":"053ed8a38c11153abe0f2fbc9278d567d57dacec55800ddf0d35f46fca664cba"}]}

@@ -1,0 +1,36 @@
+[Biv] Details                                                         Item 1 / 1
+
+  ▸ 12:00:00 · under 1s  Read file index.html
+
+  Tool
+    read_file
+  Path
+    index.html
+
+  ▸ 12:00:01 · under 1s  Read file style.css
+
+  Tool
+    read_file
+  Path
+    style.css
+
+  ▸ 12:00:02 · under 1s  Read file app.js
+
+  Tool
+    read_file
+  Path
+    app.js
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+                                                            ↑↓ Scroll · Esc Back

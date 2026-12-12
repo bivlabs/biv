@@ -1,0 +1,1 @@
+Open a public HTTPS page in Biv's visible browser window. The first action on each site needs the user's permission. Private fields are hidden. Use path for offline workspace HTML; size is desktop or mobile and theme is light or dark.

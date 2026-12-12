@@ -1,0 +1,24 @@
+[Biv] Getting started                                            Browser sign-in
+  ╭─ ChatGPT sign-in ────────────────────────────────────────────── Browser ─╮
+  ▌ Finish signing in in your browser.                                       │
+  ▌ Couldn't copy automatically. Click the address below to open it.         │
+  ▌ https://fixture.invalid/authorize?state=0123456789abcdef0123456789abcdef │
+  ▌ 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef01234567 │
+  ▌ 89abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef │
+  ▌ 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef01234567 │
+  ▌ 89abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef │
+  ▌ 0123456789abcdef0123456789abcdef&prompt=login                            │
+  ▌                                                                          │
+  ▌ When you're signed in, this screen will return to your conversation.     │
+  ▌                                                                          │
+  ▌ Enter Copy address · Esc Cancel and go back                              │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+› 
+────────────────────────────────────────────────────────────────────────────────
+◌ Waiting for browser sign-in

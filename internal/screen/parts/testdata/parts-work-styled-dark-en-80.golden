@@ -1,0 +1,23 @@
+  [1;38;2;245;244;242mBiv split the work into 3 parts[m
+    [38;2;224;182;152m◌ running[m  [38;2;245;244;242mChecking the sign-in flow in the browser[m[38;2;125;121;117m · 14s[m
+  [38;2;245;244;242;48;2;47;38;33m[1;38;2;224;182;152m▸ [m[38;2;245;244;242;48;2;47;38;33m[38;2;107;206;156m✓ done[m[38;2;245;244;242;48;2;47;38;33m     [1;38;2;245;244;242mOrganized the menu price table by category[m[38;2;245;244;242;48;2;47;38;33m[38;2;125;121;117m · [m[38;2;245;244;242;48;2;47;38;33m[38;2;139;180;217mCtrl+O Details[m[38;2;245;244;242;48;2;47;38;33m      [m
+    [38;2;242;125;125m✗ failed[m   [38;2;245;244;242mCould not capture the mobile screen[m
+
+  [1;38;2;242;125;125m! [m[38;2;245;244;242mSplit work ended[m[38;2;184;180;176m · 2 done · 1 failed[m
+    [38;2;107;206;156m✓ done[m     [38;2;184;180;176mOrganized the menu price table by category[m
+    [38;2;107;206;156m✓ done[m     [38;2;184;180;176mRenamed the photo folders by date[m
+    [38;2;242;125;125m✗ failed[m   [38;2;245;244;242mCould not capture the mobile screen[m
+
+  [1;38;2;235;192;91m! [m[38;2;245;244;242mSplit work ended[m[38;2;184;180;176m · 2 done · 1 stopped[m
+    [38;2;107;206;156m✓ done[m     [38;2;184;180;176mOrganized the menu price table by category[m
+    [38;2;107;206;156m✓ done[m     [38;2;184;180;176mRenamed the photo folders by date[m
+    [38;2;235;192;91m○ stopped[m  [38;2;184;180;176mStopped sorting the older notice files[m
+
+  [1;38;2;245;244;242mBiv split the work into 6 parts[m
+    [38;2;224;182;152m◌ running[m  [38;2;245;244;242mChecking the sign-in flow in the browser[m[38;2;125;121;117m · 14s[m
+    [38;2;107;206;156m✓ done[m     [38;2;184;180;176mOrganized the menu price table by category[m
+    [38;2;242;125;125m✗ failed[m   [38;2;245;244;242mCould not capture the mobile screen[m
+    [38;2;235;192;91m○ stopped[m  [38;2;184;180;176mStopped sorting the older notice files[m
+    [38;2;125;121;117m· +2 more[m
+
+  [1;38;2;107;206;156m✓ [m[38;2;245;244;242mFinished all 2 parts of the work.[m

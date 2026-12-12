@@ -1,0 +1,4 @@
+CREATE TABLE upload_receipts (
+    key TEXT PRIMARY KEY NOT NULL,
+    digest TEXT NOT NULL
+) STRICT, WITHOUT ROWID;

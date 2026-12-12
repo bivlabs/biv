@@ -1,0 +1,114 @@
+{
+  "operator": [
+    {
+      "run": "foreign",
+      "session": "foreign",
+      "session_index": 1,
+      "workspace": "/work/other",
+      "created_at": "2026-11-01T11:00:00Z",
+      "updated_at": "2026-11-01T11:00:02Z"
+    },
+    {
+      "run": "tool-compat",
+      "session": "notes",
+      "session_index": 1,
+      "workspace": "/work/notes",
+      "created_at": "2026-11-01T12:00:01Z",
+      "updated_at": "2026-11-01T12:00:14Z"
+    },
+    {
+      "run": "branch",
+      "session": "branch",
+      "session_index": 1,
+      "workspace": "/work/notes",
+      "fork": {
+        "run_id": "tool-compat",
+        "sequence": 10
+      },
+      "created_at": "2026-11-01T12:10:00Z",
+      "updated_at": "2026-11-01T12:10:03Z"
+    },
+    {
+      "run": "private",
+      "session": "private",
+      "session_index": 1,
+      "workspace": "/work/notes",
+      "created_at": "2026-11-01T12:20:00Z",
+      "updated_at": "2026-11-01T12:20:01Z"
+    },
+    {
+      "run": "later",
+      "session": "notes",
+      "session_index": 2,
+      "workspace": "/work/notes",
+      "created_at": "2026-11-01T13:00:00Z",
+      "updated_at": "2026-11-01T13:00:01Z"
+    }
+  ],
+  "workspace-read-only": [
+    {
+      "run": "tool-compat",
+      "session": "notes",
+      "session_index": 1,
+      "workspace": "/work/notes",
+      "created_at": "2026-11-01T12:00:01Z",
+      "updated_at": "2026-11-01T12:00:14Z"
+    },
+    {
+      "run": "branch",
+      "session": "branch",
+      "session_index": 1,
+      "workspace": "/work/notes",
+      "fork": {
+        "run_id": "tool-compat",
+        "sequence": 10
+      },
+      "created_at": "2026-11-01T12:10:00Z",
+      "updated_at": "2026-11-01T12:10:03Z"
+    },
+    {
+      "run": "later",
+      "session": "notes",
+      "session_index": 2,
+      "workspace": "/work/notes",
+      "created_at": "2026-11-01T13:00:00Z",
+      "updated_at": "2026-11-01T13:00:01Z"
+    }
+  ],
+  "workspace-labels": [
+    {
+      "workspace": "/work/notes",
+      "session_id": "branch",
+      "root_run_id": "branch",
+      "revision": 0,
+      "label": ""
+    },
+    {
+      "workspace": "/work/notes",
+      "session_id": "notes",
+      "root_run_id": "tool-compat",
+      "revision": 16,
+      "label": "Revised title",
+      "record": {
+        "sequence": 16,
+        "run_id": "tool-compat",
+        "kind": "session_label_changed",
+        "time": "2026-11-01T15:00:00Z",
+        "session_label": {
+          "workspace": "/work/notes",
+          "session_id": "notes",
+          "request_id": "label-two",
+          "expected_revision": 15,
+          "label": "Revised title"
+        }
+      }
+    },
+    {
+      "workspace": "/work/notes",
+      "session_id": "private",
+      "root_run_id": "private",
+      "revision": 0,
+      "label": ""
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "availability": "",
+  "fingerprints": {
+    "pending": {
+      "Fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "signed": {
+      "Fingerprint": "7ff17289415fca996f1bcc7c872ced6de3ff3b385256dd37f63d96ac3b70c898"
+    }
+  },
+  "inspect": {
+    "provider": "openai",
+    "mode": "oauth",
+    "configured": true,
+    "binding_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "revision": 1,
+    "auth_state": "unverified",
+    "active_uses": 0
+  },
+  "lease": {
+    "provider": "openai",
+    "mode": "oauth",
+    "configured": true,
+    "binding_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "revision": 1,
+    "auth_state": "unverified",
+    "active_uses": 1
+  },
+  "pending_status": {
+    "provider": "anthropic",
+    "mode": "oauth",
+    "configured": false,
+    "revision": 0,
+    "auth_state": "recovery_required",
+    "active_uses": 0
+  },
+  "present": true,
+  "receipt": {
+    "request_id": "signed",
+    "operation": "set",
+    "snapshot": {
+      "provider": "openai",
+      "mode": "oauth",
+      "configured": true,
+      "binding_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revision": 1,
+      "auth_state": "unverified",
+      "active_uses": 0
+    },
+    "provider_revocation": "not_performed"
+  },
+  "retry": {
+    "request_id": "signed",
+    "operation": "set",
+    "snapshot": {
+      "provider": "openai",
+      "mode": "oauth",
+      "configured": true,
+      "binding_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "revision": 1,
+      "auth_state": "unverified",
+      "active_uses": 0
+    },
+    "provider_revocation": "not_performed"
+  },
+  "route_bits": {
+    "anthropic/api-key": {
+      "Pending": false,
+      "Managed": false
+    },
+    "anthropic/oauth": {
+      "Pending": true,
+      "Managed": false
+    },
+    "openai/api-key": {
+      "Pending": false,
+      "Managed": false
+    },
+    "openai/oauth": {
+      "Pending": false,
+      "Managed": true
+    }
+  },
+  "status": {
+    "provider": "openai",
+    "mode": "oauth",
+    "configured": true,
+    "binding_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "revision": 1,
+    "auth_state": "unverified",
+    "active_uses": 0
+  }
+}

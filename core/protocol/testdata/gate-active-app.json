@@ -1,0 +1,105 @@
+{
+  "updates": [
+    {
+      "seq": 1,
+      "computer": {
+        "available": false,
+        "active": false,
+        "paused": false,
+        "display": {
+          "title": "Biv"
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "computer": {
+        "available": true,
+        "active": false,
+        "paused": false,
+        "display": {
+          "title": "Biv"
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "computer": {
+        "available": true,
+        "active": true,
+        "paused": false,
+        "display": {
+          "title": "Biv"
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "computer": {
+        "available": true,
+        "active": true,
+        "paused": false,
+        "display": {
+          "title": "Biv"
+        },
+        "app": {
+          "name": "Paper",
+          "bundle_id": "example.paper"
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "computer": {
+        "available": true,
+        "active": true,
+        "paused": false,
+        "display": {
+          "title": "Biv"
+        },
+        "app": {
+          "name": "Field Notes",
+          "bundle_id": "example.notes"
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "computer": {
+        "available": true,
+        "active": false,
+        "paused": true,
+        "display": {
+          "title": "Biv"
+        }
+      }
+    },
+    {
+      "seq": 7,
+      "computer": {
+        "available": false,
+        "active": false,
+        "paused": true,
+        "display": {
+          "title": "Biv"
+        }
+      }
+    }
+  ],
+  "request": {
+    "request_key": "escape",
+    "paused": true
+  },
+  "reply": {
+    "computer": {
+      "available": true,
+      "active": false,
+      "paused": true,
+      "display": {
+        "title": "Biv"
+      }
+    }
+  },
+  "action_rejected": true,
+  "helper_actions": 0
+}

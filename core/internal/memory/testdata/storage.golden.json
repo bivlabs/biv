@@ -1,0 +1,166 @@
+{
+  "control": {
+    "Receipt": {
+      "workspace": "/work",
+      "session_id": "session",
+      "mode": "off",
+      "memory_scope": "workspace",
+      "revision": 3,
+      "time": "2024-01-01T00:00:02Z",
+      "observed": "recorded",
+      "request_id": "pause",
+      "expected_revision": 0
+    },
+    "Cutoffs": [
+      {
+        "run_id": "run",
+        "through": 4
+      }
+    ],
+    "Inputs": []
+  },
+  "erased_history": [
+    {
+      "revision": 1,
+      "time": "2024-01-01T00:00:00Z",
+      "change": {
+        "scope": "user",
+        "id": "old",
+        "request_id": "first",
+        "content": "***"
+      },
+      "origin": {
+        "kind": "operator"
+      },
+      "redacted": {
+        "erasures": [
+          "erase"
+        ],
+        "fields": {
+          "/change/content": "cba06b5736faf67e54b07b561eae94395e774c517a7d910a54369e1263ccfbd4"
+        }
+      },
+      "future_field": {
+        "keep": true
+      }
+    },
+    {
+      "revision": 5,
+      "time": "2024-01-01T00:00:04Z",
+      "change": {
+        "scope": "user",
+        "id": "old",
+        "request_id": "erase-0",
+        "expected_revision": 1,
+        "retract": true,
+        "erase": true
+      },
+      "origin": {
+        "kind": "owner"
+      }
+    }
+  ],
+  "historical_receipt": {
+    "scope": "user",
+    "id": "old",
+    "revision": 1,
+    "content": "***",
+    "retracted": false,
+    "origin": {
+      "kind": "operator"
+    },
+    "updated_at": "2024-01-01T00:00:00Z"
+  },
+  "latest": {
+    "Revision": 5,
+    "Decisions": [
+      {
+        "revision": 4,
+        "time": "2024-01-01T00:00:03Z",
+        "applicability": {
+          "version": 1,
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "request_id": "declare",
+          "expected_revision": 0,
+          "action": "declare",
+          "basis": "owner_declaration",
+          "scope": "user",
+          "workspace": "/work",
+          "session_id": "session",
+          "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "request_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "evidence": [
+            {
+              "scope": "workspace",
+              "workspace": "/work",
+              "id": "preference-style",
+              "uid": "m-aaaaaaaaaaaaaaaaaaaa",
+              "project": "p-bbbbbbbbbbbbbbbb",
+              "note_revision": 2,
+              "sources": [
+                {
+                  "workspace": "/work",
+                  "run_id": "run",
+                  "sequence": 2,
+                  "sha256": "77870b252a97007e7a88bae5ca8bf76992c05ebb2c1f3c9d319d8357d4cb59f2",
+                  "quote_sha256": "77870b252a97007e7a88bae5ca8bf76992c05ebb2c1f3c9d319d8357d4cb59f2",
+                  "start": 0,
+                  "end": 14,
+                  "speaker": "owner"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "Entries": [
+      {
+        "scope": "user",
+        "id": "old",
+        "revision": 5,
+        "content": "",
+        "retracted": true,
+        "erased": true,
+        "origin": {
+          "kind": "owner"
+        },
+        "updated_at": "2024-01-01T00:00:04Z"
+      },
+      {
+        "scope": "workspace",
+        "workspace": "/work",
+        "id": "preference-style",
+        "revision": 2,
+        "content": "Short replies.",
+        "retracted": false,
+        "origin": {
+          "kind": "memory_policy",
+          "run_id": "extract"
+        },
+        "updated_at": "2024-01-01T00:00:01Z",
+        "metadata": {
+          "kind": "explicit",
+          "state": "active",
+          "sources": [
+            {
+              "workspace": "/work",
+              "run_id": "run",
+              "sequence": 2,
+              "sha256": "77870b252a97007e7a88bae5ca8bf76992c05ebb2c1f3c9d319d8357d4cb59f2",
+              "quote": "Short replies.",
+              "end": 14,
+              "speaker": "owner"
+            }
+          ],
+          "reason": "Direct request",
+          "v": 1,
+          "type": "preference",
+          "uid": "m-aaaaaaaaaaaaaaaaaaaa",
+          "project": "p-bbbbbbbbbbbbbbbb"
+        }
+      }
+    ]
+  },
+  "project": "p-bbbbbbbbbbbbbbbb"
+}

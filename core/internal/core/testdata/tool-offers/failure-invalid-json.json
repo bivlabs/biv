@@ -1,0 +1,32 @@
+{
+  "state": "completed",
+  "run_error": "",
+  "event_kinds": [
+    "state",
+    "message",
+    "context_check",
+    "context_prefix",
+    "model_request",
+    "model_metrics",
+    "usage",
+    "message",
+    "tool_started",
+    "message",
+    "context_check",
+    "model_request",
+    "model_metrics",
+    "usage",
+    "message",
+    "completion_audit",
+    "state"
+  ],
+  "approval_requests": 0,
+  "tool_messages": [
+    {
+      "role": "tool",
+      "content": "\nTool error: invalid tool arguments: not valid JSON",
+      "tool_call_id": "fixture-call",
+      "is_error": true
+    }
+  ]
+}

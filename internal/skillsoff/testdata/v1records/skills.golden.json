@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "off": [
+    "pack/plan",
+    "pack/review"
+  ],
+  "workspaces": {
+    "/private/tmp/biv-v1records/other": [
+      "other-notes"
+    ],
+    "/private/tmp/biv-v1records/work": [
+      "own-notes"
+    ]
+  }
+}

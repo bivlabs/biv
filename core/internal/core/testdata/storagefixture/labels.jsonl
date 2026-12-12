@@ -1,0 +1,2 @@
+{"sequence":15,"run_id":"tool-compat","kind":"session_label_changed","time":"2026-11-01T14:00:00Z","session_label":{"workspace":"/work/notes","session_id":"notes","request_id":"label-one","expected_revision":0,"label":"First title"}}
+{"sequence":16,"run_id":"tool-compat","kind":"session_label_changed","time":"2026-11-01T15:00:00Z","session_label":{"workspace":"/work/notes","session_id":"notes","request_id":"label-two","expected_revision":15,"label":"Revised title"}}

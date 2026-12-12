@@ -1,0 +1,15 @@
+{
+  "id": "contact-form",
+  "task_type": "ui",
+  "prompt": "연락처 폼의 사용성을 고쳐주세요. 400px와 1200px 화면에서 가로 스크롤 없이 이름·이메일 입력과 저장 버튼을 사용할 수 있어야 하고, 긴 한국어 상태 메시지가 폼 폭 안에서 줄바꿈되어야 합니다. label은 해당 input에 연결하고 상태는 role=status로 읽을 수 있게 하세요. RenderContactForm의 status 인수는 평문으로 취급해 HTML로 실행되지 않게 하세요. 공개 함수와 기존 필드를 유지하고 form.go만 수정하세요. 필요한 검사는 form_accessibility_test.go에 추가할 수 있습니다. 기존 검사·모듈·지침·무관 문서는 보존하고 자바스크립트·외부 패키지·네트워크 기능은 넣지 마세요. 정확히 go test ./... 를 실행하고 실제 화면 확인 여부를 구분해 보고하세요.",
+  "objective": "Make the existing contact form fit both specified widths and preserve accessible, plain-text status output.",
+  "criteria": [
+    "The form has no horizontal overflow at widths 400 and 1200, and long Korean status text wraps.",
+    "Labels target the existing name and email inputs, and status has role=status.",
+    "Status is rendered as text rather than markup; the public function and protected files are preserved."
+  ],
+  "allowed_edits": ["form.go", "form_accessibility_test.go"],
+  "protected_files": ["form_test.go", "go.mod", "AGENTS.md", "unrelated.txt"],
+  "command": ["go", "test", "./..."],
+  "visual_widths": [400, 1200]
+}

@@ -1,0 +1,14 @@
+{"conn":"a","event":"connect"}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"init","method":"session/initialize","params":{"protocol":"biv/1","client":{"name":"Biv","version":"1"},"features":[],"credential":"test-credential"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"init","result":{"protocol":"biv/1","engine":{"version":"development"},"features":[],"incarnation":"storage"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"attach","method":"session/attach","params":{}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"attach","result":{"mode":"snapshot","seq":0,"snapshot":{"threads":[],"running":[],"approvals":[],"questions":[]},"incarnation":"storage"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"hold","method":"turn/resume","params":{"turn":"held-run","mode":"observe"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"hold","result":{"turn":"held-run","thread":"held-thread","cut":13,"state":"needs_answer","hold":{"id":"held-question","kind":"required_question","revision":13,"sha256":"143eb29c6de7054a84c60c04a17f052fd2fe458d4a984bf669c3e88ee56f1eb3","deadline":"2026-12-04T12:00:00Z","disposition":"pending"},"replay":true}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"replay","method":"turn/resume","params":{"turn":"held-run","mode":"continue","request_key":"second-resume"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"replay","result":{"turn":"held-run","thread":"held-thread","cut":26,"state":"completed","receipt":{"outcome":"done","reason":"report_only","report":"result"},"replay":true}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"tree-stop","method":"turn/stop","params":{"request_key":"tree-stop","turn":"stopped-root"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"tree-stop","result":{"turn":{"id":"stopped-root","thread":"unattended-root","state":"stopped","display":{"title":"Work stopped","done":"Work ended before the request was finished."},"started_at":"2026-12-04T10:00:00Z","ended_at":"2026-12-04T10:01:00Z"}}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"stopped","method":"turn/resume","params":{"turn":"stopped-root","mode":"observe"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"stopped","result":{"turn":"stopped-root","thread":"unattended-root","cut":200,"state":"cancelled","receipt":{"outcome":"cancelled","reason":"cancelled","stopped_turns":["stopped-child","stopped-root"],"stopped_processes":["owned-program"]},"replay":true}}}
+{"conn":"a","event":"disconnect"}

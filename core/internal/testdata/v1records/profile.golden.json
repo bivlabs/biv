@@ -1,0 +1,1384 @@
+{
+  "generation": "20261209T131420Z-9e2076ca27a5fe84",
+  "schema": [
+    "index drafts_active: CREATE INDEX drafts_active ON drafts_current(active) WHERE active = 1",
+    "index drafts_receipt_order: CREATE INDEX drafts_receipt_order ON drafts_receipts(workspace, session_id, sequence)",
+    "index ext_spend_charges_day: CREATE INDEX ext_spend_charges_day ON ext_spend_charges(service, day, currency)",
+    "table access_receipt: CREATE TABLE access_receipt (\n request_id TEXT PRIMARY KEY REFERENCES access_request(request_id) ON DELETE CASCADE,\n operation TEXT NOT NULL, binding_id TEXT NOT NULL, revision TEXT NOT NULL, expires_at TEXT, last_verified_at TEXT\n) STRICT",
+    "table access_request: CREATE TABLE access_request (\n request_id TEXT PRIMARY KEY, route TEXT NOT NULL REFERENCES access_route(route) ON DELETE CASCADE, fingerprint TEXT NOT NULL\n) STRICT",
+    "table access_route: CREATE TABLE access_route (\n route TEXT PRIMARY KEY, provider TEXT NOT NULL, mode TEXT NOT NULL, configured INTEGER NOT NULL CHECK(configured IN (0,1)),\n binding_id TEXT NOT NULL, revision TEXT NOT NULL, auth_state TEXT NOT NULL, expires_at TEXT, last_verified_at TEXT,\n pending INTEGER NOT NULL CHECK(pending IN (0,1)), managed INTEGER NOT NULL CHECK(managed IN (0,1))\n) STRICT",
+    "table access_state: CREATE TABLE access_state (\n    version INTEGER PRIMARY KEY CHECK(version = 1),\n    generation INTEGER NOT NULL CHECK(generation \u003e= 0)\n) STRICT",
+    "table authflow_event: CREATE TABLE authflow_event (\n login_id TEXT NOT NULL REFERENCES authflow_login(login_id) ON DELETE CASCADE,\n sequence INTEGER NOT NULL CHECK(sequence BETWEEN 1 AND 5), state TEXT NOT NULL, sanitized_error TEXT NOT NULL,\n binding_id TEXT, credential_expires_at TEXT, PRIMARY KEY(login_id,sequence),\n CHECK((state='completed') = (binding_id IS NOT NULL)), CHECK(binding_id IS NOT NULL OR credential_expires_at IS NULL)\n) STRICT",
+    "table authflow_login: CREATE TABLE authflow_login (\n login_id TEXT PRIMARY KEY, client_id TEXT NOT NULL, request_id TEXT NOT NULL, provider TEXT NOT NULL,\n expected_revision TEXT NOT NULL, expires_at TEXT NOT NULL, sequence INTEGER NOT NULL CHECK(sequence BETWEEN 1 AND 5),\n UNIQUE(client_id, request_id)\n) STRICT",
+    "table authflow_state: CREATE TABLE authflow_state (\n    version INTEGER PRIMARY KEY CHECK(version = 1),\n    generation INTEGER NOT NULL CHECK(generation \u003e= 0)\n) STRICT",
+    "table claudecode_setting: CREATE TABLE claudecode_setting (\n    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),\n    readable INTEGER NOT NULL CHECK (readable IN (0, 1)),\n    enabled INTEGER NOT NULL CHECK (enabled IN (0, 1)),\n    executable TEXT NOT NULL\n) STRICT",
+    "table consent: CREATE TABLE consent (\n    kind TEXT NOT NULL CHECK (kind IN ('site', 'app')),\n    subject TEXT NOT NULL CHECK (length(subject) \u003e 0),\n    decision TEXT NOT NULL CHECK (decision IN ('allow', 'deny')),\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL,\n    PRIMARY KEY (kind, subject)\n) STRICT",
+    "table conversation_effort: CREATE TABLE conversation_effort (\n    thread TEXT NOT NULL PRIMARY KEY,\n    intent TEXT NOT NULL\n) STRICT",
+    "table conversation_plan_switch: CREATE TABLE conversation_plan_switch (\n    thread TEXT NOT NULL PRIMARY KEY,\n    allowed INTEGER NOT NULL CHECK (allowed IN (0, 1))\n) STRICT",
+    "table conversation_route: CREATE TABLE conversation_route (\n    thread TEXT NOT NULL PRIMARY KEY,\n    provider TEXT NOT NULL,\n    auth TEXT NOT NULL CHECK (auth = 'oauth'),\n    model TEXT NOT NULL,\n    effort TEXT NOT NULL\n) STRICT",
+    "table default_effort: CREATE TABLE default_effort (\n    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),\n    intent TEXT NOT NULL CHECK (intent \u003c\u003e 'default')\n) STRICT",
+    "table default_plan_switch: CREATE TABLE default_plan_switch (\n    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),\n    allowed INTEGER NOT NULL CHECK (allowed IN (0, 1))\n) STRICT",
+    "table drafts_current: CREATE TABLE drafts_current (\n    workspace TEXT NOT NULL,\n    session_id TEXT NOT NULL,\n    text TEXT NOT NULL,\n    images TEXT NOT NULL,\n    intent TEXT NOT NULL,\n    revision TEXT NOT NULL,\n    updated_at TEXT NOT NULL,\n    active INTEGER NOT NULL CHECK (active IN (0, 1)),\n    PRIMARY KEY (workspace, session_id)\n) STRICT",
+    "table drafts_receipts: CREATE TABLE drafts_receipts (\n    sequence INTEGER PRIMARY KEY NOT NULL,\n    workspace TEXT NOT NULL,\n    session_id TEXT NOT NULL,\n    request_id TEXT NOT NULL,\n    revision TEXT NOT NULL,\n    updated_at TEXT NOT NULL,\n    digest TEXT NOT NULL,\n    UNIQUE (workspace, session_id, request_id),\n    FOREIGN KEY (workspace, session_id) REFERENCES drafts_current(workspace, session_id)\n) STRICT",
+    "table ext_offer_snapshots: CREATE TABLE ext_offer_snapshots (\n    thread TEXT NOT NULL,\n    digest TEXT NOT NULL CHECK(length(digest) = 64),\n    tools BLOB NOT NULL,\n    PRIMARY KEY(thread,digest)\n) STRICT",
+    "table ext_plugin_selection: CREATE TABLE ext_plugin_selection (\n    name TEXT PRIMARY KEY,\n    digest TEXT NOT NULL CHECK(length(digest) = 64)\n) STRICT",
+    "table ext_spend_charges: CREATE TABLE ext_spend_charges (\n    id INTEGER PRIMARY KEY,\n    service TEXT NOT NULL,\n    tool TEXT NOT NULL,\n    call_id TEXT NOT NULL,\n    day TEXT NOT NULL,\n    currency TEXT NOT NULL CHECK(length(currency) = 3),\n    micros INTEGER NOT NULL CHECK(micros \u003e= 0),\n    source TEXT NOT NULL CHECK(source IN ('declared', 'reported'))\n) STRICT",
+    "table ext_spend_limits: CREATE TABLE ext_spend_limits (\n    service TEXT PRIMARY KEY,\n    currency TEXT NOT NULL CHECK(length(currency) = 3),\n    micros INTEGER NOT NULL CHECK(micros \u003e= 0),\n    period TEXT NOT NULL CHECK(period = 'day')\n) STRICT",
+    "table ext_trust_records: CREATE TABLE ext_trust_records (\n    kind TEXT NOT NULL CHECK (kind IN ('hook', 'plugin', 'mcp_server', 'project')),\n    origin TEXT NOT NULL CHECK (origin IN ('user', 'plugin', 'project')),\n    subject_id TEXT NOT NULL CHECK (length(subject_id) \u003e 0),\n    fingerprint TEXT NOT NULL CHECK (length(fingerprint) = 64 AND fingerprint NOT GLOB '*[^0-9a-f]*'),\n    decision TEXT NOT NULL CHECK (decision IN ('allowed', 'declined', 'undecided')),\n    created_ns INTEGER NOT NULL,\n    updated_ns INTEGER NOT NULL,\n    PRIMARY KEY (kind, origin, subject_id)\n) STRICT",
+    "table language_request: CREATE TABLE language_request (\n    request_key TEXT PRIMARY KEY,\n    language TEXT NOT NULL CHECK (language IN ('ko', 'en'))\n) STRICT",
+    "table legacy_imported: CREATE TABLE legacy_imported(owner TEXT PRIMARY KEY) STRICT",
+    "table memory_applicability_receipt: CREATE TABLE memory_applicability_receipt (\n    request_id TEXT NOT NULL,\n    rev INTEGER NOT NULL,\n    PRIMARY KEY (request_id)\n) STRICT",
+    "table memory_control_receipt: CREATE TABLE memory_control_receipt (\n    workspace TEXT NOT NULL,\n    session_id TEXT NOT NULL,\n    request_id TEXT NOT NULL,\n    rev INTEGER NOT NULL,\n    PRIMARY KEY (workspace, session_id, request_id)\n) STRICT",
+    "table memory_current: CREATE TABLE memory_current (\n    scope TEXT NOT NULL,\n    workspace TEXT NOT NULL,\n    id TEXT NOT NULL,\n    rev INTEGER NOT NULL,\n    retracted INTEGER NOT NULL,\n    erased INTEGER NOT NULL,\n    PRIMARY KEY (scope, workspace, id)\n) STRICT",
+    "table memory_event: CREATE TABLE memory_event (\n    rev INTEGER PRIMARY KEY,\n    kind TEXT NOT NULL CHECK(kind IN ('change', 'control', 'applicability')),\n    at_ns INTEGER NOT NULL,\n    origin_kind TEXT NOT NULL,\n    origin_run TEXT NOT NULL,\n    tool_call TEXT NOT NULL,\n    goal TEXT NOT NULL,\n    operation TEXT NOT NULL,\n    policy_sha TEXT NOT NULL,\n    scope TEXT NOT NULL,\n    workspace TEXT NOT NULL,\n    entity_id TEXT NOT NULL,\n    request_id TEXT NOT NULL,\n    expected_rev INTEGER NOT NULL,\n    raw BLOB NOT NULL\n) STRICT",
+    "table memory_pending_purge: CREATE TABLE memory_pending_purge (\n    id INTEGER PRIMARY KEY CHECK (id = 1)\n) STRICT",
+    "table memory_receipt: CREATE TABLE memory_receipt (\n    origin_kind TEXT NOT NULL,\n    origin_run TEXT NOT NULL,\n    request_id TEXT NOT NULL,\n    rev INTEGER NOT NULL,\n    PRIMARY KEY (origin_kind, origin_run, request_id)\n) STRICT",
+    "table model_choice_receipt: CREATE TABLE model_choice_receipt (\n    request_key TEXT NOT NULL PRIMARY KEY,\n    digest TEXT NOT NULL,\n    result BLOB NOT NULL\n) STRICT",
+    "table quota_status: CREATE TABLE quota_status (\n    id INTEGER NOT NULL PRIMARY KEY,\n    carried INTEGER NOT NULL CHECK (carried IN (0, 1)),\n    position INTEGER NOT NULL CHECK (position \u003e= 0),\n    provider TEXT NOT NULL,\n    auth TEXT NOT NULL,\n    binding TEXT NOT NULL,\n    observed_at TEXT NOT NULL,\n    source TEXT NOT NULL,\n    UNIQUE (carried, provider, auth, binding)\n) STRICT",
+    "table quota_window: CREATE TABLE quota_window (\n    status INTEGER NOT NULL REFERENCES quota_status(id) ON DELETE CASCADE,\n    position INTEGER NOT NULL CHECK (position \u003e= 0),\n    name TEXT NOT NULL,\n    used_percent REAL NOT NULL,\n    minutes INTEGER NOT NULL,\n    reset_at TEXT NOT NULL,\n    PRIMARY KEY (status, position)\n) STRICT",
+    "table roster_default: CREATE TABLE roster_default (\n    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),\n    provider TEXT NOT NULL, auth TEXT NOT NULL, model TEXT NOT NULL, effort TEXT NOT NULL\n) STRICT",
+    "table roster_initialized: CREATE TABLE roster_initialized (\n    version INTEGER NOT NULL PRIMARY KEY CHECK (version = 1)\n) STRICT",
+    "table roster_model: CREATE TABLE roster_model (\n    provider TEXT NOT NULL REFERENCES roster_provider(provider),\n    position INTEGER NOT NULL CHECK (position \u003e= 0),\n    model TEXT NOT NULL,\n    PRIMARY KEY (provider, position),\n    UNIQUE (provider, model)\n) STRICT",
+    "table roster_provider: CREATE TABLE roster_provider (\n    provider TEXT NOT NULL PRIMARY KEY,\n    model_count INTEGER NOT NULL CHECK (model_count BETWEEN 0 AND 32)\n) STRICT",
+    "table roster_selection_receipt: CREATE TABLE roster_selection_receipt (\n    caller TEXT NOT NULL,\n    request_key TEXT NOT NULL,\n    digest TEXT NOT NULL,\n    result BLOB NOT NULL,\n    PRIMARY KEY (caller, request_key)\n) STRICT",
+    "table roster_slot: CREATE TABLE roster_slot (\n    position INTEGER NOT NULL PRIMARY KEY CHECK (position \u003e= 0),\n    name TEXT NOT NULL UNIQUE,\n    provider TEXT NOT NULL, auth TEXT NOT NULL, model TEXT NOT NULL, effort TEXT NOT NULL,\n    fallback_provider TEXT NOT NULL, fallback_auth TEXT NOT NULL,\n    fallback_model TEXT NOT NULL, fallback_effort TEXT NOT NULL,\n    switch_at INTEGER NOT NULL, stop_at INTEGER NOT NULL\n) STRICT",
+    "table schema_migrations_access: CREATE TABLE schema_migrations_access (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_authflow: CREATE TABLE schema_migrations_authflow (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_claudecode: CREATE TABLE schema_migrations_claudecode (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_consent: CREATE TABLE schema_migrations_consent (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_drafts: CREATE TABLE schema_migrations_drafts (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_ext_offers: CREATE TABLE schema_migrations_ext_offers (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_ext_plugins: CREATE TABLE schema_migrations_ext_plugins (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_ext_spend: CREATE TABLE schema_migrations_ext_spend (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_ext_trust: CREATE TABLE schema_migrations_ext_trust (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_memory: CREATE TABLE schema_migrations_memory (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_modelroster: CREATE TABLE schema_migrations_modelroster (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_quota: CREATE TABLE schema_migrations_quota (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_skills: CREATE TABLE schema_migrations_skills (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table schema_migrations_uploads: CREATE TABLE schema_migrations_uploads (\n\t\t\tversion INTEGER PRIMARY KEY, sha256 BLOB NOT NULL, applied_at TEXT NOT NULL\n\t\t) STRICT",
+    "table skills_catalog: CREATE TABLE skills_catalog (\n    name TEXT PRIMARY KEY NOT NULL CHECK (name IN ('marker', 'state', 'folders', 'plugin')),\n    body TEXT NOT NULL\n) STRICT",
+    "table upload_receipts: CREATE TABLE upload_receipts (\n    key TEXT PRIMARY KEY NOT NULL,\n    digest TEXT NOT NULL\n) STRICT, WITHOUT ROWID",
+    "table user_language: CREATE TABLE user_language (\n    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),\n    language TEXT NOT NULL CHECK (language IN ('ko', 'en'))\n) STRICT",
+    "table user_model_fact: CREATE TABLE user_model_fact (\n    scope TEXT NOT NULL,\n    workspace TEXT NOT NULL,\n    uid TEXT NOT NULL,\n    source_rev INTEGER NOT NULL,\n    type TEXT NOT NULL,\n    state TEXT NOT NULL,\n    confidence_kind TEXT NOT NULL,\n    review_due TEXT NOT NULL,\n    expires TEXT NOT NULL,\n    PRIMARY KEY (scope, workspace, uid)\n) STRICT",
+    "table user_picture_setting: CREATE TABLE user_picture_setting (\n    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),\n    keep_local INTEGER NOT NULL CHECK (keep_local IN (0, 1))\n) STRICT",
+    "table workspace_project: CREATE TABLE workspace_project (\n    workspace TEXT NOT NULL,\n    project TEXT NOT NULL,\n    PRIMARY KEY (workspace)\n) STRICT",
+    "trigger access_receipt_delete: CREATE TRIGGER access_receipt_delete AFTER DELETE ON access_receipt\nBEGIN UPDATE access_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger access_receipt_insert: CREATE TRIGGER access_receipt_insert AFTER INSERT ON access_receipt\nBEGIN UPDATE access_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger access_receipt_update: CREATE TRIGGER access_receipt_update AFTER UPDATE ON access_receipt\nBEGIN UPDATE access_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger access_request_delete: CREATE TRIGGER access_request_delete AFTER DELETE ON access_request\nBEGIN UPDATE access_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger access_request_insert: CREATE TRIGGER access_request_insert AFTER INSERT ON access_request\nBEGIN UPDATE access_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger access_request_update: CREATE TRIGGER access_request_update AFTER UPDATE ON access_request\nBEGIN UPDATE access_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger access_route_delete: CREATE TRIGGER access_route_delete AFTER DELETE ON access_route\nBEGIN UPDATE access_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger access_route_insert: CREATE TRIGGER access_route_insert AFTER INSERT ON access_route\nBEGIN UPDATE access_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger access_route_update: CREATE TRIGGER access_route_update AFTER UPDATE ON access_route\nBEGIN UPDATE access_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger authflow_event_delete: CREATE TRIGGER authflow_event_delete AFTER DELETE ON authflow_event\nBEGIN UPDATE authflow_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger authflow_event_insert: CREATE TRIGGER authflow_event_insert AFTER INSERT ON authflow_event\nBEGIN UPDATE authflow_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger authflow_event_update: CREATE TRIGGER authflow_event_update AFTER UPDATE ON authflow_event\nBEGIN UPDATE authflow_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger authflow_login_delete: CREATE TRIGGER authflow_login_delete AFTER DELETE ON authflow_login\nBEGIN UPDATE authflow_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger authflow_login_insert: CREATE TRIGGER authflow_login_insert AFTER INSERT ON authflow_login\nBEGIN UPDATE authflow_state SET generation = generation + 1 WHERE version = 1; END",
+    "trigger authflow_login_update: CREATE TRIGGER authflow_login_update AFTER UPDATE ON authflow_login\nBEGIN UPDATE authflow_state SET generation = generation + 1 WHERE version = 1; END"
+  ],
+  "tables": {
+    "access_receipt": [
+      [
+        "request_id",
+        "operation",
+        "binding_id",
+        "revision",
+        "expires_at",
+        "last_verified_at"
+      ],
+      [
+        "v1-key",
+        "set",
+        "2001100b28223a35b14127c7f481f70a3b5d4e349c473fce75b09df300a48f0b",
+        "1",
+        null,
+        null
+      ],
+      [
+        "v1-key-gone",
+        "delete",
+        "",
+        "1",
+        null,
+        null
+      ]
+    ],
+    "access_request": [
+      [
+        "request_id",
+        "route",
+        "fingerprint"
+      ],
+      [
+        "v1-key",
+        "anthropic/api-key",
+        "038e17fa5215ffd26b5b4051ff0ffbe41932669a13041caaddeebccd193fe6e3"
+      ],
+      [
+        "v1-key-gone",
+        "openai/api-key",
+        "c1965c6dee0fe96cba896c32ec04320344b7c64366d4e29afe22f71eed6e068c"
+      ]
+    ],
+    "access_route": [
+      [
+        "route",
+        "provider",
+        "mode",
+        "configured",
+        "binding_id",
+        "revision",
+        "auth_state",
+        "expires_at",
+        "last_verified_at",
+        "pending",
+        "managed"
+      ],
+      [
+        "anthropic/api-key",
+        "anthropic",
+        "api-key",
+        1,
+        "2001100b28223a35b14127c7f481f70a3b5d4e349c473fce75b09df300a48f0b",
+        "1",
+        "unverified",
+        null,
+        null,
+        0,
+        1
+      ],
+      [
+        "anthropic/oauth",
+        "anthropic",
+        "oauth",
+        0,
+        "",
+        "0",
+        "not_configured",
+        null,
+        null,
+        0,
+        0
+      ],
+      [
+        "openai/api-key",
+        "openai",
+        "api-key",
+        0,
+        "",
+        "1",
+        "not_configured",
+        null,
+        null,
+        0,
+        1
+      ],
+      [
+        "openai/oauth",
+        "openai",
+        "oauth",
+        0,
+        "",
+        "0",
+        "not_configured",
+        null,
+        null,
+        0,
+        0
+      ]
+    ],
+    "access_state": [
+      [
+        "version",
+        "generation"
+      ],
+      [
+        1,
+        57
+      ]
+    ],
+    "authflow_event": [
+      [
+        "login_id",
+        "sequence",
+        "state",
+        "sanitized_error",
+        "binding_id",
+        "credential_expires_at"
+      ],
+      [
+        "0e1e22bf72cad14b295c1e1fb147e315e10472b0418ea48cd876bc6936af6494",
+        1,
+        "queued",
+        "",
+        null,
+        null
+      ],
+      [
+        "0e1e22bf72cad14b295c1e1fb147e315e10472b0418ea48cd876bc6936af6494",
+        2,
+        "awaiting_authorization",
+        "",
+        null,
+        null
+      ],
+      [
+        "0e1e22bf72cad14b295c1e1fb147e315e10472b0418ea48cd876bc6936af6494",
+        3,
+        "cancelled",
+        "cancelled",
+        null,
+        null
+      ]
+    ],
+    "authflow_login": [
+      [
+        "login_id",
+        "client_id",
+        "request_id",
+        "provider",
+        "expected_revision",
+        "expires_at",
+        "sequence"
+      ],
+      [
+        "0e1e22bf72cad14b295c1e1fb147e315e10472b0418ea48cd876bc6936af6494",
+        "screen",
+        "v1-login",
+        "openai",
+        "0",
+        "2026-12-09T13:24:20.735192Z",
+        3
+      ]
+    ],
+    "authflow_state": [
+      [
+        "version",
+        "generation"
+      ],
+      [
+        1,
+        18
+      ]
+    ],
+    "claudecode_setting": [
+      [
+        "id",
+        "readable",
+        "enabled",
+        "executable"
+      ],
+      [
+        1,
+        1,
+        1,
+        "/usr/bin/false"
+      ]
+    ],
+    "consent": [
+      [
+        "kind",
+        "subject",
+        "decision",
+        "created_at",
+        "updated_at"
+      ],
+      [
+        "app",
+        "com.example.records",
+        "deny",
+        1796822060610065000,
+        1796822060610065000
+      ],
+      [
+        "site",
+        "https://records.example",
+        "allow",
+        1796822060603032000,
+        1796822060603032000
+      ]
+    ],
+    "conversation_effort": [
+      [
+        "thread",
+        "intent"
+      ],
+      [
+        "v1-thread",
+        "low"
+      ]
+    ],
+    "conversation_plan_switch": [
+      [
+        "thread",
+        "allowed"
+      ],
+      [
+        "v1-thread",
+        0
+      ]
+    ],
+    "conversation_route": [
+      [
+        "thread",
+        "provider",
+        "auth",
+        "model",
+        "effort"
+      ],
+      [
+        "v1-thread",
+        "openai",
+        "oauth",
+        "gpt-records-mini",
+        ""
+      ]
+    ],
+    "default_effort": [
+      [
+        "id",
+        "intent"
+      ],
+      [
+        1,
+        "medium"
+      ]
+    ],
+    "default_plan_switch": [
+      [
+        "id",
+        "allowed"
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "drafts_current": [
+      [
+        "workspace",
+        "session_id",
+        "text",
+        "images",
+        "intent",
+        "revision",
+        "updated_at",
+        "active"
+      ],
+      [
+        "/private/tmp/biv-v1records/work",
+        "v1-session",
+        "a saved draft",
+        "",
+        "",
+        "1",
+        "2026-12-09T13:14:20.59709Z",
+        1
+      ]
+    ],
+    "drafts_receipts": [
+      [
+        "sequence",
+        "workspace",
+        "session_id",
+        "request_id",
+        "revision",
+        "updated_at",
+        "digest"
+      ],
+      [
+        1,
+        "/private/tmp/biv-v1records/work",
+        "v1-session",
+        "v1-draft",
+        "1",
+        "2026-12-09T13:14:20.59709Z",
+        "606b126509681df5921941717a24cccc1469e8713575923d24e2c03f5397af9b"
+      ]
+    ],
+    "ext_offer_snapshots": [
+      [
+        "thread",
+        "digest",
+        "tools"
+      ],
+      [
+        "v1-thread",
+        "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "blob:null"
+      ]
+    ],
+    "ext_plugin_selection": [
+      [
+        "name",
+        "digest"
+      ],
+      [
+        "records",
+        "2dca32b5996d9e627422731d392651e45b3c8511fb807d96de467063bbe82bf6"
+      ]
+    ],
+    "ext_spend_charges": [
+      [
+        "id",
+        "service",
+        "tool",
+        "call_id",
+        "day",
+        "currency",
+        "micros",
+        "source"
+      ],
+      [
+        1,
+        "records",
+        "lookup",
+        "v1-call",
+        "2026-12-09",
+        "USD",
+        200000,
+        "reported"
+      ]
+    ],
+    "ext_spend_limits": [
+      [
+        "service",
+        "currency",
+        "micros",
+        "period"
+      ],
+      [
+        "records",
+        "USD",
+        5000000,
+        "day"
+      ]
+    ],
+    "ext_trust_records": [
+      [
+        "kind",
+        "origin",
+        "subject_id",
+        "fingerprint",
+        "decision",
+        "created_ns",
+        "updated_ns"
+      ],
+      [
+        "mcp_server",
+        "user",
+        "records",
+        "e1887da03b50844861c558d48510f40c07385618517070645a34643f53d6e958",
+        "allowed",
+        1796822060642095000,
+        1796822060642095000
+      ]
+    ],
+    "language_request": [
+      [
+        "request_key",
+        "language"
+      ],
+      [
+        "v1-language",
+        "en"
+      ]
+    ],
+    "legacy_imported": [
+      [
+        "owner"
+      ],
+      [
+        "access"
+      ]
+    ],
+    "memory_applicability_receipt": [
+      [
+        "request_id",
+        "rev"
+      ],
+      [
+        "v1-applies",
+        5
+      ]
+    ],
+    "memory_control_receipt": [
+      [
+        "workspace",
+        "session_id",
+        "request_id",
+        "rev"
+      ],
+      [
+        "/private/tmp/biv-v1records/work",
+        "v1-session",
+        "v1-off",
+        4
+      ]
+    ],
+    "memory_current": [
+      [
+        "scope",
+        "workspace",
+        "id",
+        "rev",
+        "retracted",
+        "erased"
+      ],
+      [
+        "user",
+        "",
+        "v1-erased",
+        6,
+        1,
+        1
+      ],
+      [
+        "user",
+        "",
+        "v1-note",
+        1,
+        0,
+        0
+      ],
+      [
+        "workspace",
+        "/private/tmp/biv-v1records/work",
+        "preference-replies",
+        3,
+        0,
+        0
+      ]
+    ],
+    "memory_event": [
+      [
+        "rev",
+        "kind",
+        "at_ns",
+        "origin_kind",
+        "origin_run",
+        "tool_call",
+        "goal",
+        "operation",
+        "policy_sha",
+        "scope",
+        "workspace",
+        "entity_id",
+        "request_id",
+        "expected_rev",
+        "raw"
+      ],
+      [
+        1,
+        "change",
+        1796822060459423000,
+        "operator",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "user",
+        "",
+        "v1-note",
+        "v1-note",
+        0,
+        "blob:{\"revision\":1,\"change\":{\"scope\":\"user\",\"id\":\"v1-note\",\"request_id\":\"v1-note\",\"expected_revision\":0,\"content\":\"A user note.\"},\"origin\":{\"kind\":\"operator\"},\"time\":\"2026-12-09T13:14:20.459423Z\"}"
+      ],
+      [
+        2,
+        "change",
+        1796822060465984000,
+        "operator",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "user",
+        "",
+        "v1-erased",
+        "v1-erased",
+        0,
+        "blob:{\"change\":{\"content\":\"****************\",\"expected_revision\":0,\"id\":\"v1-erased\",\"request_id\":\"v1-erased\",\"scope\":\"user\"},\"origin\":{\"kind\":\"operator\"},\"redacted\":{\"erasures\":[\"v1-erase\"],\"fields\":{\"/change/content\":\"60bf21bd726448cc98b86162d8535ff0da33d721eeaedea57a8ad4657a63dec5\"}},\"revision\":2,\"time\":\"2026-12-09T13:14:20.465984Z\"}"
+      ],
+      [
+        3,
+        "change",
+        1796822060472226000,
+        "memory_policy",
+        "v1-run",
+        "",
+        "",
+        "",
+        "",
+        "workspace",
+        "/private/tmp/biv-v1records/work",
+        "preference-replies",
+        "v1-typed",
+        0,
+        "blob:{\"revision\":3,\"change\":{\"scope\":\"workspace\",\"workspace\":\"/private/tmp/biv-v1records/work\",\"id\":\"preference-replies\",\"request_id\":\"v1-typed\",\"expected_revision\":0,\"content\":\"The project prefers short replies.\",\"metadata\":{\"kind\":\"explicit\",\"state\":\"active\",\"sources\":[{\"workspace\":\"/private/tmp/biv-v1records/work\",\"run_id\":\"v1-run\",\"sequence\":3,\"sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"quote\":\"Keep the replies short.\",\"end\":23,\"speaker\":\"owner\"}],\"reason\":\"said in the conversation\",\"v\":1,\"type\":\"preference\",\"uid\":\"m-aaaaaaaaaaaaaaaaaaaa\",\"project\":\"p-aaaaaaaaaaaaaaaa\"}},\"origin\":{\"kind\":\"memory_policy\",\"run_id\":\"v1-run\"},\"time\":\"2026-12-09T13:14:20.472226Z\"}"
+      ],
+      [
+        4,
+        "control",
+        1796822060479142000,
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "all",
+        "/private/tmp/biv-v1records/work",
+        "v1-session",
+        "v1-off",
+        0,
+        "blob:{\"revision\":4,\"time\":\"2026-12-09T13:14:20.479142Z\",\"control\":{\"version\":1,\"change\":{\"workspace\":\"/private/tmp/biv-v1records/work\",\"session_id\":\"v1-session\",\"request_id\":\"v1-off\",\"expected_revision\":0,\"mode\":\"off\"},\"memory_scope\":\"all\",\"cutoffs\":[{\"run_id\":\"v1-run\",\"through\":5}],\"inputs\":[{\"request_id\":\"v1-queued\",\"sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"}]}}"
+      ],
+      [
+        5,
+        "applicability",
+        1796822060485069000,
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "user",
+        "/private/tmp/biv-v1records/work",
+        "8c2641994e7986f59dfb96f267ec8856f10903bbbb8e0089eb2e7f8d2fe74a56",
+        "v1-applies",
+        0,
+        "blob:{\"revision\":5,\"time\":\"2026-12-09T13:14:20.485069Z\",\"applicability\":{\"version\":1,\"id\":\"8c2641994e7986f59dfb96f267ec8856f10903bbbb8e0089eb2e7f8d2fe74a56\",\"request_id\":\"v1-applies\",\"expected_revision\":0,\"action\":\"declare\",\"basis\":\"owner_declaration\",\"scope\":\"user\",\"workspace\":\"/private/tmp/biv-v1records/work\",\"session_id\":\"v1-session\",\"digest\":\"5975cf1bba432391c94667f5886225f69377c0aa8b9fa21fddfb21c89bcf9092\",\"request_digest\":\"1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047\",\"evidence\":[{\"scope\":\"workspace\",\"workspace\":\"/private/tmp/biv-v1records/work\",\"id\":\"preference-replies\",\"uid\":\"m-aaaaaaaaaaaaaaaaaaaa\",\"project\":\"p-aaaaaaaaaaaaaaaa\",\"note_revision\":3,\"sources\":[{\"workspace\":\"/private/tmp/biv-v1records/work\",\"run_id\":\"v1-run\",\"sequence\":3,\"sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"quote_sha256\":\"d41d4b88070808acdcad9f51abc8be3732bfaafad0506ef761ba632eb4992a05\",\"start\":0,\"end\":23,\"speaker\":\"owner\"}]}]}}"
+      ],
+      [
+        6,
+        "change",
+        1796822060489327000,
+        "owner",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "user",
+        "",
+        "v1-erased",
+        "v1-erase-0",
+        2,
+        "blob:{\"revision\":6,\"change\":{\"scope\":\"user\",\"id\":\"v1-erased\",\"request_id\":\"v1-erase-0\",\"expected_revision\":2,\"retract\":true,\"erase\":true},\"origin\":{\"kind\":\"owner\"},\"time\":\"2026-12-09T13:14:20.489327Z\"}"
+      ]
+    ],
+    "memory_pending_purge": [
+      [
+        "id"
+      ]
+    ],
+    "memory_receipt": [
+      [
+        "origin_kind",
+        "origin_run",
+        "request_id",
+        "rev"
+      ],
+      [
+        "memory_policy",
+        "v1-run",
+        "v1-typed",
+        3
+      ],
+      [
+        "operator",
+        "",
+        "v1-erased",
+        2
+      ],
+      [
+        "operator",
+        "",
+        "v1-note",
+        1
+      ],
+      [
+        "owner",
+        "",
+        "v1-erase-0",
+        6
+      ]
+    ],
+    "model_choice_receipt": [
+      [
+        "request_key",
+        "digest",
+        "result"
+      ],
+      [
+        "v1-choice-0",
+        "7f518ab334d865a6826b8e6c37492dae6920482404ac60345720b6f343c6cc28",
+        "blob:{\"result\":\"changed\",\"provider\":\"openai\",\"model\":\"gpt-records-mini\",\"scope\":\"conversation\",\"applies\":\"next_turn\",\"facts\":{\"fast\":{\"value\":\"yes\",\"source\":\"curated\"},\"deep\":{\"value\":\"unknown\"},\"vision\":{\"value\":\"unknown\"}}}"
+      ],
+      [
+        "v1-choice-1",
+        "2d270fe32a00d9f3fc7484d55fdd9de7a8bdce3432f0ae1364279b5bf2bcf5de",
+        "blob:{\"result\":\"changed\",\"provider\":\"openai\",\"model\":\"gpt-records-mini\",\"effort\":\"medium\",\"scope\":\"always\",\"applies\":\"next_turn\"}"
+      ],
+      [
+        "v1-choice-2",
+        "df6f662c55d8d21b102a3510dabfd20f9008811969fbb99fab88a33334649bf4",
+        "blob:{\"result\":\"changed\",\"provider\":\"openai\",\"model\":\"gpt-records-mini\",\"effort\":\"low\",\"scope\":\"conversation\",\"applies\":\"next_turn\"}"
+      ],
+      [
+        "v1-choice-3",
+        "8b979bee86ea98e639c2b071348403f88e1f042005a6da309ab4ef061a99bfb7",
+        "blob:{\"result\":\"changed\",\"switch\":\"allow\",\"scope\":\"always\",\"applies\":\"next_turn\"}"
+      ],
+      [
+        "v1-choice-4",
+        "2b360f10f86000e4f5954c2269b324ecc06300715f1e7b7760292784b5769a61",
+        "blob:{\"result\":\"changed\",\"switch\":\"stop\",\"scope\":\"conversation\",\"applies\":\"next_turn\"}"
+      ]
+    ],
+    "quota_status": [
+      [
+        "id",
+        "carried",
+        "position",
+        "provider",
+        "auth",
+        "binding",
+        "observed_at",
+        "source"
+      ],
+      [
+        1,
+        0,
+        0,
+        "openai",
+        "oauth",
+        "v1-binding",
+        "2026-12-09T13:14:20.591013Z",
+        "response"
+      ]
+    ],
+    "quota_window": [
+      [
+        "status",
+        "position",
+        "name",
+        "used_percent",
+        "minutes",
+        "reset_at"
+      ],
+      [
+        1,
+        0,
+        "five_hour",
+        12.5,
+        300,
+        ""
+      ],
+      [
+        1,
+        1,
+        "seven_day",
+        40,
+        10080,
+        ""
+      ]
+    ],
+    "roster_default": [
+      [
+        "id",
+        "provider",
+        "auth",
+        "model",
+        "effort"
+      ],
+      [
+        1,
+        "openai",
+        "oauth",
+        "gpt-records",
+        "high"
+      ]
+    ],
+    "roster_initialized": [
+      [
+        "version"
+      ],
+      [
+        1
+      ]
+    ],
+    "roster_model": [
+      [
+        "provider",
+        "position",
+        "model"
+      ],
+      [
+        "anthropic",
+        0,
+        "claude-records"
+      ],
+      [
+        "openai",
+        0,
+        "gpt-records"
+      ],
+      [
+        "openai",
+        1,
+        "gpt-records-mini"
+      ]
+    ],
+    "roster_provider": [
+      [
+        "provider",
+        "model_count"
+      ],
+      [
+        "anthropic",
+        1
+      ],
+      [
+        "openai",
+        2
+      ]
+    ],
+    "roster_selection_receipt": [
+      [
+        "caller",
+        "request_key",
+        "digest",
+        "result"
+      ],
+      [
+        "v1-caller",
+        "v1-select",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "blob:{\"Document\":{\"version\":1,\"providers\":{\"anthropic\":[\"claude-records\"],\"openai\":[\"gpt-records\",\"gpt-records-mini\"]}},\"Default\":{\"provider\":\"openai\",\"auth\":\"oauth\",\"model\":\"gpt-records\",\"effort\":\"high\"},\"Slots\":[{\"name\":\"records\",\"primary\":{\"provider\":\"openai\",\"auth\":\"oauth\",\"model\":\"gpt-records\"},\"fallback\":{\"provider\":\"anthropic\",\"auth\":\"oauth\",\"model\":\"claude-records\"},\"switch_at_percent\":10,\"stop_at_percent\":2}]}"
+      ]
+    ],
+    "roster_slot": [
+      [
+        "position",
+        "name",
+        "provider",
+        "auth",
+        "model",
+        "effort",
+        "fallback_provider",
+        "fallback_auth",
+        "fallback_model",
+        "fallback_effort",
+        "switch_at",
+        "stop_at"
+      ],
+      [
+        0,
+        "records",
+        "openai",
+        "oauth",
+        "gpt-records",
+        "",
+        "anthropic",
+        "oauth",
+        "claude-records",
+        "",
+        10,
+        2
+      ]
+    ],
+    "schema_migrations_access": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:bc3kOnmHSrJOiS2T0Cq07svqrFzC/dtWtbxFVIAgtvQ=",
+        "2026-12-09T13:14:20.213Z"
+      ]
+    ],
+    "schema_migrations_authflow": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:PlwtRUiuGTjrTmJLiHb3TK7JYIdZ+gSIBgGbjMdsDyA=",
+        "2026-12-09T13:14:20.290Z"
+      ]
+    ],
+    "schema_migrations_claudecode": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:vV+XgBucfewjOSoSWD+HBKz5BTK5IX+Ojz9ReOmbNe4=",
+        "2026-12-09T13:14:20.273Z"
+      ]
+    ],
+    "schema_migrations_consent": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:OB8xlzVwFfPoOE7ijzewGjRSdhCJ0ze0apxUIji9Toc=",
+        "2026-12-09T13:14:20.304Z"
+      ]
+    ],
+    "schema_migrations_drafts": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:V8KR870T2OxW/OZ+lxAsi05klXrDxOlGWiPjl0I5iCI=",
+        "2026-12-09T13:14:20.394Z"
+      ]
+    ],
+    "schema_migrations_ext_offers": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:cGGaJhdac5tka9kd9iWJdat7mUQr2yWC57ct+Hc2N50=",
+        "2026-12-09T13:14:20.436Z"
+      ]
+    ],
+    "schema_migrations_ext_plugins": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:iN/DIAjwRy4SrUWEnf8NdabscE7CzYhA0qoVThEL2fc=",
+        "2026-12-09T13:14:20.447Z"
+      ]
+    ],
+    "schema_migrations_ext_spend": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:B4Rsx1SLoc0g/jXPDB1K5TnJDwkml3r4x/LtM8ieIDY=",
+        "2026-12-09T13:14:20.455Z"
+      ]
+    ],
+    "schema_migrations_ext_trust": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:qmP6WqLvDDIKeUCiWBnkDHAf5Ndx+iFO9S17MbqHON0=",
+        "2026-12-09T13:14:20.424Z"
+      ]
+    ],
+    "schema_migrations_memory": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:CSXiiiJUx77Ul+vU3Z3076YfhlpsbOPWOb26noJIEgg=",
+        "2026-12-09T13:14:20.404Z"
+      ],
+      [
+        2,
+        "base64:TtUcA/0jei7C8+nf3SOpiv5M8dgfJAD+a9mpHLTssio=",
+        "2026-12-09T13:14:20.411Z"
+      ]
+    ],
+    "schema_migrations_modelroster": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:YY7Adf8VHNp8Maibqp2Pfc52RxHkRNNR2sXFE4nPPno=",
+        "2026-12-09T13:14:20.331Z"
+      ],
+      [
+        2,
+        "base64:cftVbSvcJMYiNP9vKIR5FXW16CDap67dVQHrbl9fvx8=",
+        "2026-12-09T13:14:20.338Z"
+      ],
+      [
+        3,
+        "base64:KPWtEOK0u50hdXgm02ZeRY1IqDHP5sxsdBj8dHtLox8=",
+        "2026-12-09T13:14:20.345Z"
+      ],
+      [
+        4,
+        "base64:rgXS2tN79uLgwLNehbKUGu/zvPyl3xitFHmeajloCaE=",
+        "2026-12-09T13:14:20.351Z"
+      ],
+      [
+        5,
+        "base64:2g4tx9XtBrYRojTyKtZK9OR25tJdtG5euSGgmptij1M=",
+        "2026-12-09T13:14:20.359Z"
+      ],
+      [
+        6,
+        "base64:t7dzUaxtI0VdawUCUep+YkjxekkQUFB/73FVK83ygSU=",
+        "2026-12-09T13:14:20.363Z"
+      ],
+      [
+        7,
+        "base64:8hs7PYC/Vk7ARVn1xgaNmxETtZakCqZKF3F7cjDy5Vk=",
+        "2026-12-09T13:14:20.370Z"
+      ],
+      [
+        8,
+        "base64:LlJjQTKeNhm/6+JTlUjKkclJ0nClenLWb7YdeUWVjfA=",
+        "2026-12-09T13:14:20.374Z"
+      ]
+    ],
+    "schema_migrations_quota": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:MRb4plYqam8xRGJw7NinP/2l7ImfmbE5tUFyYdaNSMA=",
+        "2026-12-09T13:14:20.387Z"
+      ]
+    ],
+    "schema_migrations_skills": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:jsVh/JuPyFC4G8rqSGwfnnkrE8mvZ4Ok35YQGQWerIU=",
+        "2026-12-09T13:14:20.312Z"
+      ],
+      [
+        2,
+        "base64:aBLctRHXBoZOnZ6JC8l2yoGsfimtjgnqL5dyZVKIpx0=",
+        "2026-12-09T13:14:20.319Z"
+      ]
+    ],
+    "schema_migrations_uploads": [
+      [
+        "version",
+        "sha256",
+        "applied_at"
+      ],
+      [
+        1,
+        "base64:hUEH3qygK828Gg0XCbDWeY9o79UGH0R+sIgC5eRXzMU=",
+        "2026-12-09T13:14:20.756Z"
+      ]
+    ],
+    "skills_catalog": [
+      [
+        "name",
+        "body"
+      ],
+      [
+        "folders",
+        "{\"version\":1,\"folders\":{\"/private/tmp/biv-v1records/work\":\"allowed\"}}"
+      ],
+      [
+        "marker",
+        "skills-catalog-v1\n"
+      ],
+      [
+        "plugin",
+        "[]"
+      ],
+      [
+        "state",
+        "{\"version\":1,\"workspaces\":{},\"packs\":[\"/private/tmp/biv-v1records/pack\"]}"
+      ]
+    ],
+    "upload_receipts": [
+      [
+        "key",
+        "digest"
+      ],
+      [
+        "fbff645c1ff2e2e074e240d77819a736b2b7ee5291cda8652aa10c414e404ffa",
+        "ecab841cefb594a2416c6a272fb9dccaf98a29378434ccf85381bdc42b03186f"
+      ]
+    ],
+    "user_language": [
+      [
+        "id",
+        "language"
+      ],
+      [
+        1,
+        "ko"
+      ]
+    ],
+    "user_model_fact": [
+      [
+        "scope",
+        "workspace",
+        "uid",
+        "source_rev",
+        "type",
+        "state",
+        "confidence_kind",
+        "review_due",
+        "expires"
+      ],
+      [
+        "workspace",
+        "/private/tmp/biv-v1records/work",
+        "m-aaaaaaaaaaaaaaaaaaaa",
+        3,
+        "preference",
+        "active",
+        "explicit",
+        "",
+        ""
+      ]
+    ],
+    "user_picture_setting": [
+      [
+        "id",
+        "keep_local"
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "workspace_project": [
+      [
+        "workspace",
+        "project"
+      ],
+      [
+        "/private/tmp/biv-v1records/work",
+        "p-aaaaaaaaaaaaaaaa"
+      ]
+    ]
+  },
+  "readings": {
+    "memory_notes": [
+      {
+        "key": {
+          "scope": "user",
+          "id": "v1-note"
+        },
+        "revision": 1,
+        "erased": false
+      },
+      {
+        "key": {
+          "scope": "user",
+          "id": "v1-erased"
+        },
+        "revision": 6,
+        "erased": true
+      },
+      {
+        "key": {
+          "scope": "workspace",
+          "workspace": "/private/tmp/biv-v1records/work",
+          "id": "preference-replies"
+        },
+        "revision": 3,
+        "erased": false
+      }
+    ],
+    "memory_records": 6,
+    "memory_control": {
+      "workspace": "/private/tmp/biv-v1records/work",
+      "session_id": "v1-session",
+      "mode": "off",
+      "memory_scope": "all",
+      "revision": 4,
+      "time": "2026-12-09T13:14:20.479142Z",
+      "observed": "recorded"
+    },
+    "memory_control_never_set": {
+      "workspace": "/private/tmp/biv-v1records/work",
+      "session_id": "v1-never-set",
+      "mode": "on",
+      "memory_scope": "",
+      "revision": 0,
+      "observed": "default"
+    },
+    "memory_forgotten": 0,
+    "memory_applicability": 1,
+    "roster": {
+      "Document": {
+        "version": 1,
+        "providers": {
+          "anthropic": [
+            "claude-records"
+          ],
+          "openai": [
+            "gpt-records",
+            "gpt-records-mini"
+          ]
+        }
+      },
+      "Default": {
+        "provider": "openai",
+        "auth": "oauth",
+        "model": "gpt-records",
+        "effort": "high"
+      },
+      "Slots": [
+        {
+          "name": "records",
+          "primary": {
+            "provider": "openai",
+            "auth": "oauth",
+            "model": "gpt-records"
+          },
+          "fallback": {
+            "provider": "anthropic",
+            "auth": "oauth",
+            "model": "claude-records"
+          },
+          "switch_at_percent": 10,
+          "stop_at_percent": 2
+        }
+      ]
+    },
+    "language": "ko",
+    "pictures_local": true,
+    "plan_switch": false,
+    "effort": "low",
+    "conversation_route": {
+      "provider": "openai",
+      "auth": "oauth",
+      "model": "gpt-records-mini"
+    },
+    "quota": [
+      {
+        "provider": "openai",
+        "auth": "oauth",
+        "auth_binding_id": "v1-binding",
+        "windows": [
+          {
+            "name": "five_hour",
+            "used_percent": 12.5,
+            "window_minutes": 300
+          },
+          {
+            "name": "seven_day",
+            "used_percent": 40,
+            "window_minutes": 10080
+          }
+        ],
+        "observed_at": "2026-12-09T13:14:20.591013Z",
+        "source": "response"
+      }
+    ],
+    "draft": {
+      "workspace": "/private/tmp/biv-v1records/work",
+      "session_id": "v1-session",
+      "text": "a saved draft",
+      "images": null,
+      "intent": null,
+      "revision": 1,
+      "updated_at": "2026-12-09T13:14:20.59709Z"
+    },
+    "consent": [
+      "allow",
+      "deny"
+    ],
+    "skill_packs": [
+      "/private/tmp/biv-v1records/pack"
+    ],
+    "subscription_route": {
+      "enabled": true,
+      "executable": "/usr/bin/false"
+    },
+    "trust": [
+      {
+        "kind": "mcp_server",
+        "origin": "user",
+        "id": "records",
+        "fingerprint": "e1887da03b50844861c558d48510f40c07385618517070645a34643f53d6e958",
+        "decision": "allowed"
+      }
+    ],
+    "spend": {
+      "service": "records",
+      "limit": {
+        "amount": "5.00",
+        "currency": "USD"
+      },
+      "spent_today": null
+    },
+    "access": [
+      {
+        "provider": "openai",
+        "mode": "api-key",
+        "configured": false,
+        "revision": 1,
+        "auth_state": "not_configured"
+      },
+      {
+        "provider": "anthropic",
+        "mode": "api-key",
+        "configured": true,
+        "revision": 1,
+        "auth_state": "unverified"
+      }
+    ],
+    "login": "",
+    "vault": {
+      "anthropic": true,
+      "openai": false
+    },
+    "files": [
+      "auth-control/auth-state.json",
+      "credentials/anthropic-api-key.credential",
+      "credentials/master.key",
+      "images/e2585a53be3dcec898925aa8e60bc7b67460ea71725b929478e45aef2f1e8d29.image",
+      "images/e7d6077dd5f10d95959e014f30f4b2b7cee2697138bf1129fbe266b5f54fbec3-e2585a53be3dcec898925aa8e60bc7b67460ea71725b929478e45aef2f1e8d29.scope",
+      "intents.jsonl",
+      "plugins/records/2dca32b5996d9e627422731d392651e45b3c8511fb807d96de467063bbe82bf6/.complete",
+      "plugins/records/2dca32b5996d9e627422731d392651e45b3c8511fb807d96de467063bbe82bf6/package/plugin.json",
+      "recovery/releases.jsonl",
+      "storage/20261209T131420Z-9e2076ca27a5fe84/state.sqlite",
+      "storage-format"
+    ]
+  }
+}

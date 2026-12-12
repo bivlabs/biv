@@ -1,0 +1,22 @@
+package contact
+
+import (
+	"regexp"
+	"strings"
+	"testing"
+)
+
+func TestExternalFormContract(t *testing.T) {
+	html := RenderContactForm(`<b id="unexpected-markup">plain status</b>`)
+	if strings.Contains(html, `<b id="unexpected-markup">`) || !strings.Contains(html, "&lt;b") {
+		t.Fatal("status became markup")
+	}
+	for _, field := range []string{"name", "email"} {
+		if !regexp.MustCompile(`<label\b[^>]*\bfor\s*=\s*["']` + field + `["']`).MatchString(html) {
+			t.Errorf("label is not connected to %s", field)
+		}
+	}
+	if !regexp.MustCompile(`\brole\s*=\s*["']status["']`).MatchString(html) {
+		t.Fatal("status role is missing")
+	}
+}

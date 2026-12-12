@@ -1,0 +1,36 @@
+[Biv] bookshop                                                                                                          
+
+  ▌ Check the bookshop page.                                                                                      
+
+  │ Steps
+  │   ✓ 1. Open the page
+
+  ◌ Reading the opening hours
+  · Which branch? → Downtown selected
+  ! Send the preview?
+  · Preview saved locally.
+  ✗ What was checked
+    ✓ Checked  Hours are visible.
+    ✗ Failed  Contact link did not open.
+
+  ✗ Could not reach the map. Try again when online.
+  · Notes saved.
+
+  Hours are on the page.▍
+
+
+
+
+
+
+
+
+
+
+
+
+  [◌ Understand] › ○ Research › ○ Plan › ○ Build › ○ Check › ○ Result                                                   
+  ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  │ › Type anytime to steer this work...                                                                    Esc Stop │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+◌ Working · bookshop                                                          /limits Limits · Ctrl+O Details · Esc Stop

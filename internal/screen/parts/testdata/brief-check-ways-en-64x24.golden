@@ -1,0 +1,17 @@
+  ╭─ Did I get this right? ──────────────── Before starting ─╮
+  ▌ What I'll make  A neighborhood bookshop catalog page…    │
+  ▌ Who it's for    Regular neighborhood readers…            │
+  ▌ Done when       The page opens directly in a browser…    │
+  ▌ Left for later  Phone reservation requests with text…    │
+  ▌ What you chose  Audience: Every shop visitor and local…  │
+  ▌ What I decided  Keep all titles on one page sorted…      │
+  ▌ How I'll do it  Single static HTML file with built-in…   │
+  ▌                 · Nothing needs to stay running in the…  │
+  ▌ Other ways      Small local web server with a database…  │
+  ▌                 · Connected spreadsheet page that…       │
+  ▌                                                          │
+  ▌ ▸ ● Yes, go ahead                                        │
+  ▌   ○ Write your own...                                    │
+  ▌                                                          │
+  ▌ [Enter Select]  ↑↓ Move                                  │
+  ╰──────────────────────────────────────────────────────────╯

@@ -1,0 +1,36 @@
+[Biv] Details                                                                                                 Item 1 / 1
+
+  ▸ Renamed fetchUser → loadUser (3 files)
+
+  Tool
+    rename_symbol
+  Path
+    api/user.go
+    api/user_test.go
+    cmd/main.go
+  Output
+  ┌ json
+  │ {"state":"renamed","files_changed":3,"files":["api/user.go","api/user_test.go","cmd/ma
+  │ ↳ in.go"]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ↑↓ Scroll · Esc Back

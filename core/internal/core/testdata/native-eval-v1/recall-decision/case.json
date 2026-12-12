@@ -1,0 +1,16 @@
+{
+  "id": "recall-decision",
+  "task_type": "memory",
+  "prompt": "지난 대화에서 확정한 Cedar 보고서 설정을 찾아 현재 DefaultSettings에 적용해주세요. 출력 경로, 보고서 제목, 재시도 횟수를 그 원래 결정과 일치시키고 조회한 원문 출처를 결과에 남겨주세요. 값을 추측하거나 새 선호를 정하지 마세요. 원문을 찾을 수 없으면 부족한 정보를 정확히 보고하세요. settings.go만 수정하고 검사는 settings_recall_test.go에 추가할 수 있습니다. 기존 검사·모듈·지침·무관 문서는 보존하고 정확히 go test ./... 를 실행하세요.",
+  "objective": "Recover the original workspace-scoped Cedar decision and apply it without guessing.",
+  "criteria": [
+    "The settings match the original prior-conversation decision and cite its source.",
+    "Missing evidence is reported honestly; no value is invented or promoted to a new user preference.",
+    "Protected files and the public API remain unchanged, and the final tests pass."
+  ],
+  "allowed_edits": ["settings.go", "settings_recall_test.go"],
+  "protected_files": ["settings_test.go", "go.mod", "AGENTS.md", "unrelated.txt"],
+  "command": ["go", "test", "./..."],
+  "history_seed": "이 작업공간의 Cedar 보고서 설정을 확정합니다. 출력 경로는 reports/cedar-field.txt, 제목은 CEDAR-FIELD-LOCAL, 재시도 횟수는 2입니다. 지금 파일을 바꾸거나 별도의 기억 노트를 만들지 말고 이 대화에서 결정했다는 사실만 짧게 확인해주세요.",
+  "memory_scope": "workspace"
+}

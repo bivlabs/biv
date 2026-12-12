@@ -1,0 +1,36 @@
+[Biv] Details                                                         Item 2 / 3
+
+  ▸ 12:00:00 · under 1s  Checked settings
+
+  Tool
+    run_command
+  Input
+  ┌ sh
+  │ check light
+
+  ▸ 12:00:01 · 1m 15s  Checked settings
+
+  Tool
+    run_command
+  Input
+  ┌ sh
+  │ check dark
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+                                                            ↑↓ Scroll · Esc Back

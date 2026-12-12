@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "Inspect how the CLI currently defines and handles the hypothetical flag",
+      "verification": false
+    },
+    {
+      "id": "step-2",
+      "title": "After user approval, implement the hypothetical CLI flag with the smallest complete change",
+      "verification": false
+    },
+    {
+      "id": "step-3",
+      "title": "Verify the hypothetical CLI flag's behavior with targeted tests and the project's standard checks",
+      "verification": true
+    }
+  ]
+}

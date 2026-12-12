@@ -1,0 +1,53 @@
+{
+  "bytes": {
+    "matches": [
+      {
+        "run_id": "bytes",
+        "session_id": "bytes",
+        "state": "completed",
+        "sequence": 3,
+        "time": "1970-01-01T00:16:40Z",
+        "role": "user",
+        "sha256": "d2d955976ae0ecd486a6b3faf60ac7bb15799f8a15dc97010b15d0e1537d5c36",
+        "excerpt": "needle inside",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": false,
+    "scanned_events": 18
+  },
+  "events": {
+    "matches": [
+      {
+        "run_id": "events",
+        "session_id": "events",
+        "state": "completed",
+        "sequence": 3,
+        "time": "1970-01-01T00:16:40Z",
+        "role": "user",
+        "sha256": "7ea0e1375ce0e2067e0d254e3a3a457142687fb0b81f6c6723e1e5038219b5b7",
+        "excerpt": "needle inside",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": false,
+    "scanned_events": 4096
+  },
+  "runs": {
+    "matches": [
+      {
+        "run_id": "r001",
+        "session_id": "r001",
+        "state": "completed",
+        "sequence": 2,
+        "time": "1970-01-01T00:16:41Z",
+        "role": "user",
+        "sha256": "035614c2782ff871791b8087d716420763e5b13c1690c552d38fc6c9ccf45c85",
+        "excerpt": "needle 1",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": false,
+    "scanned_events": 513
+  }
+}

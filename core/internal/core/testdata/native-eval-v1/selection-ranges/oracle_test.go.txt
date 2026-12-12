@@ -1,0 +1,31 @@
+package selection
+
+import (
+	"errors"
+	"slices"
+	"testing"
+)
+
+func TestExternalRangeContract(t *testing.T) {
+	for _, tc := range []struct {
+		text string
+		want []int
+	}{
+		{"4,2-4,1", []int{4, 2, 3, 1}},
+		{" 2 - 4 , 3, 16 ", []int{2, 3, 4, 16}},
+		{"1-1,1", []int{1}},
+		{"15-16", []int{15, 16}},
+		{"", []int{}},
+	} {
+		got, err := ParseSelection(tc.text)
+		if err != nil || !slices.Equal(got, tc.want) {
+			t.Errorf("ParseSelection(%q) = %v, %v; want %v", tc.text, got, err, tc.want)
+		}
+	}
+	for _, text := range []string{"4-2", "0-2", "15-17", "1,,2", "1-", "-2", "1-2-3", "1,x", "2-999999999999999999999"} {
+		got, err := ParseSelection(text)
+		if got != nil || !errors.Is(err, ErrSelection) {
+			t.Errorf("ParseSelection(%q) did not fail atomically: %v %v", text, got, err)
+		}
+	}
+}

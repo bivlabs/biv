@@ -1,0 +1,24 @@
+[Biv] bookshop                                                                  
+
+  ▌ Rename fetchUser to loadUser everywhere.                                  
+
+  ✓ Renamed fetchUser → loadUser (1 file)
+  ✓ Renamed loadUser → getUser (3 files)
+
+
+
+
+
+
+
+
+
+
+
+
+
+  [◌ Understand] › ○ Research › ○ Plan › ○ Build › ○ Check › ○ Result           
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │ › Type anytime to steer this work...                            Esc Stop │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+◌ Working · bookshop                                   Ctrl+O Details · Esc Stop

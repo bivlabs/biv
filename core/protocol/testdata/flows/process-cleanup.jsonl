@@ -1,0 +1,9 @@
+{"conn":"a","event":"connect"}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"init","method":"session/initialize","params":{"protocol":"biv/1","client":{"name":"Biv","version":"1"},"features":[],"credential":"test-credential"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"init","result":{"protocol":"biv/1","engine":{"version":"development"},"features":[],"incarnation":"engine-cleanup"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"attach","method":"session/attach","params":{}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"attach","result":{"mode":"snapshot","seq":10,"snapshot":{"threads":[{"id":"thread-notes","workspace":"/work/field-notes","title":"Notes","turns":1,"last_state":"completed","created_at":"2026-11-26T09:00:00Z","updated_at":"2026-11-26T09:01:00Z"}],"running":[],"approvals":[],"questions":[]},"incarnation":"engine-cleanup"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"cleanup","method":"process/cleanup","params":{"request_key":"quit","workspace":"/work/field-notes"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"cleanup","result":{"processes":[{"id":"process-notes","workspace":"/work/field-notes","thread":"thread-notes","command":"/bin/cat input","state":"stopped","exit_code":-1,"display":{"title":"/bin/cat input"},"started_at":"2026-11-26T09:02:00Z"}]}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"again","method":"process/cleanup","params":{"request_key":"quit","workspace":"/work/field-notes"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"again","result":{"processes":[]}}}

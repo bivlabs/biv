@@ -1,0 +1,1 @@
+Ask the user to finish a sign-in or check on the open public page in Biv's browser window. Give a short reason, never request credentials in chat. Wait for Continue or Cancel, then use the fresh masked snapshot and its new refs.

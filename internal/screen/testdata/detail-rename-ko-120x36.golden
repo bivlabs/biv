@@ -1,0 +1,36 @@
+[Biv] 자세히 보기                                                                                             항목 1 / 1
+
+  ▸ 이름 바꿈: fetchUser → loadUser (파일 3개)
+
+  도구
+    rename_symbol
+  경로
+    api/user.go
+    api/user_test.go
+    cmd/main.go
+  출력
+  ┌ json
+  │ {"state":"renamed","files_changed":3,"files":["api/user.go","api/user_test.go","cmd/ma
+  │ ↳ in.go"]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ↑↓ 이동 · Esc 대화로

@@ -1,0 +1,9 @@
+{
+  "configured": {
+    "enabled": true,
+    "executable": "/fixture/bin/adapter"
+  },
+  "missing": {
+    "enabled": false
+  }
+}

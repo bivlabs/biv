@@ -1,0 +1,32 @@
+{
+  "files": {
+    "core/internal/control/control_test.go": 673,
+    "core/internal/core/goal_aar_internal_test.go": 758,
+    "core/internal/core/goal_biv_live_test.go": 657,
+    "core/internal/core/goal_policy_process_test.go": 606,
+    "core/internal/core/graphs_goal_test.go": 730,
+    "core/internal/core/memory_applicability_input_test.go": 926,
+    "core/internal/core/memory_applicability_test.go": 670,
+    "core/internal/core/memory_decide.go": 874,
+    "core/internal/core/memory_erase.go": 664,
+    "core/internal/core/recovery_state_test.go": 685,
+    "core/internal/provider/claudecode/client.go": 709,
+    "core/internal/provider/claudecode/client_test.go": 799,
+    "core/internal/tools/classify.go": 1547,
+    "internal/attachments/files_test.go": 719,
+    "internal/client/goal_step.go": 692,
+    "internal/client/goal_step_test.go": 646,
+    "internal/client/memory_extraction.go": 675,
+    "internal/client/memory_extraction_test.go": 893
+  },
+  "methods": {
+    "core/internal/core.Engine": 295,
+    "core/internal/server.Server": 158,
+    "internal/client.Client": 205
+  },
+  "packages": {
+    "core/internal/core": 158,
+    "internal/client": 82,
+    "internal/protocol": 88
+  }
+}

@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  helper:
+    name: Test biv-computer (Swift)
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+        working-directory: helper/macos
+
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - module: builder
+            dir: .
+            binary: biv
+          - module: engine
+            dir: core
+            binary: biv-core
+          - module: protocol
+            dir: core/protocol
+            binary: ""
+    name: check (${{ matrix.module }})
+    env:
+      GOWORK: "off"
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ matrix.dir }}/go.mod
+
+      - name: Verify generated store queries
+        if: matrix.module == 'engine'
+        run: |
+          for config in $(git ls-files 'internal/*sqlc.yaml'); do
+            go tool -modfile=tools/sqlc/go.mod sqlc generate -f "$config"
+          done
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard internal)"
+
+      - name: Test
+        if: matrix.module != 'engine'
+        run: go test -race -shuffle=on -count=1 -timeout 20m ./...
+
+      - name: Test (all but internal/core)
+        if: matrix.module == 'engine'
+        run: go test -race -shuffle=on -count=1 -timeout 20m $(go list ./... | grep -v '/internal/core$')
+
+      - name: Test (internal/core, first half)
+        if: matrix.module == 'engine'
+        run: go test -race -shuffle=on -count=1 -timeout 20m -run '^Test[A-G]' ./internal/core/
+
+      - name: Test (internal/core, second half)
+        if: matrix.module == 'engine'
+        run: go test -race -shuffle=on -count=1 -timeout 20m -run '^(Test[^A-G]|Example|Fuzz)' ./internal/core/
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Format
+        run: |
+          unformatted="$("$(go env GOROOT)/bin/gofmt" -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "gofmt needed:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Build
+        if: matrix.binary != ''
+        run: go build -o bin/${{ matrix.binary }} ./cmd/${{ matrix.binary }}
+
+      - name: Cross-build Windows store
+        if: matrix.module == 'engine'
+        env:
+          CGO_ENABLED: "0"
+          GOOS: windows
+        run: |
+          pkgs=$(go list ./internal/store/... | grep -v -E '/internal/store/(legacyio|reservations)$')
+          GOARCH=amd64 go build $pkgs
+          GOARCH=arm64 go build $pkgs

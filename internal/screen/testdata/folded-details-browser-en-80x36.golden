@@ -1,0 +1,36 @@
+[Biv] Details                                                         Item 3 / 3
+
+  ▸ 12:00:00 · under 1s  Opened the desktop view
+
+  Tool
+    browser_open
+  Path
+    index.html
+  Output
+  ┌ json
+  │ {}
+
+  ▸ 12:00:01 · 1m 15s  Checked the desktop layout
+
+  Tool
+    browser_screenshot
+  Output
+  ┌ json
+  │ {}
+
+  ▸ 12:00:02  Checked for errors
+
+  Tool
+    browser_console
+  Output
+  ┌ json
+  │ {}
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────
+                                                            ↑↓ Scroll · Esc Back

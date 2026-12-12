@@ -1,0 +1,22 @@
+  · While you were away, 1 reminder came due
+    ✓ Ran  Check server health · 06:00
+
+  · While you were away, 4 reminders came due
+    ! Needs approval  Send the quote email to the vendor · 09:00
+    ✗ Not run         Send the weekly report draft · 08:30
+      Your subscription needs signing in again.
+    · Ran late        Summarize daily morning sales · 07:00
+      Ran once when Biv started again, covering 3 due times.
+    ✓ Ran             Check server health · 06:00
+    → Review in the approval card.
+
+  · While you were away, 6 reminders came due
+    ! Needs approval  Send the final quote to the vendor · 09:00
+    ✗ Not run         Post draft announcement from local script · 08:00
+      The device or script that set it can no longer run work.
+    ✗ Not run         Check weekly plan usage · 08:30
+      Couldn't start because of an error.
+    · Ran late        Review last month's open items and prepare a su… · Yesterday 18:00
+      Ran once when Biv started again, covering 2 due times.
+    · +2 more
+    → Review in the approval card.

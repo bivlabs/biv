@@ -1,0 +1,307 @@
+{
+  "!?": {
+    "matches": [
+      {
+        "run_id": "c",
+        "session_id": "c",
+        "state": "completed",
+        "sequence": 4,
+        "time": "2025-01-02T01:00:00Z",
+        "role": "assistant",
+        "sha256": "c72f1b540bb080ada60d2e1d4e5280ecfd035e8810ca9bf17934a98627b707e1",
+        "excerpt": "길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길길끝!",
+        "excerpt_truncated": true
+      },
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 3,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "assistant",
+        "sha256": "fd4debe0babbb93993ab8e0b591b4d2b70e3b9088d1e45183dfa4b6aa6ddef98",
+        "excerpt": "검색창 index: punctuation!?",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": true,
+    "scanned_events": 14
+  },
+  "%": {
+    "matches": [
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "user",
+        "sha256": "c06d146a935da94d77a311d5dffc8c7f88b002dec95492f71c43d2131c28998f",
+        "excerpt": "검색창 INDEX 50% key_name?",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": true,
+    "scanned_events": 14
+  },
+  "_": {
+    "matches": [
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "user",
+        "sha256": "c06d146a935da94d77a311d5dffc8c7f88b002dec95492f71c43d2131c28998f",
+        "excerpt": "검색창 INDEX 50% key_name?",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": true,
+    "scanned_events": 14
+  },
+  "before-forget": {
+    "matches": [
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 4,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "user",
+        "sha256": "4e29e25405772122c24c50c64ffa4f2c487f604d15848b164e37525829c436e4",
+        "excerpt": "forgottenword",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": true,
+    "scanned_events": 14
+  },
+  "foreignword": {
+    "matches": [],
+    "complete": true,
+    "scanned_events": 14
+  },
+  "forgottenword": {
+    "matches": [],
+    "complete": true,
+    "scanned_events": 14
+  },
+  "ungranted-workspace": {
+    "matches": [],
+    "complete": true,
+    "scanned_events": 0
+  },
+  "검색": {
+    "matches": [
+      {
+        "run_id": "c",
+        "session_id": "c",
+        "state": "completed",
+        "sequence": 3,
+        "time": "2025-01-02T01:00:00Z",
+        "role": "assistant",
+        "sha256": "d8f290a2b00c54890e873d148b16b3e258caa7caa183e851bee473964505e386",
+        "excerpt": "검색 결과",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 3,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "assistant",
+        "sha256": "fd4debe0babbb93993ab8e0b591b4d2b70e3b9088d1e45183dfa4b6aa6ddef98",
+        "excerpt": "검색창 index: punctuation!?",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "user",
+        "sha256": "c06d146a935da94d77a311d5dffc8c7f88b002dec95492f71c43d2131c28998f",
+        "excerpt": "검색창 INDEX 50% key_name?",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "b",
+        "session_id": "b",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "assistant",
+        "sha256": "d4081bafe6c30bf8c845a45ced7d4087fb9fd01e02d03dd9596b3cc453d00ef5",
+        "excerpt": "검색창 index",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": true,
+    "scanned_events": 14
+  },
+  "검색창": {
+    "matches": [
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 3,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "assistant",
+        "sha256": "fd4debe0babbb93993ab8e0b591b4d2b70e3b9088d1e45183dfa4b6aa6ddef98",
+        "excerpt": "검색창 index: punctuation!?",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "user",
+        "sha256": "c06d146a935da94d77a311d5dffc8c7f88b002dec95492f71c43d2131c28998f",
+        "excerpt": "검색창 INDEX 50% key_name?",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "b",
+        "session_id": "b",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "assistant",
+        "sha256": "d4081bafe6c30bf8c845a45ced7d4087fb9fd01e02d03dd9596b3cc453d00ef5",
+        "excerpt": "검색창 index",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "c",
+        "session_id": "c",
+        "state": "completed",
+        "sequence": 3,
+        "time": "2025-01-02T01:00:00Z",
+        "role": "assistant",
+        "sha256": "d8f290a2b00c54890e873d148b16b3e258caa7caa183e851bee473964505e386",
+        "excerpt": "검색 결과",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": true,
+    "scanned_events": 14
+  },
+  "검색창 index": {
+    "matches": [
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 3,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "assistant",
+        "sha256": "fd4debe0babbb93993ab8e0b591b4d2b70e3b9088d1e45183dfa4b6aa6ddef98",
+        "excerpt": "검색창 index: punctuation!?",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "user",
+        "sha256": "c06d146a935da94d77a311d5dffc8c7f88b002dec95492f71c43d2131c28998f",
+        "excerpt": "검색창 INDEX 50% key_name?",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "b",
+        "session_id": "b",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "assistant",
+        "sha256": "d4081bafe6c30bf8c845a45ced7d4087fb9fd01e02d03dd9596b3cc453d00ef5",
+        "excerpt": "검색창 index",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "c",
+        "session_id": "c",
+        "state": "completed",
+        "sequence": 3,
+        "time": "2025-01-02T01:00:00Z",
+        "role": "assistant",
+        "sha256": "d8f290a2b00c54890e873d148b16b3e258caa7caa183e851bee473964505e386",
+        "excerpt": "검색 결과",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "c",
+        "session_id": "c",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2025-01-02T01:00:00Z",
+        "role": "user",
+        "sha256": "547e1f718ad01846654cd552d67d6e6c24bd07f95e87e7c2192831cdc4e2ca66",
+        "excerpt": "index only, no full phrase",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": true,
+    "scanned_events": 14
+  },
+  "색": {
+    "matches": [
+      {
+        "run_id": "c",
+        "session_id": "c",
+        "state": "completed",
+        "sequence": 3,
+        "time": "2025-01-02T01:00:00Z",
+        "role": "assistant",
+        "sha256": "d8f290a2b00c54890e873d148b16b3e258caa7caa183e851bee473964505e386",
+        "excerpt": "검색 결과",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 3,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "assistant",
+        "sha256": "fd4debe0babbb93993ab8e0b591b4d2b70e3b9088d1e45183dfa4b6aa6ddef98",
+        "excerpt": "검색창 index: punctuation!?",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "a",
+        "session_id": "a",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "user",
+        "sha256": "c06d146a935da94d77a311d5dffc8c7f88b002dec95492f71c43d2131c28998f",
+        "excerpt": "검색창 INDEX 50% key_name?",
+        "excerpt_truncated": false
+      },
+      {
+        "run_id": "b",
+        "session_id": "b",
+        "state": "completed",
+        "sequence": 2,
+        "time": "2025-01-02T00:00:00Z",
+        "role": "assistant",
+        "sha256": "d4081bafe6c30bf8c845a45ced7d4087fb9fd01e02d03dd9596b3cc453d00ef5",
+        "excerpt": "검색창 index",
+        "excerpt_truncated": false
+      }
+    ],
+    "complete": true,
+    "scanned_events": 14
+  }
+}

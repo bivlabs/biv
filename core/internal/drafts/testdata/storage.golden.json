@@ -1,0 +1,33 @@
+{
+  "current": {
+    "workspace": "/work",
+    "session_id": "chat",
+    "text": "current",
+    "images": [
+      {
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "media_type": "image/png",
+        "bytes": 70,
+        "width": 1,
+        "height": 1
+      }
+    ],
+    "intent": null,
+    "revision": 2,
+    "updated_at": "2024-01-02T00:00:00Z"
+  },
+  "oldest_after_eviction": {
+    "workspace": "/work",
+    "session_id": "chat",
+    "request_id": "attach",
+    "revision": 2,
+    "updated_at": "2024-01-02T00:00:00Z"
+  },
+  "oldest_at_capacity": {
+    "workspace": "/work",
+    "session_id": "chat",
+    "request_id": "first",
+    "revision": 1,
+    "updated_at": "2024-01-01T00:00:00Z"
+  }
+}

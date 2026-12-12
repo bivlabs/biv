@@ -1,0 +1,4 @@
+{"notice":{"event":"site_asked","subject":"https://guide.test"},"question":{"title":"Website permission","prompt":"Biv wants to click and type on https://guide.test for you. Allow?","options":[{"id":"allow","label":"Allow","description":""},{"id":"deny","label":"Don't allow","description":""}],"multi_select":false,"required":true},"choice":"allow"}
+{"notice":{"event":"site_answered","subject":"https://guide.test","outcome":"allow"}}
+{"notice":{"event":"handoff_waiting"},"question":{"title":"Biv browser sign-in","prompt":"Please finish signing in (or the check) in the Biv browser window, then choose Continue.\n\nguide.test","options":[{"id":"continue","label":"Continue","description":""},{"id":"cancel","label":"Cancel","description":""}],"multi_select":false,"required":true},"choice":"continue"}
+{"notice":{"event":"handoff_finished"}}

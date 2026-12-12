@@ -1,0 +1,16 @@
+{
+  "setup_release": {
+    "source": "/private/tmp/biv-v1records/release",
+    "installer": "/private/tmp/biv-v1records/release/install.sh",
+    "install_directory": "/private/tmp/biv-v1records/bin",
+    "inventory_sha256": "72fdb1b6d241d196a2f21a96a458ab25dc4717f6072fd85abcbea5e53afda208",
+    "biv_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "core_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "computer_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "video_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  "shell_hints_files": [
+    "/private/tmp/biv-v1records/home/.zshrc",
+    "/private/tmp/biv-v1records/home/.bashrc"
+  ]
+}

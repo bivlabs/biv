@@ -1,0 +1,22 @@
+{"conn":"a","event":"connect"}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"init","method":"session/initialize","params":{"protocol":"biv/1","client":{"name":"Biv","version":"1"},"features":[],"credential":"test-credential"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"init","result":{"protocol":"biv/1","engine":{"version":"development"},"features":[],"incarnation":"fixture-engine"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"attach","method":"session/attach","params":{}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"attach","result":{"mode":"snapshot","seq":2,"snapshot":{"threads":[],"running":[],"approvals":[],"questions":[],"auth":[{"provider":"openai","state":"signed_out","display":{"title":"ChatGPT"}},{"installed":true,"provider":"anthropic","state":"signed_out","display":{"title":"Claude"}}]},"incarnation":"fixture-engine"}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"status","method":"auth/status","params":{}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"status","result":{"providers":[{"provider":"openai","state":"signed_out","display":{"title":"ChatGPT"}},{"installed":true,"provider":"anthropic","state":"signed_out","display":{"title":"Claude"}}]}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"login","method":"auth/login","params":{"request_key":"login","provider":"openai"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"login","result":{"login":"fixture-login","url":"[masked]"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","method":"auth/updated","params":{"seq":3,"auth":{"provider":"openai","state":"signed_out","display":{"title":"ChatGPT","doing":"Waiting for sign-in"}}}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"cancel","method":"auth/cancel","params":{"request_key":"cancel","login":"fixture-login"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"cancel","result":{}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","method":"auth/updated","params":{"seq":4,"auth":{"provider":"openai","state":"signed_out","display":{"title":"ChatGPT"}}}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"again","method":"auth/login","params":{"request_key":"another-login","provider":"openai"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"again","result":{"login":"fixture-another-login","url":"[masked]"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","method":"auth/updated","params":{"seq":5,"auth":{"provider":"openai","state":"signed_out","display":{"title":"ChatGPT","doing":"Waiting for sign-in"}}}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","method":"auth/updated","params":{"seq":6,"auth":{"expires_at":"2099-01-01T00:00:00Z","provider":"openai","state":"signed_in","display":{"title":"ChatGPT","doing":"Waiting for sign-in"}}}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","method":"auth/updated","params":{"seq":7,"auth":{"expires_at":"2099-01-01T00:00:00Z","provider":"openai","state":"signed_in","display":{"title":"ChatGPT"}}}}}
+{"conn":"a","dir":"to_engine","msg":{"jsonrpc":"2.0","id":"logout","method":"auth/logout","params":{"request_key":"logout","provider":"openai"}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","id":"logout","result":{"providers":[{"provider":"openai","state":"signed_out","display":{"title":"ChatGPT"}},{"installed":true,"provider":"anthropic","state":"signed_out","display":{"title":"Claude"}}]}}}
+{"conn":"a","dir":"to_screen","msg":{"jsonrpc":"2.0","method":"auth/updated","params":{"seq":8,"auth":{"provider":"openai","state":"signed_out","display":{"title":"ChatGPT"}}}}}
+{"conn":"a","event":"disconnect"}

@@ -1,0 +1,4 @@
+{"jsonrpc":"2.0","id":"1","method":"drag/resolve","params":{"app":"example.notes","x":3,"y":4,"to_x":40,"to_y":50}}
+{"jsonrpc":"2.0","id":"1","result":{"from":{"bundle_id":"example.notes","role":"row","subrole":"","title":"Draft","description":"","identifier":"draft","secure_field":false},"to":{"bundle_id":"example.notes","role":"row","subrole":"","title":"Archive","description":"","identifier":"archive","secure_field":false}}}
+{"jsonrpc":"2.0","id":"2","method":"window/drag","params":{"app":"example.notes","x":3,"y":4,"to_x":40,"to_y":50}}
+{"jsonrpc":"2.0","id":"2","result":{"applied":true}}

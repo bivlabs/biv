@@ -1,0 +1,32 @@
+  Biv split the work into 2 parts
+    ◌ running  Checking the sign-in flow in the browser · 14s
+    ◌ running  Checking whether the map directions link opens · 7s
+
+  Biv split the work into 3 parts
+    ◌ running  Checking the sign-in flow in the browser · 14s
+    ✓ done     Organized the menu price table by category
+    ✗ failed   Could not capture the mobile screen
+
+  Biv split the work into 3 parts
+    ◌ running  Checking the sign-in flow in the browser · 14s
+  ▸ ✓ done     Organized the menu price table by category · Ctrl+O Details
+    ✗ failed   Could not capture the mobile screen
+
+  ! Split work ended · 2 done · 1 failed
+    ✓ done     Organized the menu price table by category
+    ✓ done     Renamed the photo folders by date
+    ✗ failed   Could not capture the mobile screen
+
+  ! Split work ended · 2 done · 1 stopped
+    ✓ done     Organized the menu price table by category
+    ✓ done     Renamed the photo folders by date
+    ○ stopped  Stopped sorting the older notice files
+
+  Biv split the work into 6 parts
+    ◌ running  Checking the sign-in flow in the browser · 14s
+    ✓ done     Organized the menu price table by category
+    ✗ failed   Could not capture the mobile screen
+    ○ stopped  Stopped sorting the older notice files
+    · +2 more
+
+  ✓ Finished all 3 parts of the work.

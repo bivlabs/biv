@@ -1,0 +1,68 @@
+  [1;38;2;34;29;27mWhat you can ask[m
+    [38;2;122;79;56m· [m[38;2;34;29;27m“Sort the photos in this folder by date”[m
+    [38;2;122;79;56m· [m[38;2;34;29;27m“Make a page with our shop hours and directions”[m
+    [38;2;122;79;56m· [m[38;2;34;29;27m“Add up this month's expenses by category”[m
+    [38;2;122;79;56m· [m[38;2;34;29;27m“Summarize what changed in this folder since yesterday”[m
+
+  [38;2;140;134;131m────────────────────────────────────────────────────────────────────────────[m
+  [1;38;2;34;29;27mKeys[m
+
+  [38;2;122;79;56mWriting a message[m
+    [1;38;2;34;29;27mEnter[m          [38;2;89;83;80mSend · while working, tell Biv now[m
+    [1;38;2;34;29;27mTab[m            [38;2;89;83;80mWhile working: save for next · Empty box: take newest back[m
+    [1;38;2;34;29;27mShift+Enter[m    [38;2;89;83;80mNew line (also Ctrl+J, Alt+Enter)[m
+    [1;38;2;34;29;27mCtrl+V[m         [38;2;89;83;80mPaste text or a picture[m
+    [1;38;2;34;29;27mCtrl+Z[m         [38;2;89;83;80mUndo last edit or a draft cleared with Esc[m
+
+  [38;2;122;79;56mEditing a longer message[m
+    [1;38;2;34;29;27mHome / Ctrl+A[m  [38;2;89;83;80mGo to start of line[m
+    [1;38;2;34;29;27mEnd / Ctrl+E[m   [38;2;89;83;80mGo to end of line[m
+    [1;38;2;34;29;27mAlt+← / Alt+→[m  [38;2;89;83;80mMove by word[m
+    [1;38;2;34;29;27m↑ ↓[m            [38;2;89;83;80mMove up or down by line[m
+    [1;38;2;34;29;27mCtrl+K[m         [38;2;89;83;80mDelete to end of line[m
+    [1;38;2;34;29;27mCtrl+U[m         [38;2;89;83;80mDelete to start of line[m
+    [1;38;2;34;29;27mCtrl+W[m         [38;2;89;83;80mDelete a word (also Alt+Backspace)[m
+
+  [38;2;122;79;56mLooking back[m
+    [1;38;2;34;29;27m↑ ↓[m            [38;2;89;83;80mEmpty box: move through conversation[m
+    [1;38;2;34;29;27mAlt+↑ / Alt+↓[m  [38;2;89;83;80mJump between your own requests[m
+    [1;38;2;34;29;27mCtrl+O[m         [38;2;89;83;80mSee details of the focused step[m
+    [1;38;2;34;29;27mCtrl+P[m         [38;2;89;83;80mOpen the result[m
+    [1;38;2;34;29;27mCtrl+F[m         [38;2;89;83;80mFind words in this conversation[m
+    [1;38;2;34;29;27mCtrl+Y[m         [38;2;89;83;80mCopy the focused answer or request[m
+    [1;38;2;34;29;27mEsc twice[m      [38;2;89;83;80mEmpty box: go back or try last again[m
+
+  [38;2;122;79;56mConversations, stopping & screen[m
+    [1;38;2;34;29;27mCtrl+R[m         [38;2;89;83;80mOpen past conversations[m
+    [1;38;2;34;29;27mCtrl+N[m         [38;2;89;83;80mStart a new conversation[m
+    [1;38;2;34;29;27mEsc[m            [38;2;89;83;80mGo back, cancel, or stop work[m
+    [1;38;2;34;29;27mCtrl+C twice[m   [38;2;89;83;80mStop the work and leave Biv[m
+    [1;38;2;34;29;27mCtrl+L[m         [38;2;89;83;80mRedraw the screen if it looks broken[m
+    [1;38;2;34;29;27m?[m              [38;2;89;83;80mOpen this help on an empty box[m
+
+  [38;2;140;134;131m────────────────────────────────────────────────────────────────────────────[m
+  [1;38;2;34;29;27mThings you can simply say[m
+    [38;2;34;29;27m“What do you remember?”[m
+      [38;2;89;83;80mSee the list of what Biv remembers[m
+    [38;2;34;29;27m“Remember that I like tables”[m
+      [38;2;89;83;80mSave a preference for Biv to keep[m
+    [38;2;34;29;27m“Forget that I like tables”[m
+      [38;2;89;83;80mForget one remembered note[m
+    [38;2;34;29;27m“Erase everything you remember”[m
+      [38;2;89;83;80mErase all remembered notes (asks first)[m
+    [38;2;34;29;27m“Use Claude for this conversation”[m
+      [38;2;89;83;80mChoose a plan for this chat (same as /model)[m
+
+  [38;2;140;134;131m────────────────────────────────────────────────────────────────────────────[m
+  [1;38;2;34;29;27mCommands[m
+    [38;2;122;79;56m/new[m        [38;2;89;83;80mStart a conversation[m
+    [38;2;122;79;56m/resume[m     [38;2;89;83;80mContinue a past conversation[m
+    [38;2;122;79;56m/stop[m       [38;2;89;83;80mStop this work[m
+    [38;2;122;79;56m/login[m      [38;2;89;83;80mConnect an account[m
+    [38;2;122;79;56m/logout[m     [38;2;89;83;80mDisconnect an account[m
+    [38;2;122;79;56m/limits[m     [38;2;89;83;80mSee remaining usage[m
+    [38;2;122;79;56m/model[m      [38;2;89;83;80mChoose plan for this conversation[m
+    [38;2;122;79;56m/export[m     [38;2;89;83;80mSave a conversation[m
+    [38;2;122;79;56m/language[m   [38;2;89;83;80mChoose a language[m
+    [38;2;122;79;56m/help[m       [38;2;89;83;80mSee what Biv can do[m
+    [38;2;122;79;56m/quit[m       [38;2;89;83;80mLeave screen (work keeps running)[m

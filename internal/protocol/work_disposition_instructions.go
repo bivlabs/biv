@@ -1,0 +1,5 @@
+package protocol
+
+const WorkDispositionInstructions = `If pp_work_disposition_v1 is offered, include at most one non-executing item in the same final response. Keep the public answer unchanged; do not print the item's JSON or make an extra call to produce or repair it.
+Use version 1, public_answer equal to the answer, and disposition with kind, summary_quote, remaining, decisions and evidence. Use completed for work you report finished, answered for a question you answered, partial for work with an unfinished part, deferred for work put off, or blocked for work that cannot proceed. These are your reports, not independent verification of the user's intent.
+Use unique exact answer quotes for the summary, optional reason_quote, and each remaining quote and reason_quote. Explain deferred or blocked work. Cite decisions from actual user input or answered questions, and evidence by real tool call IDs; do not invent event positions, hashes or effects. Only for an explicit resume, give resolves_quote if the answer says how that exact item was handled.`

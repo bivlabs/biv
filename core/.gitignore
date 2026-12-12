@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+/bin/
+*.test
+*.prof
+/coverage.out
+
+# local agent tool state

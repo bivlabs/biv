@@ -1,0 +1,23 @@
+  [1;38;2;34;29;27mBiv split the work into 3 parts[m
+    [38;2;122;79;56m◌ running[m  [38;2;34;29;27mChecking the sign-in flow in the browser[m[38;2;140;134;131m · 14s[m
+  [38;2;34;29;27;48;2;244;236;230m[1;38;2;122;79;56m▸ [m[38;2;34;29;27;48;2;244;236;230m[38;2;42;122;82m✓ done[m[38;2;34;29;27;48;2;244;236;230m     [1;38;2;34;29;27mOrganized the menu price table by category[m[38;2;34;29;27;48;2;244;236;230m[38;2;140;134;131m · [m[38;2;34;29;27;48;2;244;236;230m[38;2;63;98;128mCtrl+O Details[m[38;2;34;29;27;48;2;244;236;230m      [m
+    [38;2;196;59;59m✗ failed[m   [38;2;34;29;27mCould not capture the mobile screen[m
+
+  [1;38;2;196;59;59m! [m[38;2;34;29;27mSplit work ended[m[38;2;89;83;80m · 2 done · 1 failed[m
+    [38;2;42;122;82m✓ done[m     [38;2;89;83;80mOrganized the menu price table by category[m
+    [38;2;42;122;82m✓ done[m     [38;2;89;83;80mRenamed the photo folders by date[m
+    [38;2;196;59;59m✗ failed[m   [38;2;34;29;27mCould not capture the mobile screen[m
+
+  [1;38;2;156;95;14m! [m[38;2;34;29;27mSplit work ended[m[38;2;89;83;80m · 2 done · 1 stopped[m
+    [38;2;42;122;82m✓ done[m     [38;2;89;83;80mOrganized the menu price table by category[m
+    [38;2;42;122;82m✓ done[m     [38;2;89;83;80mRenamed the photo folders by date[m
+    [38;2;156;95;14m○ stopped[m  [38;2;89;83;80mStopped sorting the older notice files[m
+
+  [1;38;2;34;29;27mBiv split the work into 6 parts[m
+    [38;2;122;79;56m◌ running[m  [38;2;34;29;27mChecking the sign-in flow in the browser[m[38;2;140;134;131m · 14s[m
+    [38;2;42;122;82m✓ done[m     [38;2;89;83;80mOrganized the menu price table by category[m
+    [38;2;196;59;59m✗ failed[m   [38;2;34;29;27mCould not capture the mobile screen[m
+    [38;2;156;95;14m○ stopped[m  [38;2;89;83;80mStopped sorting the older notice files[m
+    [38;2;140;134;131m· +2 more[m
+
+  [1;38;2;42;122;82m✓ [m[38;2;34;29;27mFinished all 2 parts of the work.[m

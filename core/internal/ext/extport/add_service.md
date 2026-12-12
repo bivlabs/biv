@@ -1,0 +1,1 @@
+Connect an outside service by HTTP URL, or select a server from an installed plugin using its plugin and server names. Optionally give it a unique name. The owner decides whether to enable it; newly enabled tools appear in a new or refreshed thread offer.

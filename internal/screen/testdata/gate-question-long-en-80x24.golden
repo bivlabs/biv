@@ -1,0 +1,24 @@
+[Biv] bookshop                                                                  
+
+
+
+
+
+
+
+  ╭─ Cloudflare sign-in ───────────────────────────────────── Waiting 1 / 1 ─╮
+  ▌ Sir, in the Cloudflare window that opened most recently, did you finish  │
+  ▌ signing in and approving with the account that manages the garage-       │
+  ▌ domain?                                                                  │
+  ▌ ▸ ● Approved · continue deployment [Recommended]                         │
+  ▌     Check that sign-in is complete before deploying to the new address.  │
+  ▌   ○ Stop for now                                                         │
+  ▌   ○ Let Biv decide                                                       │
+  ▌   ○ Write your own...                                                    │
+  ▌                                                                          │
+  ▌ [Enter Select]  ↑↓ Move  Esc Skip                                        │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │ ›                                                                        │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+? Waiting for your answer                                Enter Select · Esc Skip
