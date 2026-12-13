@@ -5,10 +5,10 @@ import Testing
 
 @Test func trayArtIsTheShippedImages() throws {
     let expected: [String: [String]] = [
-        TrayArt.idle: ["489ebe9344fb8f17c401d5df5dfcb006bf885a21df0a28c950c31a11619789ca",
-                       "7a18c7252a6a52140b4d14ab6d3c578a7e95c28e27d4bbcc7cf225aee109dff7"],
-        TrayArt.active: ["ef4222518ff468768ac4c13f3a9f62dcecc8d0eaf08af885e0128ba808b5b5b3",
-                         "b57b31b743f01ebfe87823b331dfa5c948224cce53b9e65d8a8a6b3c4544151b"],
+        TrayArt.idle: ["a70fae28ff9d33ea47901f4ccca4d4e6b52bd69b92446e87be7c8ec27c3d4eb0",
+                       "ab6752d1fb98ae181d5b6ef827d79255b9b79b5bae923824cb37a75a569e49a5"],
+        TrayArt.active: ["e53fcee433beb95a90fbd2474d718d66049519fb654dd7f77b39221934a3981e",
+                         "a7b1cb6d9cfa67ea7d4932737df82f6bf6b6158810da26296da041d1a3b7b866"],
     ]
     for (name, hashes) in expected {
         let pngs = try #require(TrayArt.representations(name))
