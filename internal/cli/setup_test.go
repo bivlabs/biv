@@ -2,6 +2,7 @@ package cli_test
 
 import (
 	"bytes"
+	"cmp"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
@@ -176,6 +177,8 @@ func fileDigest(t *testing.T, path string) string {
 type setupEngine struct {
 	mu        sync.Mutex
 	claude    string
+	program   string
+	version   string
 	signedIn  bool
 	packs     []string
 	removed   []string
@@ -217,15 +220,22 @@ func serveSetupEngine(t *testing.T, socket, claude string, packs ...string) *set
 			sendJSON(t, w, `{"login_id":"login_1","provider":"openai","state":"completed","sequence":3,"expires_at":"2026-12-01T00:00:00Z","authorization_url":"https://auth.example/authorize"}`)
 		case "GET /v1/auth/claude-code", "POST /v1/auth/claude-code":
 			if r.Method == http.MethodPost {
+				if e.claude == "missing" && !strings.Contains(string(body), `"executable"`) {
+					w.WriteHeader(http.StatusConflict)
+					sendJSON(t, w, `{"error":"not found","code":"claude_code_not_installed"}`)
+					return
+				}
 				e.claude = "on"
 			}
 			switch e.claude {
 			case "missing":
 				sendJSON(t, w, `{"installed":false,"enabled":false,"signed_in":false,"install_url":"https://example.com/install","terms_notice":"terms","terms_url":"https://example.com/terms"}`)
 			default:
-				sendJSON(t, w, `{"installed":true,"enabled":`+fmt.Sprint(e.claude == "on")+`,"signed_in":false,"executable":"/opt/claude/bin/claude","version":"2.1",`+
-					`"directory":"/opt/claude/config","sign_in":{"argv":["/opt/claude/bin/claude","/login"],"env":{}},"sign_in_command":"claude /login",`+
-					`"terms_notice":"Claude runs only through your own Claude Code.","terms_url":"https://example.com/terms"}`)
+				program := cmp.Or(e.program, "/opt/claude/bin/claude")
+				sendJSON(t, w, fmt.Sprintf(`{"installed":true,"enabled":%t,"signed_in":false,"executable":%q,"version":%q,`+
+					`"directory":"/opt/claude/config","sign_in":{"argv":[%q,"/login"],"env":{}},"sign_in_command":"claude /login",`+
+					`"terms_notice":"Claude runs only through your own Claude Code.","terms_url":"https://example.com/terms"}`,
+					e.claude == "on", program, cmp.Or(e.version, "2.1"), program))
 			}
 		case "GET /v1/skills/packs", "POST /v1/skills/packs":
 			var change struct{ Action, Path string }

@@ -48,6 +48,7 @@ func fakeClaudeCode(t *testing.T) string {
 
 func TestClaudeCodeEnableShowsTheTermsAndNeedsThemAccepted(t *testing.T) {
 	t.Setenv("PATH", t.TempDir())
+	t.Setenv("HOME", t.TempDir())
 	directory := t.TempDir()
 	executable := fakeClaudeCode(t)
 	_, stderr, err := claudeCodeCommand(t, directory, "enable", executable)
@@ -92,6 +93,7 @@ type recordingRoute struct {
 	mu      sync.Mutex
 	status  claudecode.Status
 	changes []string
+	only    string
 }
 
 func (r *recordingRoute) Status(context.Context) claudecode.Status {
@@ -106,6 +108,9 @@ func (r *recordingRoute) Enable(_ context.Context, executable string, acceptTerm
 	r.changes = append(r.changes, "enable "+executable)
 	if !acceptTerms {
 		return claudecode.Status{}, claudecode.ErrTermsNotAccepted
+	}
+	if r.only != "" && executable != r.only {
+		return claudecode.Status{}, claudecode.ErrNotInstalled
 	}
 	r.status.Enabled, r.status.Executable = true, executable
 	return r.status, nil
@@ -143,5 +148,28 @@ func TestClaudeCodeChangesAreAppliedThroughTheRunningRuntime(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(h.directory, "claude-code")); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("a change applied through the runtime also wrote the setting itself: %v", err)
+	}
+}
+
+func TestClaudeCodeEnableNamesTheTerminalsOwnWhereTheRuntimeFindsNone(t *testing.T) {
+	directory := t.TempDir()
+	t.Setenv("PATH", directory)
+	here := filepath.Join(directory, "claude")
+	if err := os.WriteFile(here, []byte("#!/bin/sh\nexit 1\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	route := &recordingRoute{only: here}
+	h := newHarness(t, func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusInternalServerError) }, route)
+	if report, _, err := claudeCodeCommand(t, h.directory, "enable", "--accept-terms"); err != nil || !report.Enabled || report.Executable != here {
+		t.Fatalf("enable reported %+v: %v", report, err)
+	}
+	if _, _, err := claudeCodeCommand(t, h.directory, "enable", "--accept-terms", "/opt/gone"); err == nil {
+		t.Fatal("a named path that is not there was replaced")
+	}
+	route.mu.Lock()
+	changes := strings.Join(route.changes, ", ")
+	route.mu.Unlock()
+	if changes != "enable , enable "+here+", enable /opt/gone" {
+		t.Fatalf("the runtime's route was asked for %s", changes)
 	}
 }

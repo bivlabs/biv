@@ -15,6 +15,7 @@ import (
 )
 
 func TestAuthClaudeCodeSaysTheRouteAndTurnsItOnOnlyWithTheTerms(t *testing.T) {
+	t.Setenv("PATH", t.TempDir())
 	status := `{"installed":true,"executable":"/opt/claude/bin/claude","enabled":false,"signed_in":false,"terms_notice":"Claude runs only through your own Claude Code.","terms_url":"https://example.com/terms","sign_in":{"argv":["/opt/claude/bin/claude","auth","login"]}}`
 	run := func(t *testing.T, missing bool, args ...string) (string, string, []string, error) {
 		return runClaudeCode(t, status, missing, false, "", args...)
@@ -57,6 +58,30 @@ func TestAuthClaudeCodeSaysTheRouteAndTurnsItOnOnlyWithTheTerms(t *testing.T) {
 	}
 }
 
+func TestAuthClaudeCodeNamesTheTerminalsOwnWhereBivCoreFindsNone(t *testing.T) {
+	status := `{"installed":true,"executable":"/opt/claude/bin/claude","enabled":false,"signed_in":false,"sign_in":{"argv":["/opt/claude/bin/claude"]}}`
+	here := putTerminalClaude(t)
+	plain := `{"enabled":true,"accept_terms":true}`
+	named := `{"enabled":true,"accept_terms":true,"executable":"` + here + `"}`
+	if _, errs, posts, err := runClaudeCode(t, status, true, false, "", "enable", "--accept-terms"); err != nil || errs != "" || !slices.Equal(posts, []string{plain, named}) {
+		t.Fatalf("Biv Core found none: %v %q %v", err, errs, posts)
+	}
+	if _, _, posts, err := runClaudeCode(t, status, false, false, "", "enable", "--accept-terms"); err != nil || !slices.Equal(posts, []string{plain}) {
+		t.Fatalf("Biv Core found its own: %v %v", err, posts)
+	}
+}
+
+func putTerminalClaude(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	t.Setenv("PATH", dir)
+	path := filepath.Join(dir, "claude")
+	if err := os.WriteFile(path, []byte("#!/bin/sh\nexit 1\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
 func TestAuthHelpListsClaudeCode(t *testing.T) {
 	for _, args := range [][]string{{"auth", "-h"}, {"help"}, {"completion", "bash"}} {
 		var out bytes.Buffer
@@ -88,7 +113,7 @@ func runClaudeCode(t *testing.T, status string, missing, stuck bool, token strin
 		case "POST /v1/auth/claude-code":
 			body, _ := io.ReadAll(r.Body)
 			posts = append(posts, string(body))
-			if missing {
+			if missing && !strings.Contains(string(body), `"executable"`) {
 				w.WriteHeader(http.StatusConflict)
 				sendJSON(t, w, `{"error":"Claude Code is not installed","code":"claude_code_not_installed"}`)
 				return

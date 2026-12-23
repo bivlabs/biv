@@ -32,7 +32,7 @@ func (c protectedClaude) CompleteFableSubscription(_ context.Context, in provide
 
 func approvedPlan() modelroster.Slot {
 	return modelroster.Slot{Name: "plan", SwitchAt: 20, StopAt: 3,
-		Primary:  modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-opus-5-5", Effort: "xhigh"},
+		Primary:  modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-opus-5-6", Effort: "xhigh"},
 		Fallback: &modelroster.Choice{Provider: "openai", Auth: "oauth", Model: "gpt-6.3-astra", Effort: "xhigh"}}
 }
 
@@ -124,7 +124,7 @@ func TestFableTeamProtectsOnlyTheEligibleMember(t *testing.T) {
 	if err != nil || len(receipt.Members) != 2 {
 		t.Fatalf("members %d: %v", len(receipt.Members), err)
 	}
-	for i, want := range []string{"claude-fable-5-2", "claude-opus-5-5"} {
+	for i, want := range []string{"claude-fable-5-2", "claude-opus-5-6"} {
 		final := completed(t, e, receipt.Members[i].ID)
 		if final.State != core.Completed || final.Request.Model != want {
 			t.Errorf("member %d: %s on %s, want %s", i, final.State, final.Request.Model, want)
@@ -168,10 +168,10 @@ func TestFableGraphRechecksTheAssignmentAtLaunch(t *testing.T) {
 			switch change {
 			case "lost proof":
 				e.SetOAuthBackend(provider.Anthropic, claude)
-				want = "claude-opus-5-5"
+				want = "claude-opus-5-6"
 			case "family stopped":
 				recordPlan(t, e, 97, 10)
-				want = "claude-opus-5-5"
+				want = "claude-opus-5-6"
 			case "shared stopped":
 				recordPlan(t, e, 0, 97)
 				want = "gpt-6.3-astra"
@@ -202,7 +202,7 @@ func TestFableUnprovenDelegationKeepsOrdinaryAccounting(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if final := completed(t, e, run.ID); final.State != core.Completed || final.Request.Model != "claude-opus-5-5" {
+	if final := completed(t, e, run.ID); final.State != core.Completed || final.Request.Model != "claude-opus-5-6" {
 		t.Fatalf("%s on %s", final.State, final.Request.Model)
 	}
 	if _, err := e.Delegate(t.Context(), parent.ID, planAssignment("two")); !errors.Is(err, core.ErrConflict) {

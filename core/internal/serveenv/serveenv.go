@@ -70,10 +70,7 @@ func searchPath(home, root string) string {
 	var path []string
 	for _, folder := range folders {
 		folder = filepath.Clean(folder)
-		if !filepath.IsAbs(folder) || slices.Contains(path, folder) {
-			continue
-		}
-		if info, err := os.Stat(filepath.Join(root, folder)); err == nil && info.IsDir() {
+		if filepath.IsAbs(folder) && !slices.Contains(path, folder) {
 			path = append(path, folder)
 		}
 	}

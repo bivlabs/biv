@@ -138,6 +138,7 @@ var ko = phrases{
 	stopped:           {Title: "작업 중단", Done: "요청하신 일을 마치기 전에 멈췄어요."},
 	failed:            {Title: "작업 중단", Done: "요청하신 일을 마치지 못했어요.", Next: "어디까지 바뀌었는지 확인한 뒤, 거기서 이어 달라고 해 주세요."},
 	retry:             {Next: "다시 해 달라고 말씀해 주세요."},
+	claudeCodeTooOld:  {Title: "작업 중단", Done: "이 컴퓨터의 Claude Code 버전이 낮아 실행할 수 없어요.", Next: "Claude Code를 최신 버전으로 업데이트한 뒤 다시 요청해 주세요."},
 	userMessage:       {Title: "내가 보낸 말"},
 	reply:             {Title: "Biv의 답"},
 	fileRead:          {Title: "파일 읽기", Doing: "파일을 읽고 있어요.", Done: "파일을 읽었어요."},

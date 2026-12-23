@@ -32,9 +32,12 @@ The engine runs with the same environment whatever started it: an install, a
 terminal, the login item or the Biv that noticed an update. It keeps `USER`,
 `LOGNAME`, `SHELL`, `TMPDIR`, `SSH_AUTH_SOCK` and `__CF_USER_TEXT_ENCODING`,
 sets `HOME` and `LC_CTYPE=UTF-8`, and carries nothing else. Its `PATH` holds
-those of these folders that exist, in this order: `~/.biv/bin`, `~/.local/bin`,
+these folders in this order: `~/.biv/bin`, `~/.local/bin`,
 `/opt/homebrew/bin`, `/opt/homebrew/sbin`, the folders `/etc/paths` and the
 files in `/etc/paths.d` name, then `~/go/bin`, `~/.cargo/bin` and `~/.bun/bin`.
+A folder that does not exist yet is there too, so a tool installed while the
+engine runs is found without starting it again. Claude Code is looked for in
+more places ([contract](core-contract.md)).
 Commands in a conversation and `!` commands are looked for there, after the
 workspace's own `.venv/bin`, `venv/bin` and `node_modules/.bin`. Nothing
 exported in a terminal reaches the engine: not a proxy (provider requests go

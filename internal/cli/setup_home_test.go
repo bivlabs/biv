@@ -47,6 +47,6 @@ func newSetupHome(t *testing.T) setupHome {
 	if err := os.Symlink("/usr/bin/true", filepath.Join(dir, "git")); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
+	t.Setenv("PATH", dir+":/usr/bin:/bin:/usr/sbin:/sbin")
 	return h
 }

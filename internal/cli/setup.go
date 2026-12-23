@@ -241,6 +241,7 @@ func (c command) setupComponents(ctx context.Context, paths localPaths, reg acti
 	if !repairing || signInOnly {
 		report.Details["slots"] = setupModelSlots(ctx, task)
 	}
+	tellOldClaudeCode(ctx, talk, task, manage)
 	env := setupEnv{ctx: ctx, reg: reg, release: release, signInOnly: signInOnly, talk: talk, report: &report, paths: paths}
 	if c.mac != nil {
 		env.mac = *c.mac
@@ -385,13 +386,13 @@ func (c command) setupClaudeCode(ctx context.Context, manage *client.Client, tal
 	if err != nil {
 		return "unchecked"
 	}
-	if !status.Installed {
+	if !status.Installed && claudeCodeHere() == "" {
 		if status.InstallURL != "" {
 			_ = talkTell(talk, claudeCodeMissing, status.InstallURL)
 		}
 		return "unavailable"
 	}
-	if !status.Enabled {
+	if !status.Enabled || !status.Installed {
 		if !ask {
 			return "off"
 		}
@@ -403,7 +404,7 @@ func (c command) setupClaudeCode(ctx context.Context, manage *client.Client, tal
 		if !talkAsk(talk, in, setupClaudeCodeTerms) {
 			return "off"
 		}
-		if status, err = manage.SetClaudeCode(ctx, protocol.ClaudeCodeChange{Enabled: true, AcceptTerms: true}); err != nil {
+		if status, err = turnClaudeCodeOn(ctx, manage); err != nil {
 			return "unavailable"
 		}
 	}

@@ -27,9 +27,9 @@ func choosePlanStore(t *testing.T) (*SQLStore, *sqlite.DB) {
 
 var (
 	choosePlanSol    = Choice{Provider: "openai", Auth: "oauth", Model: "gpt-6.2-sol", Effort: "xhigh"}
-	choosePlanSonnet = Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-sonnet-5-5", Effort: "xhigh"}
+	choosePlanSonnet = Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-sonnet-5-6", Effort: "xhigh"}
 	choosePlanAstra  = Choice{Provider: "openai", Auth: "oauth", Model: "gpt-6.3-astra", Effort: "xhigh"}
-	choosePlanOpus   = Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-opus-5-5"}
+	choosePlanOpus   = Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-opus-5-6"}
 )
 
 func TestChoosePlanFromTheRecommendedSlotsWithAnEmptyRoster(t *testing.T) {
@@ -44,8 +44,8 @@ func TestChoosePlanFromTheRecommendedSlotsWithAnEmptyRoster(t *testing.T) {
 		{Ask{Plan: PlanOther}, "", choosePlanSol, choosePlanSonnet},
 		{Ask{Plan: PlanChatGPT}, "", choosePlanSonnet, choosePlanSol},
 		{Ask{Plan: PlanOther}, "", choosePlanSonnet, choosePlanSol},
-		{Ask{Plan: PlanClaude}, "plan", choosePlanAstra, Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-opus-5-5", Effort: "xhigh"}},
-		{Ask{Model: "claude-opus-5-5"}, "", choosePlanSol, choosePlanOpus},
+		{Ask{Plan: PlanClaude}, "plan", choosePlanAstra, Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-opus-5-6", Effort: "xhigh"}},
+		{Ask{Model: "claude-opus-5-6"}, "", choosePlanSol, choosePlanOpus},
 		{Ask{Profile: "deep"}, "", choosePlanSol, choosePlanOpus},
 	} {
 		tc.ask.Scope = "conversation"
@@ -86,7 +86,7 @@ func TestChoosePlanRefusalsWriteNothing(t *testing.T) {
 		provider string
 	}{
 		{ChoiceInput{Ask: claude, Current: choosePlanSol, ClaudeOpen: never}, "refused", ChoiceSignInNeeded, "anthropic"},
-		{ChoiceInput{Ask: Ask{Model: "claude-opus-5-5", Scope: "conversation"}, Current: choosePlanSol, ClaudeOpen: never}, "refused", ChoiceSignInNeeded, "anthropic"},
+		{ChoiceInput{Ask: Ask{Model: "claude-opus-5-6", Scope: "conversation"}, Current: choosePlanSol, ClaudeOpen: never}, "refused", ChoiceSignInNeeded, "anthropic"},
 		{ChoiceInput{Ask: claude, Current: choosePlanSol, ClaudeOn: true, ClaudeOpen: open(ChoiceSignInNeeded)}, "refused", ChoiceSignInNeeded, "anthropic"},
 		{ChoiceInput{Ask: claude, Current: choosePlanSol, ClaudeOn: true, ClaudeOpen: open(ChoicePlanStopped)}, "refused", ChoicePlanStopped, "anthropic"},
 		{ChoiceInput{Ask: claude, Current: choosePlanSol, ClaudeOn: true, Unattended: true, ClaudeOpen: never}, "refused", "unavailable_here", ""},

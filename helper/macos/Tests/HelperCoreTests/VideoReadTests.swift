@@ -18,7 +18,7 @@ private func videoReadScratch() throws -> URL {
     return dir
 }
 
-private func videoReadClip(_ url: URL, seconds: Int, fps: Int32 = 10, width: Int = 320, height: Int = 180) throws {
+private func videoReadClip(_ url: URL, seconds: Int, fps: Int32 = 10, width: Int = 320, height: Int = 180) async throws {
     let writer = try AVAssetWriter(outputURL: url, fileType: url.pathExtension == "mp4" ? .mp4 : .mov)
     let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
         AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: width, AVVideoHeightKey: height])
@@ -29,29 +29,29 @@ private func videoReadClip(_ url: URL, seconds: Int, fps: Int32 = 10, width: Int
     writer.add(input)
     try #require(writer.startWriting())
     writer.startSession(atSourceTime: .zero)
-    let ready = DispatchSemaphore(value: 0)
     var frame = 0
-    input.requestMediaDataWhenReady(on: DispatchQueue(label: "video-test-writer")) {
-        while input.isReadyForMoreMediaData && frame < seconds * Int(fps) {
-            var buffer: CVPixelBuffer?
-            CVPixelBufferPoolCreatePixelBuffer(nil, adaptor.pixelBufferPool!, &buffer)
-            CVPixelBufferLockBaseAddress(buffer!, [])
-            memset(CVPixelBufferGetBaseAddress(buffer!), Int32(frame % 256), CVPixelBufferGetDataSize(buffer!))
-            CVPixelBufferUnlockBaseAddress(buffer!, [])
-            adaptor.append(buffer!, withPresentationTime: CMTime(value: CMTimeValue(frame), timescale: fps))
-            frame += 1
-        }
-        if frame == seconds * Int(fps) {
-            input.markAsFinished()
-            frame += 1
-            ready.signal()
+    await withCheckedContinuation { written in
+        input.requestMediaDataWhenReady(on: DispatchQueue(label: "video-test-writer")) {
+            while input.isReadyForMoreMediaData && frame < seconds * Int(fps) {
+                var buffer: CVPixelBuffer?
+                CVPixelBufferPoolCreatePixelBuffer(nil, adaptor.pixelBufferPool!, &buffer)
+                CVPixelBufferLockBaseAddress(buffer!, [])
+                memset(CVPixelBufferGetBaseAddress(buffer!), Int32(frame % 256), CVPixelBufferGetDataSize(buffer!))
+                CVPixelBufferUnlockBaseAddress(buffer!, [])
+                adaptor.append(buffer!, withPresentationTime: CMTime(value: CMTimeValue(frame), timescale: fps))
+                frame += 1
+            }
+            if frame == seconds * Int(fps) {
+                input.markAsFinished()
+                frame += 1
+                written.resume()
+            }
         }
     }
-    #expect(ready.wait(timeout: .now() + 60) == .success)
-    try videoReadFinish(writer)
+    try await videoReadFinish(writer)
 }
 
-private func videoReadSoundOnly(_ url: URL) throws {
+private func videoReadSoundOnly(_ url: URL) async throws {
     let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
     let input = AVAssetWriterInput(mediaType: .audio, outputSettings: [
         AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1])
@@ -75,24 +75,22 @@ private func videoReadSoundOnly(_ url: URL) throws {
     try #require(CMAudioSampleBufferCreateReadyWithPacketDescriptions(allocator: nil, dataBuffer: block!,
         formatDescription: format!, sampleCount: frames, presentationTimeStamp: .zero, packetDescriptions: nil,
         sampleBufferOut: &sample) == noErr)
-    let ready = DispatchSemaphore(value: 0)
     var sent = false
-    input.requestMediaDataWhenReady(on: DispatchQueue(label: "video-test-sound")) {
-        if !sent && input.isReadyForMoreMediaData {
-            sent = true
-            input.append(sample!)
-            input.markAsFinished()
-            ready.signal()
+    await withCheckedContinuation { written in
+        input.requestMediaDataWhenReady(on: DispatchQueue(label: "video-test-sound")) {
+            if !sent && input.isReadyForMoreMediaData {
+                sent = true
+                input.append(sample!)
+                input.markAsFinished()
+                written.resume()
+            }
         }
     }
-    #expect(ready.wait(timeout: .now() + 60) == .success)
-    try videoReadFinish(writer)
+    try await videoReadFinish(writer)
 }
 
-private func videoReadFinish(_ writer: AVAssetWriter) throws {
-    let done = DispatchSemaphore(value: 0)
-    writer.finishWriting { done.signal() }
-    #expect(done.wait(timeout: .now() + 60) == .success)
+private func videoReadFinish(_ writer: AVAssetWriter) async throws {
+    await writer.finishWriting()
     try #require(writer.status == .completed)
 }
 
@@ -145,11 +143,11 @@ private func videoReadSheets(_ reply: VideoReply) -> [CGImage] {
     }
 }
 
-@Test func videoReadLooksAtEighteenMomentsInOrderOnTwoSheets() throws {
+@Test(.timeLimit(.minutes(1))) func videoReadLooksAtEighteenMomentsInOrderOnTwoSheets() async throws {
     let dir = try videoReadScratch()
     defer { try? FileManager.default.removeItem(at: dir) }
     let clip = dir.appendingPathComponent("long.mov")
-    try videoReadClip(clip, seconds: 12)
+    try await videoReadClip(clip, seconds: 12)
     let run = try videoReadRun(clip, ["--type", "mov", "--count", "18"])
     let reply = try #require(run.reply)
     #expect(run.status == 0 && reply.kind == .ok)
@@ -167,22 +165,22 @@ private func videoReadSheets(_ reply: VideoReply) -> [CGImage] {
     #expect(sheets.first?.width == 1920 && sheets.first?.height == 1080)
 }
 
-@Test func videoReadTakesFewerMomentsOfAShortClipAndKeepsToARange() throws {
+@Test(.timeLimit(.minutes(1))) func videoReadTakesFewerMomentsOfAShortClipAndKeepsToARange() async throws {
     let dir = try videoReadScratch()
     defer { try? FileManager.default.removeItem(at: dir) }
     let short = dir.appendingPathComponent("short.mp4")
-    try videoReadClip(short, seconds: 2)
+    try await videoReadClip(short, seconds: 2)
     let few = try #require(try videoReadRun(short, ["--type", "mp4", "--count", "18"]).reply)
     #expect(few.kind == .ok && few.times?.count == 4 && few.sheets?.count == 1)
     let long = dir.appendingPathComponent("range.mov")
-    try videoReadClip(long, seconds: 12)
+    try await videoReadClip(long, seconds: 12)
     let range = try #require(try videoReadRun(long, ["--type", "mov", "--count", "18", "--start", "3", "--end", "6"]).reply)
     let times = try #require(range.times)
     #expect(range.kind == .ok && times.count == 6 && times.allSatisfy { $0 >= 3 && $0 < 6 })
     #expect(try videoReadRun(long, ["--type", "mov", "--count", "18", "--start", "30"]).reply?.kind == .outside_clip)
 }
 
-@Test func videoReadRefusesWhatItCannotRead() throws {
+@Test(.timeLimit(.minutes(1))) func videoReadRefusesWhatItCannotRead() async throws {
     let dir = try videoReadScratch()
     defer { try? FileManager.default.removeItem(at: dir) }
     let text = dir.appendingPathComponent("text.mov")
@@ -190,7 +188,7 @@ private func videoReadSheets(_ reply: VideoReply) -> [CGImage] {
     let damaged = try videoReadRun(text, ["--type", "mov", "--count", "18"])
     #expect(damaged.status == 0 && damaged.reply?.kind == .damaged)
     let sound = dir.appendingPathComponent("sound.mov")
-    try videoReadSoundOnly(sound)
+    try await videoReadSoundOnly(sound)
     #expect(try videoReadRun(sound, ["--type", "mov", "--count", "18"]).reply?.kind == .no_video)
     let other = try videoReadRun(text, ["--type", "webm", "--count", "18"])
     #expect(other.status == 2 && other.reply == nil)

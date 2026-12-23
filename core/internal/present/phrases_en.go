@@ -138,6 +138,7 @@ var en = phrases{
 	stopped:           {Title: "Work stopped", Done: "Work ended before the request was finished."},
 	failed:            {Title: "Work stopped", Done: "I couldn't finish your request.", Next: "Check what changed, then ask me to continue from there."},
 	retry:             {Next: "You can ask me to try again."},
+	claudeCodeTooOld:  {Title: "Work stopped", Done: "Claude Code on this computer is too old for this request.", Next: "Update Claude Code to its latest version, then ask me again."},
 	userMessage:       {Title: "Your message"},
 	reply:             {Title: "Biv's reply"},
 	fileRead:          {Title: "Read a file", Doing: "I'm reading the file.", Done: "I read the file."},

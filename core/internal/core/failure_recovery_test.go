@@ -266,15 +266,18 @@ func TestNativeCompactionOverTheBudgetGetsOneStrongerSummary(t *testing.T) {
 }
 
 func TestAModelTheAccountLacksStopsWithAClearMessage(t *testing.T) {
+	const lacks, old = `model "fixture" is not available on this account; pick another with /model`,
+		`the installed Claude Code is too old to run model "fixture"; update it to the latest version and try again`
 	for _, test := range []struct {
 		name    string
 		failure *provider.HTTPError
 		reason  string
-		clear   bool
+		message string
 	}{
-		{"anthropic", &provider.HTTPError{Status: 404, ProviderCode: "not_found_error"}, "model_entitlement", true},
-		{"openai chatgpt account", &provider.HTTPError{Status: 400, ProviderCode: "model_not_found", ModelNamed: true}, "model_entitlement", true},
-		{"plain 400", &provider.HTTPError{Status: 400, ProviderCode: "invalid_request_error", ModelNamed: true}, "bad_request", false},
+		{"anthropic", &provider.HTTPError{Status: 404, ProviderCode: "not_found_error"}, "model_entitlement", lacks},
+		{"openai chatgpt account", &provider.HTTPError{Status: 400, ProviderCode: "model_not_found", ModelNamed: true}, "model_entitlement", lacks},
+		{"older claude code", &provider.HTTPError{Status: 400, Code: provider.ClaudeCodeTooOld, ProviderCode: provider.ClaudeCodeTooOld}, "model_entitlement", old},
+		{"plain 400", &provider.HTTPError{Status: 400, ProviderCode: "invalid_request_error", ModelNamed: true}, "bad_request", ""},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			var calls atomic.Int32
@@ -291,7 +294,8 @@ func TestAModelTheAccountLacksStopsWithAClearMessage(t *testing.T) {
 			final := completed(t, engine, run.ID)
 			if final.State != core.Failed || calls.Load() != 1 || final.Failure == nil || final.Failure.FailureReason != test.reason ||
 				final.Failure.Status != test.failure.Status || final.Failure.FailureAction != "stop_owner" ||
-				strings.Contains(final.Error, `model "fixture" is not available on this account; pick another with /model`) != test.clear ||
+				strings.Contains(final.Error, lacks) != (test.message == lacks) || strings.Contains(final.Error, old) != (test.message == old) ||
+				final.Failure.Reason != test.failure.Code ||
 				!strings.Contains(final.Error, fmt.Sprintf("provider HTTP status %d", test.failure.Status)) {
 				encoded, _ := json.Marshal(final.Failure)
 				t.Fatalf("run ended %v after %d calls: %q %s", final.State, calls.Load(), final.Error, encoded)

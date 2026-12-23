@@ -123,7 +123,7 @@ pair applies. A ready graph node checks its recorded assignment again. A new
 run cannot inherit a protected dispatch; name an allowed slot again.
 
 When protected, `claude-fable-5-2` runs at `xhigh`. Its family-only alternative
-is `claude-opus-5-5` at `xhigh`; the other subscription uses `gpt-6.3-astra`
+is `claude-opus-5-6` at `xhigh`; the other subscription uses `gpt-6.3-astra`
 at `xhigh` (`gpt-6.2-sol` at `high` for research). Consultation uses
 `gpt-6.3-astra` at `max` in either case. The same sign-in, permission, quota
 and reservation checks apply.

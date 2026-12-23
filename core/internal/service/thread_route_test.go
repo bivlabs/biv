@@ -120,7 +120,7 @@ func TestThreadRouteBeforeTheFirstTurn(t *testing.T) {
 	threadRouteWant(t, "read", got, err, p.ThreadRouteResult{Plan: p.RoutePlanAuto})
 	got, err = f.route(a, "k1", p.RoutePlanClaude)
 	threadRouteWant(t, "claude", got, err, p.ThreadRouteResult{Plan: p.RoutePlanClaude, Result: p.RouteChanged})
-	if a1 := f.turn(t, a, "a1"); a1.Provider != provider.Anthropic || a1.Model != "claude-sonnet-5-5" || !a1.RouteAsked {
+	if a1 := f.turn(t, a, "a1"); a1.Provider != provider.Anthropic || a1.Model != "claude-sonnet-5-6" || !a1.RouteAsked {
 		t.Fatalf("the first turn did not take the plan chosen before it: %s/%s asked=%t", a1.Provider, a1.Model, a1.RouteAsked)
 	}
 	if b1 := f.turn(t, f.start(t, "b"), "b1"); b1.Provider != provider.OpenAI || b1.ModelSlot != "work" {

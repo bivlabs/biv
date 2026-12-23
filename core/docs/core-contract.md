@@ -156,19 +156,27 @@ endpoints need the operator authority that guards `POST /v1/auth/logins`.
 `sign_in_command` (a shell line), `sign_in` (`argv` and `env` to start without
 a shell), `terms_notice`, `terms_url` and, while Claude Code is not found,
 `install_url`. `POST /v1/auth/claude-code` takes `{"enabled": true,
-"accept_terms": true, "executable": "/path"}` (`executable` optional: the
-kept one, else `claude` on the runtime's PATH) or `{"enabled": false}` and
-answers the same status. Turning it on without `accept_terms` is refused with
+"accept_terms": true, "executable": "/path"}` or `{"enabled": false}` and
+answers the same status. `executable` is optional. Without it the runtime uses
+the one it kept; when it kept none, or that one is gone, it looks for `claude`
+on its PATH, then under the home folder where Claude Code's installers and the
+Node version managers put it (`~/.local/bin`, `~/.claude/local`, nvm, fnm,
+Volta, asdf, mise, npm's `~/.npm-global`, pnpm, Bun). Where each Node version
+has its own copy, the one installed last is used. The answers, the sign-in and
+the next runs all use the executable found this way, so a removed Node version
+does not turn the route off. Turning it on without `accept_terms` is refused with
 400 `claude_code_terms_required` carrying `terms_notice` and `terms_url`; with
 no executable found, 409 `claude_code_not_installed` carrying `install_url`;
-a run admitted on the route while its executable is gone gets the same 409.
+a run admitted on the route while none is found gets the same 409.
 A change is kept in the active generation's database, or in
 `<data-dir>/claude-code/biv-core-route.json` on a file-backed instance. It applies
 from the next admission: runs already admitted keep the backend they started
 with, and the route's features appear or disappear in `/v1/capabilities` at
 once. `biv-core claude-code status|enable --accept-terms [EXECUTABLE]|disable`
 prints the terms notice on enable and refuses without `--accept-terms`; with a
-runtime serving it goes through these endpoints. An offline change is allowed
+runtime serving it goes through these endpoints, and when that runtime finds
+none and no `EXECUTABLE` is given, it names the `claude` on this terminal's
+PATH. An offline change is allowed
 only on a file-backed instance, under the instance lock.
 
 States: `running`, `completed`, `failed`, `cancelled`, `interrupted`.

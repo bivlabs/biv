@@ -64,6 +64,7 @@ func TestAccountStateSignInGuide(t *testing.T) {
 	ctx := t.Context()
 	vault := access.New(accountLabelVault{}, nil)
 	t.Cleanup(func() { _ = vault.Close() })
+	t.Setenv("PATH", t.TempDir())
 	dir := t.TempDir()
 	route := accountLabelRoute{claudecode.Inspect(ctx, dir, claudecode.Settings{Executable: filepath.Join(dir, "missing")})}
 	accounts := service.NewAccounts(ctx, vault, accountLabelLogins{}, route)

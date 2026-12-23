@@ -55,7 +55,8 @@ signed Mac control and video programs `biv-computer` and `biv-video`. Then run
 3. Offers to sign you in to ChatGPT, in your browser.
 4. If [Claude Code](https://code.claude.com) is installed, shows Anthropic's
    terms and connects your Claude subscription once you agree; if it is not,
-   prints where to install it.
+   prints where to install it. If yours is too old for the Claude models Biv
+   uses, prints the command that updates it.
 5. Gets the rest ready: it checks that Biv can use apps on this Mac, fetches
    the browser and tool runners Biv uses, downloads Python for calculations
    when this Mac has none, prepares code checks for the language of the folder
@@ -66,6 +67,23 @@ signed Mac control and video programs `biv-computer` and `biv-video`. Then run
 Running it again is safe. If Biv tells you its connection is ending, leave Biv
 and run `biv setup` again. Signing in later and the sign-in screens are in
 [Sign-in](auth.md); setup's options are in the [CLI contract](cli.md#setup-biv-setup).
+
+## Update
+
+Close Biv and run the install line again. It replaces the four programs and
+runs `biv setup`, which restarts Biv Core on the new version. Your
+conversations, memory, sign-ins, settings and drafts stay.
+
+The models set for each kind of work stay too, even when a newer setup would
+choose others. To take the ones setup chooses now, clear them and run setup:
+
+```sh
+echo '{"slots":[]}' | biv models slots set
+biv setup
+```
+
+That also clears the ones you chose yourself. To change only some, see
+[Model presets](cli.md#model-presets-biv-models).
 
 ## Where things live
 

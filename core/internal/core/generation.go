@@ -305,7 +305,9 @@ func (e *Engine) generate(ctx context.Context, j *journal, input provider.Input,
 		}
 		switch decision.Action {
 		case "stop":
-			if failure.Reason == "model_entitlement" && failure.Status != 403 {
+			if failure.Code == provider.ClaudeCodeTooOld {
+				callErr = fmt.Errorf("the installed Claude Code is too old to run model %q; update it to the latest version and try again: %w", request.Model, callErr)
+			} else if failure.Reason == "model_entitlement" && failure.Status != 403 {
 				callErr = fmt.Errorf("model %q is not available on this account; pick another with /model: %w", request.Model, callErr)
 			}
 			return modelTurn{}, &turnFailure{decision: decision, maxTokens: input.MaxTokens, err: callErr}

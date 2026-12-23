@@ -48,7 +48,7 @@ happened (`failure_reason`) and what the engine did (`failure_action`):
 | `rate_limit_unknown` | any other 429 | `stop_owner`; a `Retry-After` over a minute is `wait_retry`, outcome `exhausted` |
 | `auth_expired` | OAuth 401 the engine may still refresh | `refresh` |
 | `auth_revoked` | 401 after a refresh or with no refresh possible, missing credential, Claude Code signed out | `stop_owner` |
-| `model_entitlement` | 403, a 404 naming the model by code or message (Claude Code included), a 400 with `model_not_found` (the ChatGPT route), `usage_not_included`, a model absent from the subscription catalog | `stop_owner`; except for a 403, the run error says the model is not available on this account and to pick another with `/model` |
+| `model_entitlement` | 403, a 404 naming the model by code or message (Claude Code included), a 400 with `model_not_found` (the ChatGPT route), a 400 with `claude_code_version_too_old` (a Claude Code below what the model or the organization requires), `usage_not_included`, a model absent from the subscription catalog | `stop_owner`; except for a 403, the run error says the model is not available on this account and to pick another with `/model`. For an older Claude Code it says to update that instead, and `failure.reason` is the code |
 | `context_overflow` | `context_length_exceeded`, the core's context limit | `compact`; one overflow summary when native compaction still exceeds the budget |
 | `provider_state_rejected` | refused encrypted content or thinking signature, or a 400 naming a thinking block of the sent history (`messages.N`) other than a missing one | `drop_state` |
 | `image_rejected` | `unsupported_content_type`, documented image codes | `stop_owner` |

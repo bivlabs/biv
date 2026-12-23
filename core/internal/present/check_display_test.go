@@ -40,6 +40,9 @@ func TestEveryPhrase(t *testing.T) {
 			if phrase(id) == desktopOpen || phrase(id) == desktopLook || phrase(id) == sweepUntried {
 				text = strings.ReplaceAll(strings.ReplaceAll(text, "PC 화면", "화면"), "PC와", "와")
 			}
+			if phrase(id) == claudeCodeTooOld {
+				text = strings.ReplaceAll(text, "Claude Code", "")
+			}
 			if lang == Korean && regexp.MustCompile(`[A-Za-z]`).MatchString(text) {
 				t.Errorf("English in Korean phrase %d", id)
 			}

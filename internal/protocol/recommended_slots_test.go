@@ -11,19 +11,19 @@ func TestRecommendedModelSlotRoutes(t *testing.T) {
 		name              string
 		primary, fallback ModelDefault
 	}{
-		{"plan", ModelDefault{"anthropic", "oauth", "claude-opus-5-5", "xhigh"}, ModelDefault{"openai", "oauth", "gpt-6.3-astra", "xhigh"}},
-		{"work", ModelDefault{"openai", "oauth", "gpt-6.2-sol", "xhigh"}, ModelDefault{"anthropic", "oauth", "claude-sonnet-5-5", "xhigh"}},
-		{"review", ModelDefault{"anthropic", "oauth", "claude-opus-5-5", "xhigh"}, ModelDefault{"openai", "oauth", "gpt-6.3-astra", "xhigh"}},
+		{"plan", ModelDefault{"anthropic", "oauth", "claude-opus-5-6", "xhigh"}, ModelDefault{"openai", "oauth", "gpt-6.3-astra", "xhigh"}},
+		{"work", ModelDefault{"openai", "oauth", "gpt-6.2-sol", "xhigh"}, ModelDefault{"anthropic", "oauth", "claude-sonnet-5-6", "xhigh"}},
+		{"review", ModelDefault{"anthropic", "oauth", "claude-opus-5-6", "xhigh"}, ModelDefault{"openai", "oauth", "gpt-6.3-astra", "xhigh"}},
 		{"light", ModelDefault{"anthropic", "oauth", "claude-haiku-5-5", "high"}, ModelDefault{"openai", "oauth", "gpt-6-luna", "medium"}},
-		{"consult", ModelDefault{"openai", "oauth", "gpt-6.3-astra", "max"}, ModelDefault{"anthropic", "oauth", "claude-opus-5-5", "xhigh"}},
-		{"engineering", ModelDefault{"openai", "oauth", "gpt-6.3-astra", "xhigh"}, ModelDefault{"anthropic", "oauth", "claude-opus-5-5", "xhigh"}},
-		{"frontend", ModelDefault{"anthropic", "oauth", "claude-sonnet-5-5", "max"}, ModelDefault{"openai", "oauth", "gpt-6.2-sol", "xhigh"}},
-		{"design", ModelDefault{"openai", "oauth", "gpt-6.3-astra", "xhigh"}, ModelDefault{"anthropic", "oauth", "claude-opus-5-5", "xhigh"}},
-		{"repair", ModelDefault{"anthropic", "oauth", "claude-opus-5-5", "xhigh"}, ModelDefault{"openai", "oauth", "gpt-6.3-astra", "xhigh"}},
-		{"documents", ModelDefault{"openai", "oauth", "gpt-6.3-astra", "high"}, ModelDefault{"anthropic", "oauth", "claude-opus-5-5", "xhigh"}},
-		{"research", ModelDefault{"openai", "oauth", "gpt-6.2-sol", "high"}, ModelDefault{"anthropic", "oauth", "claude-sonnet-5-5", "high"}},
+		{"consult", ModelDefault{"openai", "oauth", "gpt-6.3-astra", "max"}, ModelDefault{"anthropic", "oauth", "claude-opus-5-6", "xhigh"}},
+		{"engineering", ModelDefault{"openai", "oauth", "gpt-6.3-astra", "xhigh"}, ModelDefault{"anthropic", "oauth", "claude-opus-5-6", "xhigh"}},
+		{"frontend", ModelDefault{"anthropic", "oauth", "claude-opus-5-6", "xhigh"}, ModelDefault{"openai", "oauth", "gpt-6.2-sol", "xhigh"}},
+		{"design", ModelDefault{"openai", "oauth", "gpt-6.3-astra", "xhigh"}, ModelDefault{"anthropic", "oauth", "claude-opus-5-6", "xhigh"}},
+		{"repair", ModelDefault{"anthropic", "oauth", "claude-opus-5-6", "xhigh"}, ModelDefault{"openai", "oauth", "gpt-6.3-astra", "xhigh"}},
+		{"documents", ModelDefault{"openai", "oauth", "gpt-6.3-astra", "high"}, ModelDefault{"anthropic", "oauth", "claude-opus-5-6", "xhigh"}},
+		{"research", ModelDefault{"openai", "oauth", "gpt-6.2-sol", "high"}, ModelDefault{"anthropic", "oauth", "claude-sonnet-5-6", "high"}},
 		{"explore", ModelDefault{"openai", "oauth", "gpt-6-luna", "high"}, ModelDefault{"anthropic", "oauth", "claude-haiku-5-5", "high"}},
-		{"visual-check", ModelDefault{"anthropic", "oauth", "claude-opus-5-5", "xhigh"}, ModelDefault{"openai", "oauth", "gpt-6.1-terra", "high"}},
+		{"visual-check", ModelDefault{"anthropic", "oauth", "claude-opus-5-6", "xhigh"}, ModelDefault{"openai", "oauth", "gpt-6.1-terra", "high"}},
 	}
 	slots := RecommendedModelSlots()
 	if len(slots) != len(want) {
@@ -37,6 +37,38 @@ func TestRecommendedModelSlotRoutes(t *testing.T) {
 					i, s.Name, s.Primary, s.Fallback, s.SwitchAt, s.StopAt, tc.name, tc.primary, tc.fallback)
 			}
 		})
+	}
+}
+
+func TestClaudeCodeNeededForTheSlots(t *testing.T) {
+	opus := ModelDefault{"anthropic", "oauth", "claude-opus-5-6", "xhigh"}
+	for _, tc := range []struct {
+		name  string
+		slots []ModelSlot
+		want  string
+	}{
+		{"recommended", RecommendedModelSlots(), "2.1.354"},
+		{"only the fallback", []ModelSlot{{Name: "work", Primary: ModelDefault{Model: "gpt-6.2-sol"}, Fallback: &opus}}, "2.1.354"},
+		{"the highest of several", []ModelSlot{{Name: "light", Primary: ModelDefault{Model: "claude-haiku-5-5"}, Fallback: &opus}, {Name: "work", Primary: ModelDefault{Model: "claude-sonnet-5-5"}}}, "2.1.354"},
+		{"older models", []ModelSlot{{Name: "light", Primary: ModelDefault{Model: "claude-haiku-5-5"}}}, "2.1.293"},
+		{"no Claude model", []ModelSlot{{Name: "work", Primary: ModelDefault{Model: "gpt-6.2-sol"}}}, ""},
+		{"none set", nil, ""},
+	} {
+		if got := ClaudeCodeNeeded(tc.slots); got != tc.want {
+			t.Errorf("%s: %q, want %q", tc.name, got, tc.want)
+		}
+	}
+	for _, tc := range []struct {
+		version, than string
+		want          bool
+	}{
+		{"2.1.332 (Claude Code)", "2.1.354", true}, {"2.1.99 (Claude Code)", "2.1.354", true}, {"1.9.999", "2.1.354", true},
+		{"2.1.354 (Claude Code)", "2.1.354", false}, {"2.2.0 (Claude Code)", "2.1.354", false}, {"3.0.1", "2.1.354", false},
+		{"", "2.1.354", false}, {"unknown", "2.1.354", false}, {"2.1.332 (Claude Code)", "", false},
+	} {
+		if got := ClaudeCodeOlder(tc.version, tc.than); got != tc.want {
+			t.Errorf("%q older than %q: %t", tc.version, tc.than, got)
+		}
 	}
 }
 

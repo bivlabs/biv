@@ -12,14 +12,9 @@ import (
 
 const serveEnvHome = "/Users/fixture"
 
-func serveEnvRoot(t *testing.T, folders []string, files map[string]string) string {
+func serveEnvRoot(t *testing.T, files map[string]string) string {
 	t.Helper()
 	root := t.TempDir()
-	for _, folder := range folders {
-		if err := os.MkdirAll(filepath.Join(root, folder), 0o755); err != nil {
-			t.Fatal(err)
-		}
-	}
 	for name, content := range files {
 		file := filepath.Join(root, name)
 		if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
@@ -33,12 +28,8 @@ func serveEnvRoot(t *testing.T, folders []string, files map[string]string) strin
 }
 
 func TestBuildGivesOneEnvironmentWhateverStartedTheEngine(t *testing.T) {
-	root := serveEnvRoot(t, []string{
-		serveEnvHome + "/.biv/bin", serveEnvHome + "/.local/bin", serveEnvHome + "/go/bin",
-		"opt/homebrew/bin", "usr/local/bin", "usr/bin", "bin", "usr/sbin", "sbin",
-		"Library/Apple/usr/bin", "usr/local/go/bin", serveEnvHome + "/.tool/shims",
-	}, map[string]string{
-		"etc/paths":             "/usr/local/bin\n/usr/bin\n/bin\n\n/usr/sbin\n/sbin\n/missing/folder\n",
+	root := serveEnvRoot(t, map[string]string{
+		"etc/paths":             "/usr/local/bin\n/usr/bin\n/bin\n\n/usr/sbin\n/sbin\nrelative/folder\n",
 		"etc/paths.d/10-go":     "/usr/local/go/bin\n",
 		"etc/paths.d/05-apple":  "/Library/Apple/usr/bin\n",
 		"etc/paths.d/20-repeat": "/usr/bin\n/opt/homebrew/bin/\n",
@@ -61,8 +52,8 @@ func TestBuildGivesOneEnvironmentWhateverStartedTheEngine(t *testing.T) {
 		"LC_CTYPE=UTF-8",
 		"LOGNAME=fixture",
 		"PATH=" + strings.Join([]string{serveEnvHome + "/.biv/bin", serveEnvHome + "/.local/bin", "/opt/homebrew/bin",
-			"/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin", "/Library/Apple/usr/bin", "/usr/local/go/bin",
-			serveEnvHome + "/go/bin"}, ":"),
+			"/opt/homebrew/sbin", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin", "/Library/Apple/usr/bin",
+			"/usr/local/go/bin", serveEnvHome + "/go/bin", serveEnvHome + "/.cargo/bin", serveEnvHome + "/.bun/bin"}, ":"),
 		"SHELL=/bin/zsh",
 		"SSH_AUTH_SOCK=/private/tmp/com.apple.launchd.fixture/Listeners",
 		"TMPDIR=/var/folders/xy/fixture/T/",
@@ -77,8 +68,11 @@ func TestBuildGivesOneEnvironmentWhateverStartedTheEngine(t *testing.T) {
 }
 
 func TestBuildStandsInForAMissingEtcPaths(t *testing.T) {
-	root := serveEnvRoot(t, []string{"usr/bin", "bin", "sbin"}, nil)
-	want := []string{"HOME=" + serveEnvHome, "LC_CTYPE=UTF-8", "PATH=/usr/bin:/bin:/sbin"}
+	root := serveEnvRoot(t, nil)
+	want := []string{"HOME=" + serveEnvHome, "LC_CTYPE=UTF-8", "PATH=" + strings.Join([]string{
+		serveEnvHome + "/.biv/bin", serveEnvHome + "/.local/bin", "/opt/homebrew/bin", "/opt/homebrew/sbin",
+		"/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin",
+		serveEnvHome + "/go/bin", serveEnvHome + "/.cargo/bin", serveEnvHome + "/.bun/bin"}, ":")}
 	if got := serveenv.Build(nil, serveEnvHome, root); !slices.Equal(got, want) {
 		t.Fatalf("got %q, want %q", got, want)
 	}

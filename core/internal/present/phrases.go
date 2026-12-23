@@ -303,6 +303,7 @@ const (
 	videoReaderMissing
 	memoryUsedOne
 	memoryUsedMany
+	claudeCodeTooOld
 	phraseCount
 )
 

@@ -13,8 +13,8 @@ import (
 
 var setupTalkLines = map[string]setupLine{
 	"title": talkTitleLine, "core": setupCoreRunning, "skills": setupSkillsRegistered, "git": setupGitReady,
-	"claude-code-missing": claudeCodeMissing,
-	"apps":                setupAppsChecked, "deps-fetching": setupDepsFetching, "deps-downloaded": setupDepsDownloaded,
+	"claude-code-missing": claudeCodeMissing, "claude-code-old": claudeCodeOld,
+	"apps": setupAppsChecked, "deps-fetching": setupDepsFetching, "deps-downloaded": setupDepsDownloaded,
 	"deps-here": setupDepsHere, "python-fetching": setupPythonFetching, "python-ready": setupPythonReady,
 	"hints-added": setupHintsAdded, "hints-unsupported": setupHintsUnsupported, "hints-left": setupHintsLeft,
 	"login-on": setupLoginStartOn, "login-off": setupLoginStartOff,

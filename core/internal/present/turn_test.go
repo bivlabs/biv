@@ -158,6 +158,14 @@ func TestStoppedAndFailed(t *testing.T) {
 			t.Fatalf("failed: %+v", turn)
 		}
 	}
+	for lang, next := range map[Lang]string{English: "Update Claude Code to its latest version, then ask me again.", Korean: "Claude Code를 최신 버전으로 업데이트한 뒤 다시 요청해 주세요."} {
+		end := core.Event{Kind: "state", Run: &core.Run{State: core.Failed, Failure: &core.RunFailure{Category: "invalid_input", RetrySafe: true,
+			Reason: provider.ClaudeCodeTooOld, FailureReason: "model_entitlement"}, Error: "FAIL"}}
+		turn, _ := checked(t, lang, journal(state(core.Running), end))
+		if turn.State != protocol.TurnFailed || turn.Display.Next != next || !strings.Contains(turn.Display.Done, "Claude Code") || turn.Items[0].Display != turn.Display {
+			t.Fatalf("an older Claude Code: %+v", turn)
+		}
+	}
 }
 
 func TestHandled(t *testing.T) {

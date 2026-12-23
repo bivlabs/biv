@@ -50,6 +50,7 @@ func TestEveryFailureReasonFromRepresentativeStatusesCodesAndRoutes(t *testing.T
 		{"404 naming the model", &provider.HTTPError{Status: 404, ModelNamed: true}, "model_entitlement"},
 		{"model absent from the catalog", absent, "model_entitlement"},
 		{"usage not included", httpFailure(400, "usage_not_included"), "model_entitlement"},
+		{"older claude code", httpFailure(400, provider.ClaudeCodeTooOld), "model_entitlement"},
 		{"context code", httpFailure(400, "context_length_exceeded"), "context_overflow"},
 		{"context error", provider.ErrContextOverflow, "context_overflow"},
 		{"encrypted content", httpFailure(400, "invalid_encrypted_content"), "provider_state_rejected"},

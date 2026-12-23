@@ -134,7 +134,7 @@ efforts, so it stays when the account stops advertising the model.
 three return the current value:
 
 ```json
-{"default": {"provider": "anthropic", "auth": "oauth", "model": "claude-sonnet-5-5", "effort": "medium"}}
+{"default": {"provider": "anthropic", "auth": "oauth", "model": "claude-sonnet-5-6", "effort": "medium"}}
 ```
 
 `{"default": null}` means nothing is pinned. `provider` is `openai` or
@@ -153,7 +153,7 @@ without this capability ignores the file.
 
 ```sh
 biv-core models default
-biv-core models default set anthropic claude-sonnet-5-5 medium
+biv-core models default set anthropic claude-sonnet-5-6 medium
 biv-core models default clear
 ```
 
@@ -170,7 +170,7 @@ current set:
 ```json
 {"slots": [{"name": "work",
   "primary": {"provider": "openai", "auth": "oauth", "model": "gpt-6.2-sol", "effort": "xhigh"},
-  "fallback": {"provider": "anthropic", "auth": "oauth", "model": "claude-sonnet-5-5", "effort": "xhigh"},
+  "fallback": {"provider": "anthropic", "auth": "oauth", "model": "claude-sonnet-5-6", "effort": "xhigh"},
   "switch_at_percent": 20, "stop_at_percent": 3}]}
 ```
 

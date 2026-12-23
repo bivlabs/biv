@@ -47,10 +47,7 @@ type Status struct {
 }
 
 func Inspect(ctx context.Context, directory string, settings Settings) Status {
-	executable := settings.Executable
-	if executable == "" {
-		executable, _ = exec.LookPath("claude")
-	}
+	executable := program(settings.Executable)
 	status := Status{Enabled: settings.Enabled, Executable: executable, Directory: directory,
 		TermsNotice: TermsNotice, TermsURL: TermsURL}
 	if installed(executable) {
@@ -78,13 +75,9 @@ func EnableSettings(settings Settings, executable string, acceptTerms bool) (Set
 	if !acceptTerms {
 		return settings, ErrTermsNotAccepted
 	}
-	path := cmp.Or(executable, settings.Executable)
+	path := cmp.Or(executable, program(settings.Executable))
 	if path == "" {
-		found, err := exec.LookPath("claude")
-		if err != nil {
-			return settings, fmt.Errorf("%w: %w", ErrNotInstalled, err)
-		}
-		path = found
+		return settings, ErrNotInstalled
 	}
 	path, err := filepath.Abs(path)
 	if err != nil {

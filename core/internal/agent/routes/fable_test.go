@@ -46,8 +46,8 @@ func (q *taskPlans) Routing() ([]quota.Status, error) {
 
 var (
 	testFable = modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-fable-5-2", Effort: "xhigh"}
-	opus      = modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-opus-5-5", Effort: "xhigh"}
-	sonnet    = modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-sonnet-5-5", Effort: "high"}
+	opus      = modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-opus-5-6", Effort: "xhigh"}
+	sonnet    = modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-sonnet-5-6", Effort: "high"}
 	astra     = modelroster.Choice{Provider: "openai", Auth: "oauth", Model: "gpt-6.3-astra", Effort: "xhigh"}
 	maximum   = modelroster.Choice{Provider: "openai", Auth: "oauth", Model: "gpt-6.3-astra", Effort: "max"}
 	sol       = modelroster.Choice{Provider: "openai", Auth: "oauth", Model: "gpt-6.2-sol", Effort: "high"}

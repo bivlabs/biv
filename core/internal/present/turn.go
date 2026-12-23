@@ -237,7 +237,10 @@ func (p *Run) state(e core.Event) {
 		p.turn.Display = p.words[stopped]
 	case protocol.TurnFailed:
 		d := p.words[failed]
-		if r.Failure != nil && r.Failure.RetrySafe {
+		switch {
+		case r.Failure != nil && r.Failure.Reason == provider.ClaudeCodeTooOld:
+			d = p.words[claudeCodeTooOld]
+		case r.Failure != nil && r.Failure.RetrySafe:
 			d.Next = p.words[retry].Next
 		}
 		i := p.start(e.Sequence, protocol.Item{Kind: protocol.ItemError, Display: d})

@@ -26,11 +26,11 @@ const (
 
 var (
 	fable      = modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-fable-5-2", Effort: "xhigh"}
-	taskOpus   = modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-opus-5-5", Effort: "xhigh"}
+	taskOpus   = modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-opus-5-6", Effort: "xhigh"}
 	taskAstra  = modelroster.Choice{Provider: "openai", Auth: "oauth", Model: "gpt-6.3-astra", Effort: "xhigh"}
 	taskMax    = modelroster.Choice{Provider: "openai", Auth: "oauth", Model: "gpt-6.3-astra", Effort: "max"}
 	taskSol    = modelroster.Choice{Provider: "openai", Auth: "oauth", Model: "gpt-6.2-sol", Effort: "high"}
-	taskSonnet = modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-sonnet-5-5", Effort: "high"}
+	taskSonnet = modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-sonnet-5-6", Effort: "high"}
 )
 
 func starterTask(slot modelroster.Slot, role string) bool {

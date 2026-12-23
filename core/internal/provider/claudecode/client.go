@@ -151,7 +151,7 @@ func (c *Client) Close() error {
 func (c *Client) executable() string {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return c.config.Executable
+	return program(c.config.Executable)
 }
 
 func (c *Client) setExecutable(path string) {
@@ -580,7 +580,7 @@ func (r *run) failure(event streamEvent) error {
 			failure.ResetAt = time.Unix(r.limit.ResetsAt, 0).UTC()
 		}
 	}
-	return failure
+	return tooOld(failure, event.Result)
 }
 
 func userMessage(input provider.Input, text string, refs []images.Ref) ([]byte, error) {

@@ -21,6 +21,8 @@ func NamesModel(text string) bool {
 	return strings.Contains(strings.ToLower(text), "model")
 }
 
+const ClaudeCodeTooOld = "claude_code_version_too_old"
+
 var ErrRouteProcess = errors.New("route process failed")
 
 const (
@@ -71,6 +73,7 @@ var fixedCodes = []string{
 	"usage_limit_reached", "usage_not_included",
 	"invalid_encrypted_content", "thinking_signature_invalid", "thinking_block_rejected",
 	"invalid_prompt", "unsupported_content_type", "context_length_exceeded",
+	ClaudeCodeTooOld,
 }
 
 var documentedCodes = []string{
@@ -240,7 +243,7 @@ func reason(err error, failure Failure, response *HTTPError) string {
 		return "spend_cap"
 	case code == "usage_limit_reached":
 		return "plan_window_used"
-	case code == "usage_not_included":
+	case code == "usage_not_included", code == ClaudeCodeTooOld:
 		return "model_entitlement"
 	case failure.StateRejected:
 		return "provider_state_rejected"

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 
@@ -66,6 +67,13 @@ func (c command) claudeCode(ctx context.Context, args []string) (err error) {
 			err = operator.Call(ctx, http.MethodGet, "/v1/auth/claude-code", nil, &report.Status)
 		} else {
 			err = operator.Call(ctx, http.MethodPost, "/v1/auth/claude-code", change, &report.Status)
+			var refusal *client.HTTPError
+			if change.Executable == "" && errors.As(err, &refusal) && refusal.Code == "claude_code_not_installed" {
+				if here, lookErr := exec.LookPath("claude"); lookErr == nil && filepath.IsAbs(here) {
+					change.Executable = here
+					err = operator.Call(ctx, http.MethodPost, "/v1/auth/claude-code", change, &report.Status)
+				}
+			}
 		}
 		if err != nil {
 			return err

@@ -93,15 +93,15 @@ A slot is a named choice of model. A client asks for a slot by name, and Biv Cor
 biv-core models slots set <<'EOF'
 {"slots": [
   {"name": "plan",
-   "primary": {"provider": "anthropic", "auth": "oauth", "model": "claude-opus-5-5", "effort": "xhigh"},
+   "primary": {"provider": "anthropic", "auth": "oauth", "model": "claude-opus-5-6", "effort": "xhigh"},
    "fallback": {"provider": "openai", "auth": "oauth", "model": "gpt-6.3-astra", "effort": "xhigh"},
    "switch_at_percent": 20, "stop_at_percent": 3},
   {"name": "work",
    "primary": {"provider": "openai", "auth": "oauth", "model": "gpt-6.2-sol", "effort": "xhigh"},
-   "fallback": {"provider": "anthropic", "auth": "oauth", "model": "claude-sonnet-5-5", "effort": "xhigh"},
+   "fallback": {"provider": "anthropic", "auth": "oauth", "model": "claude-sonnet-5-6", "effort": "xhigh"},
    "switch_at_percent": 20, "stop_at_percent": 3},
   {"name": "frontend",
-   "primary": {"provider": "anthropic", "auth": "oauth", "model": "claude-sonnet-5-5", "effort": "max"},
+   "primary": {"provider": "anthropic", "auth": "oauth", "model": "claude-opus-5-6", "effort": "xhigh"},
    "fallback": {"provider": "openai", "auth": "oauth", "model": "gpt-6.2-sol", "effort": "xhigh"},
    "switch_at_percent": 20, "stop_at_percent": 3}
 ]}

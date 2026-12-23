@@ -294,6 +294,7 @@ func TestStorageAbsentSourcesStayAbsent(t *testing.T) {
 	storageOK(t, err)
 	activeGolden(t, "modelroster", "missing_slots", slots)
 	t.Setenv("PATH", t.TempDir())
+	t.Setenv("HOME", t.TempDir())
 	status := s.route.Status(t.Context())
 	activeGolden(t, "provider/claudecode", "missing", struct {
 		Enabled    bool   `json:"enabled"`
@@ -304,6 +305,7 @@ func TestStorageAbsentSourcesStayAbsent(t *testing.T) {
 func TestStorageActiveWrites(t *testing.T) {
 	t.Setenv("TMPDIR", "/tmp")
 	t.Setenv("HOME", t.TempDir())
+	t.Setenv("PATH", t.TempDir())
 	dir := serveProfile(t)
 	storageOK(t, os.Mkdir(filepath.Join(dir, "credentials"), 0700))
 	storageOK(t, os.WriteFile(filepath.Join(dir, "credentials", "openai-oauth.credential"), []byte("fixture"), 0600))

@@ -44,7 +44,7 @@ func TestChoosePlanClaudeFollowsItsSignInAndPlan(t *testing.T) {
 	signedIn := func(err error) func(backend) provider.Backend {
 		return func(b backend) provider.Backend { return claudeCode{b, claudeLogin(err)} }
 	}
-	sonnet := modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-sonnet-5-5", Effort: "xhigh"}
+	sonnet := modelroster.Choice{Provider: "anthropic", Auth: "oauth", Model: "claude-sonnet-5-6", Effort: "xhigh"}
 	for name, tc := range map[string]struct {
 		claude func(backend) provider.Backend
 		used   float64

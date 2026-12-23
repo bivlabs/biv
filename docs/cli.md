@@ -345,7 +345,9 @@ answer; `n` leaves it for later), and, when Claude Code is installed but its
 route is off, shows the terms and turns the route on with one `y` (Enter leaves
 it off; accepting the terms is never recommended). With `--no-input`, or without a
 terminal, it only connects and asks nothing. Either way, when Claude Code is
-missing, it prints where to install it. It ends with a summary: Biv Core's
+missing, it prints where to install it, and when it is too old for the slots'
+Claude models, the command that updates it ([authentication](auth.md)). It ends
+with a summary: Biv Core's
 path and version, when the connection ends, the skill pack, ChatGPT, Claude
 Code, then `Run biv`; a row with something left to do says
 so, such as `not signed in · biv setup`. A Biv Core busy with running work

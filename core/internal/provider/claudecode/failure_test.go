@@ -109,6 +109,14 @@ func TestClaudeCodeResultsMapToFailureReasons(t *testing.T) {
 			Result: "There's an issue with the selected model (claude-nonexistent-9). It may not exist or you may not have access to it."},
 			"model_entitlement", ""},
 		{"api 404", nil, streamEvent{Type: "result", IsError: true, APIErrorStatus: 404, Result: "Not found"}, "bad_request", ""},
+		{"too old for the model", nil, streamEvent{Type: "result", IsError: true, APIErrorStatus: 400,
+			Result: "API Error: 400 Claude Code 2.1.219 does not support this model; version 2.1.255 or newer is required. Run 'claude update', or update the Claude desktop app, then try again."},
+			"model_entitlement", "claude_code_version_too_old"},
+		{"too old for the organization", nil, streamEvent{Type: "result", IsError: true, APIErrorStatus: 400,
+			Result: "API Error: 400 Claude Code 2.1.285 or later is required for your organization. You're on 2.1.240. Run 'claude update', or update the Claude desktop app, to continue."},
+			"model_entitlement", "claude_code_version_too_old"},
+		{"another 400", nil, streamEvent{Type: "result", IsError: true, APIErrorStatus: 400,
+			Result: "API Error: 400 This model does not support the requested thinking mode in Claude Code."}, "bad_request", ""},
 	}
 	for _, test := range cases {
 		err := (&run{limit: test.limit}).failure(test.event)
@@ -122,6 +130,16 @@ func TestClaudeCodeResultsMapToFailureReasons(t *testing.T) {
 	}
 	if ErrRun.Error() != "run through Claude Code failed" {
 		t.Fatalf("the run error's text changed: %q", ErrRun)
+	}
+}
+
+func TestAnOlderClaudeCodesRefusalIsKnownByItsCode(t *testing.T) {
+	notice := strings.NewReplacer(`"error":"model_not_found"`, `"error":"claude_code_version_too_old"`, noticeText, "Update to continue.",
+		`"api_error_status":404`, `"api_error_status":400`)
+	_, _, err, _ := replay(t, startLines, notice.Replace(noticeLine), notice.Replace(resultLine))
+	if failure := provider.Classify(err); failure.Reason != "model_entitlement" || failure.Code != provider.ClaudeCodeTooOld ||
+		failure.ProviderCode != provider.ClaudeCodeTooOld || failure.Status != 400 {
+		t.Fatalf("%+v", failure)
 	}
 }
 

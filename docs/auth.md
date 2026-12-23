@@ -119,6 +119,17 @@ a login:
 - `biv auth claude-code disable` turns the route off. Runs already admitted
   keep the route they started on.
 
+Biv Core looks for `claude` on its own PATH, which does not read your shell's
+start-up files, then where Claude Code's installers and the Node version
+managers (nvm, fnm, Volta, asdf, mise) put it. When it finds none, `enable` and
+`biv setup` give it the path of the one this terminal runs.
+
+Claude Opus 5.6 and Sonnet 5.6, which Biv's recommended slots use, need Claude
+Code 2.1.354 or later. `biv setup` says when yours is older and prints the
+command that updates it, and a run Anthropic refuses for that reason says so.
+Claude Code's stable channel can be about a week behind a new model. Homebrew's
+`claude-code` follows that channel; `claude-code@latest` follows the latest one.
+
 An engine without the feature exits unsupported. Biv Core keeps no Claude
 token for this route: a browser login for `anthropic` and every stored
 credential operation on `anthropic`/`oauth` are refused with

@@ -95,6 +95,7 @@ func TestReopenedScreenAnswerBecomesPreference(t *testing.T) {
 			if answered.Owner == nil {
 				t.Fatal("the answer is not the person's own")
 			}
+			f.awaitTurn(t, asker, "lookup paper")
 			snap, err := f.s.Engine.SearchMemory(f.tctx, memory.Query{Scope: "all", Workspace: f.ws})
 			if err != nil {
 				t.Fatal(err)
